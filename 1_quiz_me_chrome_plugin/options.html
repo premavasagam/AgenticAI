@@ -54,6 +54,9 @@
         <div style="flex:1"><label for="difficulty">Level</label><select id="difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
       </div>
       <label class="check"><input type="checkbox" id="dailyReminder" /> Remind me when cards are due (at most every 6 hours)</label>
+      <label class="check"><input type="checkbox" id="readingPrompt" /> After I read ~70% of a long article, offer to make flashcards</label>
+      <div class="help" style="margin-top:-8px">Needs access to the pages you read. Recall only checks the page length and scroll position; nothing is sent anywhere unless you click <b>Make cards</b>.</div>
+      <div class="help hidden" id="mutedRow">Not shown on: <span id="muted"></span> · <a href="#" id="clearMuted">clear</a></div>
     </div>
 
     <div class="row" style="margin-top:18px">

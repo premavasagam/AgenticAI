@@ -1,9 +1,63 @@
-import { getSettings, saveSettings, getStats } from './lib/store.js';
+import { getSettings, saveSettings, getStats, getDecks } from './lib/store.js';
+import { pdfUrlFor, isYouTubeWatch, isArxivAbs } from './lib/sources.js';
 
 const $ = (id) => document.getElementById(id);
 const app = (hash) => chrome.tabs.create({ url: chrome.runtime.getURL('app.html') + '#' + hash });
 
 let tab;
+let blocked = false;
+let needsOrigin = null; // PDF on a site we don't have access to yet
+
+// People sometimes paste a link into "Focus on". Recall reads the open tab, so offer to open the link instead.
+function checkFocusForLink() {
+  const v = $('focus').value.trim();
+  const isLink = /^(https?:\/\/|www\.)\S+$/i.test(v);
+  $('linkHint').classList.toggle('hidden', !isLink);
+  $('go').disabled = blocked || isLink;
+}
+
+function setSource(label, title, badge = '') {
+  $('srcLabel').textContent = label;
+  $('pageTitle').textContent = title;
+  $('kind').textContent = badge;
+  $('kind').classList.toggle('hidden', !badge);
+}
+
+async function describeTab() {
+  const title = tab?.title || 'Untitled';
+  if (isYouTubeWatch(tab.url)) return setSource("This video's transcript", title.replace(/ - YouTube$/, ''), '▶ Video');
+  const pdf = pdfUrlFor(tab.url);
+  if (pdf) {
+    if (isArxivAbs(tab.url)) setSource('The full paper (PDF) behind this abstract', title.replace(/^\[[^\]]+\]\s*/, ''), '📄 arXiv');
+    else setSource('This PDF', title, /arxiv\.org/.test(pdf) ? '📄 arXiv' : '📄 PDF');
+    const origin = new URL(pdf).origin + '/*';
+    if (!/^https:\/\/([a-z]+\.)?arxiv\.org/.test(pdf) && !(await chrome.permissions.contains({ origins: [origin] }))) needsOrigin = origin;
+    if (!isArxivAbs(tab.url)) return; // can't script the PDF viewer; selection is not readable there
+  } else {
+    setSource('This page', title);
+  }
+  try {
+    const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => [String(getSelection() || '').trim().length, document.contentType] });
+    const [selLen, type] = res.result;
+    if (type === 'application/pdf') setSource('This PDF', title, '📄 PDF');
+    else if (selLen > 0) setSource(`Your selection (${selLen.toLocaleString()} characters) on`, title.replace(/^\[[^\]]+\]\s*/, ''), '✂ Selection');
+  } catch {
+    if (pdf) return;
+    const own = tab?.url?.startsWith(chrome.runtime.getURL(''));
+    setSource(own ? "You're on a Recall page" : "Chrome doesn't let extensions read this tab", 'Go to an article, PDF or YouTube video, then open Recall');
+    $('pageTitle').style.whiteSpace = 'normal';
+    $('go').disabled = true;
+    blocked = true;
+  }
+}
+
+async function fillDecks() {
+  const decks = Object.values(await getDecks()).sort((a, b) => (b.updated || b.created) - (a.updated || a.created));
+  const sel = $('target');
+  sel.replaceChildren(new Option('New deck', ''));
+  for (const d of decks) sel.append(new Option(`${d.title} (${d.cards.length})`, d.id));
+  $('targetRow').classList.toggle('hidden', !decks.length);
+}
 
 async function init() {
   const settings = await getSettings();
@@ -13,15 +67,8 @@ async function init() {
   $('nokey').classList.toggle('hidden', !!settings.apiKey || settings.provider === 'openai');
 
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  $('pageTitle').textContent = tab?.title || 'Untitled';
-  try {
-    const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => String(getSelection() || '').trim().length });
-    if (res.result > 0) $('srcLabel').textContent = `Your selection (${res.result.toLocaleString()} characters) on`;
-  } catch {
-    $('srcLabel').textContent = "Can't read this page";
-    $('go').disabled = true;
-  }
-
+  await describeTab();
+  await fillDecks();
   await renderStats();
   const { job } = await chrome.storage.session.get('job');
   if (job && Date.now() - job.at < 5 * 60 * 1000) renderJob(job);
@@ -47,7 +94,7 @@ function renderJob(job) {
     el.classList.add('row');
   }
   el.append(document.createTextNode(job.message));
-  $('go').disabled = job.state === 'working';
+  $('go').disabled = blocked || job.state === 'working';
 }
 
 chrome.storage.session.onChanged.addListener((changes) => {
@@ -58,11 +105,26 @@ chrome.storage.local.onChanged.addListener((changes) => {
 });
 
 $('go').addEventListener('click', async () => {
+  // Must be the first await: Chrome only shows the permission prompt during the click.
+  if (needsOrigin) {
+    const ok = await chrome.permissions.request({ origins: [needsOrigin] });
+    if (!ok) { renderJob({ state: 'error', message: 'Recall needs permission to download this PDF.' }); return; }
+    needsOrigin = null;
+  }
   const count = Number($('count').value);
   const difficulty = $('difficulty').value;
   await saveSettings({ count, difficulty });
   renderJob({ state: 'working', message: 'Starting…' });
-  chrome.runtime.sendMessage({ type: 'generate', tabId: tab.id, count, difficulty, focus: $('focus').value.trim() });
+  chrome.runtime.sendMessage({ type: 'generate', tabId: tab.id, count, difficulty, focus: $('focus').value.trim(), deckId: $('target').value });
+});
+
+$('focus').addEventListener('input', checkFocusForLink);
+$('openLink').addEventListener('click', async () => {
+  let url = $('focus').value.trim();
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  $('focus').value = '';
+  await chrome.tabs.create({ url });
+  window.close();
 });
 
 $('reviewBtn').addEventListener('click', () => app('review'));

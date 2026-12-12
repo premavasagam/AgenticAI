@@ -1,4 +1,4 @@
-import { getSettings, saveSettings, updateBadge } from './lib/store.js';
+import { getSettings, saveSettings, updateBadge, exportAll } from './lib/store.js';
 import { PROVIDERS, generateStudySet } from './lib/llm.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,8 +17,27 @@ async function load() {
   const s = await getSettings();
   for (const f of fields) $(f).value = s[f];
   $('dailyReminder').checked = s.dailyReminder;
+  $('readingPrompt').checked = s.readingPrompt && (await chrome.permissions.contains({ origins: ['<all_urls>'] }));
+  renderMuted(s.mutedHosts);
   syncProvider();
 }
+
+function renderMuted(hosts) {
+  $('mutedRow').classList.toggle('hidden', !hosts.length);
+  $('muted').textContent = hosts.join(', ');
+}
+
+$('readingPrompt').addEventListener('change', async (e) => {
+  if (e.target.checked) {
+    // first await in the click: Chrome shows the permission prompt
+    const ok = await chrome.permissions.request({ origins: ['<all_urls>'] });
+    if (!ok) { e.target.checked = false; msg('The reading prompt needs access to the pages you read.', 'err'); return; }
+  }
+  await saveSettings({ readingPrompt: e.target.checked });
+  const r = await chrome.runtime.sendMessage({ type: 'sync-reading-prompt' });
+  msg(r?.ok ? (e.target.checked ? 'Reading prompt on ✓ (reload open tabs to see it)' : 'Reading prompt off') : r?.error || 'Could not update', r?.ok ? 'ok' : 'err');
+});
+$('clearMuted').addEventListener('click', async () => { await saveSettings({ mutedHosts: [] }); renderMuted([]); msg('Cleared ✓', 'ok'); });
 
 async function save() {
   const patch = Object.fromEntries(fields.map((f) => [f, $(f).value.trim()]));
@@ -58,9 +77,9 @@ $('test').addEventListener('click', async () => {
 });
 
 $('backup').addEventListener('click', async () => {
-  const data = await chrome.storage.local.get(['decks', 'stats']);
+  const data = await exportAll();
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'recall', version: 1, ...data }, null, 2)], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
   a.download = `recall-backup-${new Date().toLocaleDateString('en-CA')}.json`;
   a.click();
 });
@@ -71,7 +90,7 @@ $('restore').addEventListener('change', async (e) => {
     const data = JSON.parse(await file.text());
     if (data.app !== 'recall' || typeof data.decks !== 'object') throw new Error();
     const { decks = {} } = await chrome.storage.local.get('decks');
-    await chrome.storage.local.set({ decks: { ...decks, ...data.decks }, ...(data.stats ? { stats: data.stats } : {}) });
+    await chrome.storage.local.set({ decks: { ...decks, ...data.decks }, ...(data.stats ? { stats: data.stats } : {}), ...(data.texts || {}) });
     await updateBadge();
     msg(`Restored ${Object.keys(data.decks).length} decks ✓`, 'ok');
   } catch {

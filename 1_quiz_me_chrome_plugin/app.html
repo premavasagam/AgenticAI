@@ -28,7 +28,7 @@
       <div id="decks" class="decks"></div>
       <div id="empty" class="empty hidden">
         <h2>No decks yet</h2>
-        <p class="muted">Open any article, paper or docs page, click the Recall icon and hit <b>Make flashcards + quiz</b>.<br />You can also right-click selected text → <i>Recall: make flashcards from selection</i>.</p>
+        <p class="muted">Open an article, an arXiv paper, a PDF or a YouTube video, click the Recall icon and hit <b>Make flashcards + quiz</b>.<br />You can also right-click selected text → <i>Recall: make flashcards from selection</i>.</p>
       </div>
     </section>
 
@@ -56,13 +56,20 @@
       </div>
 
       <div id="tab-cards" class="tabpane">
-        <div class="flip-wrap">
+        <div class="flip-wrap" id="flipWrap">
           <div class="flip" id="flip" tabindex="0">
             <div class="face front"><span class="pill" id="fTag"></span><div class="qtext" id="fFront"></div><div class="hint small muted">Click or press <span class="kbd">Space</span> to flip</div></div>
-            <div class="face back"><div class="small muted label">Answer</div><div class="atext" id="fBack"></div></div>
+            <div class="face back">
+              <div class="small muted label">Answer</div>
+              <div class="atext" id="fBack"></div>
+              <blockquote class="quote hidden" id="fQuote"></blockquote>
+              <div class="note hidden" id="fNote"></div>
+            </div>
           </div>
         </div>
-        <div class="row center">
+        <div class="empty hidden" id="noCards"><h2>No cards in this deck</h2><p class="muted">Add your own from the <b>All cards</b> tab.</p></div>
+        <div class="tools" id="flipTools"></div>
+        <div class="row center" id="flipNav">
           <button id="prev">← Prev</button>
           <span class="muted" id="fCount"></span>
           <button id="next">Next →</button>
@@ -75,6 +82,11 @@
       </div>
 
       <div id="tab-list" class="tabpane hidden">
+        <div class="row" style="margin-bottom:12px">
+          <span class="muted small" id="listInfo"></span>
+          <span class="spacer"></span>
+          <button class="primary" id="addCard">+ Add card</button>
+        </div>
         <div id="cardList" class="cardlist"></div>
       </div>
     </section>
@@ -84,14 +96,29 @@
       <div class="row review-top">
         <h2 id="reviewTitle">Review</h2>
         <span class="spacer"></span>
+        <label class="switch" title="Type your answer and let AI check it"><input type="checkbox" id="typeMode" /><span></span> Type answers</label>
         <span class="muted" id="reviewLeft"></span>
       </div>
       <div class="progress"><div id="reviewBar"></div></div>
       <div class="card rcard" id="rcard">
         <div class="small muted" id="rDeck"></div>
         <div class="qtext" id="rFront"></div>
-        <div class="rback hidden" id="rBackBox"><hr /><div class="atext" id="rBack"></div></div>
+        <div class="rback hidden" id="rBackBox">
+          <hr /><div class="atext" id="rBack"></div>
+          <blockquote class="quote hidden" id="rQuote"></blockquote>
+          <div class="note hidden" id="rNote"></div>
+        </div>
       </div>
+      <form class="typebox hidden" id="typeBox">
+        <textarea id="typed" rows="2" placeholder="Type your answer… (Enter to check, Shift+Enter for a new line)"></textarea>
+        <div class="row">
+          <button class="primary" type="submit" id="checkBtn">Check answer</button>
+          <button type="button" id="dunno">I don't know</button>
+          <span class="spacer"></span>
+          <span class="small muted">AI compares meaning, not exact words</span>
+        </div>
+      </form>
+      <div class="verdict hidden" id="verdict"></div>
       <div class="row center" id="showRow">
         <button class="primary big" id="show">Show answer <span class="kbd">Space</span></button>
       </div>
@@ -101,6 +128,7 @@
         <button data-g="3" class="g good"><b>Good</b><span></span><span class="kbd">3</span></button>
         <button data-g="4" class="g easy"><b>Easy</b><span></span><span class="kbd">4</span></button>
       </div>
+      <div class="tools hidden" id="reviewTools"></div>
       <div class="empty hidden" id="reviewDone">
         <div style="font-size:44px">🎉</div>
         <h2>All caught up</h2>
@@ -109,6 +137,38 @@
       </div>
     </section>
   </main>
+
+  <!-- CARD EDITOR -->
+  <dialog id="editor" class="card">
+    <form method="dialog" id="editorForm">
+      <h3 id="edTitle">Edit card</h3>
+      <div class="seg" id="edType">
+        <button type="button" data-type="basic" class="on">Question &amp; answer</button>
+        <button type="button" data-type="cloze">Fill in the blank</button>
+      </div>
+      <div id="edBasic">
+        <label for="edFront">Question</label>
+        <textarea id="edFront" rows="2"></textarea>
+        <label for="edBack">Answer</label>
+        <textarea id="edBack" rows="3"></textarea>
+      </div>
+      <div id="edCloze" class="hidden">
+        <label for="edClozeText">Sentence: wrap the hidden part in {{double braces}}</label>
+        <textarea id="edClozeText" rows="3" placeholder="Attention scores are divided by {{the square root of d_k}}."></textarea>
+        <div class="small muted" id="edClozePreview"></div>
+      </div>
+      <label for="edTag">Tag (optional)</label>
+      <input id="edTag" />
+      <div class="err small" id="edErr"></div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="danger" id="edDelete">Delete card</button>
+        <span class="spacer"></span>
+        <button type="button" id="edCancel">Cancel</button>
+        <button type="submit" class="primary" id="edSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast hidden" id="toast"></div>
   <script type="module" src="app.js"></script>
 </body>
