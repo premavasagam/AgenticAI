@@ -27,17 +27,19 @@
     const mins = Math.max(1, Math.round(words / 230));
     shadow.innerHTML = `
       <style>
-        .chip{font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#1f1d1a;border:1px solid #e7e1d7;
-          border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:12px 14px;display:flex;align-items:center;gap:10px;max-width:360px;
-          animation:in .35s cubic-bezier(.2,.8,.3,1)}
-        @keyframes in{from{transform:translateY(16px);opacity:0}}
-        img{width:28px;height:28px}
-        .t b{display:block}
-        .t span{color:#6f6a62;font-size:12px}
-        button{font:600 13px inherit;border-radius:9px;padding:7px 12px;cursor:pointer;border:1px solid #e8590c;background:#e8590c;color:#fff;white-space:nowrap}
-        .x{background:none;border:none;color:#6f6a62;padding:4px 6px;font-size:16px}
-        .mute{background:none;border:none;color:#6f6a62;padding:0;font:12px inherit;text-decoration:underline;cursor:pointer}
-        @media (prefers-color-scheme: dark){.chip{background:#211f1c;color:#f1ece4;border-color:#34312c}.t span,.x,.mute{color:#a49d92}}
+        .chip{font:14px/1.4 "Segoe UI Variable Text","SF Pro Text",Inter,system-ui,sans-serif;color:#eceef6;
+          background:rgba(13,15,24,.82);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(139,123,255,.45);
+          border-radius:16px;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 16px 40px rgba(0,0,0,.45),0 0 30px rgba(124,92,255,.35);
+          padding:12px 14px;display:flex;align-items:center;gap:11px;max-width:380px;animation:in .5s cubic-bezier(.34,1.56,.64,1)}
+        @keyframes in{from{transform:translateY(24px) scale(.96);opacity:0}}
+        img{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(124,92,255,.7))}
+        .t b{display:block;font-weight:700}
+        .t span{color:#a3a9c2;font-size:12px}
+        button{font:600 13px inherit;border-radius:10px;padding:8px 13px;cursor:pointer;border:none;color:#fff;white-space:nowrap;
+          background:linear-gradient(135deg,#7c5cff,#22d3ee);box-shadow:0 0 18px rgba(124,92,255,.5)}
+        button:hover{filter:brightness(1.1)}
+        .x{background:none;box-shadow:none;color:#8b91a8;padding:4px 6px;font-size:17px}
+        .mute{background:none;box-shadow:none;color:#8b91a8;padding:0;font:12px inherit;text-decoration:underline;cursor:pointer}
       </style>
       <div class="chip">
         <img src="${chrome.runtime.getURL('icons/icon48.png')}" alt="">

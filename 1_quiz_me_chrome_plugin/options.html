@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <title>Recall · Settings</title>
   <link rel="icon" href="icons/icon32.png" />
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <style>
     main { max-width: 600px; margin: 40px auto; padding: 0 24px; }
@@ -53,6 +54,7 @@
         <div style="flex:1"><label for="count">Cards per page</label><select id="count"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
         <div style="flex:1"><label for="difficulty">Level</label><select id="difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
       </div>
+      <div><label for="theme">Theme</label><select id="theme"><option value="dark">Dark (neon)</option><option value="light">Light</option><option value="system">Match my system</option></select></div>
       <label class="check"><input type="checkbox" id="dailyReminder" /> Remind me when cards are due (at most every 6 hours)</label>
       <label class="check"><input type="checkbox" id="readingPrompt" /> After I read ~70% of a long article, offer to make flashcards</label>
       <div class="help" style="margin-top:-8px">Needs access to the pages you read. Recall only checks the page length and scroll position; nothing is sent anywhere unless you click <b>Make cards</b>.</div>

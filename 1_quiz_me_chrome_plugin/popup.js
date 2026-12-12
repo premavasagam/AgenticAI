@@ -1,5 +1,8 @@
 import { getSettings, saveSettings, getStats, getDecks } from './lib/store.js';
 import { pdfUrlFor, isYouTubeWatch, isArxivAbs } from './lib/sources.js';
+import { initTheme } from './lib/theme.js';
+
+initTheme();
 
 const $ = (id) => document.getElementById(id);
 const app = (hash) => chrome.tabs.create({ url: chrome.runtime.getURL('app.html') + '#' + hash });

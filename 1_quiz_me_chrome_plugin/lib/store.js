@@ -222,6 +222,11 @@ async function logReview(grade) {
   await chrome.storage.local.set({ stats });
 }
 
+export async function getActivity() {
+  const { stats = { days: {} } } = await chrome.storage.local.get('stats');
+  return stats.days || {};
+}
+
 export async function getStats() {
   const { stats = { days: {} } } = await chrome.storage.local.get('stats');
   const decks = Object.values(await getDecks());

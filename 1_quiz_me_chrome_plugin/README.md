@@ -27,6 +27,11 @@ A Chrome extension that turns **articles, arXiv papers, PDFs and YouTube videos*
 - **⌨ Type your answer:** fill-in-the-blank answers are checked instantly on your device. Other answers are graded by AI on meaning, not exact wording; it tells you what you missed and suggests a grade (★).
 - **💡 Ask AI about a card:** "Explain more", "Example", "Why it matters", or any question you type, answered from the original source. 📌 Pin a good answer to the card.
 
+**Look and feel**
+- **Neon dark theme** (default) with glass panels and gradient accents, plus a clean **light theme**. Switch with ☀/☾ in the top bar or popup, or choose *Match my system* in Settings.
+- **Motion:** spring card flips, sliding card changes, a pop on correct quiz answers, a shake on wrong ones, a progress ring in Review, and confetti when you finish a session. All motion turns off if your system prefers reduced motion.
+- **Study heatmap:** a calendar of your reviews over the last 6 months, with active days and your best streak. Each deck shows a progress ring for the share of cards you've studied.
+
 **Habits**
 - **Reading prompt (opt-in):** after you read about 70% of a long article, a small chip offers to make cards. You can turn it off for individual sites.
 - The toolbar badge shows how many cards are due, and an optional reminder notification nudges you.
@@ -74,6 +79,8 @@ app.html: flashcards · quiz · review (lib/srs.js = SM-2, typed answers graded 
 | `lib/srs.js` | Spaced-repetition scheduling (SM-2 variant) |
 | `lib/store.js` | Decks, cards, sources, stats, badge, Anki export, backup |
 | `popup.*`, `app.*`, `options.*` | User interface |
+| `lib/theme.js`, `theme-init.js` | Dark/light theme, applied before first paint |
+| `lib/confetti.js` | Session-complete confetti (canvas, no library) |
 | `vendor/pdfjs/` | Mozilla pdf.js 6.2 (Apache-2.0) |
 
 ## Permissions
@@ -101,5 +108,5 @@ Recall asks for as little as possible. By default it can only read the tab you c
 6. **Review with typed answers (40s).** Turn on **Type answers**. Type a half-right answer and the AI says what you missed and suggests Hard ★. Type a fill-in-the-blank answer for an instant check.
 7. **Edit (15s).** Press E, fix a card, add your own fill-in-the-blank card.
 8. **Reading prompt (15s).** Scroll a long blog post and the "Finished reading?" chip appears.
-9. **Library + badge (15s).** Show stats, streak, the due count on the toolbar, and Export to Anki.
+9. **Library + badge (15s).** Show the study heatmap, deck rings, streak, the due count on the toolbar, and Export to Anki. Tap ☀ to show the light theme.
 10. **Close (10s).** "Papers, posts and talks become things I actually remember. Works with Gemini's free tier, Claude, OpenAI, or a local model."

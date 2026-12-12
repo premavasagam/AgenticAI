@@ -2,6 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8" />
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <style>
     body { width: 340px; padding: 16px; }
@@ -24,7 +25,8 @@
   <header class="row">
     <span class="logo"><img src="icons/icon48.png" alt="" />Recall</span>
     <span class="spacer"></span>
-    <button class="ghost" id="settings" title="Settings">⚙︎</button>
+    <button class="ghost theme-btn" data-theme-btn title="Toggle theme">☀</button>
+    <button class="ghost theme-btn" id="settings" title="Settings">⚙︎</button>
   </header>
 
   <div class="warn hidden" id="nokey">Add your free API key in <a href="#" id="nokeyLink">Settings</a> to start.</div>

@@ -5,6 +5,11 @@ import {
 import { previewIntervals, formatInterval } from './lib/srs.js';
 import { askAboutCard, ASK_PRESETS, textFragmentUrl, gradeAnswer, parseCloze } from './lib/llm.js';
 import { locationUrl, fmtTime } from './lib/sources.js';
+import { initTheme } from './lib/theme.js';
+import { confetti } from './lib/confetti.js';
+import { getActivity } from './lib/store.js';
+
+initTheme();
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -232,6 +237,7 @@ async function showLibrary() {
     stat(s.cards, `cards in ${s.decks} deck${s.decks === 1 ? '' : 's'}`),
     stat(s.mastered, 'mastered (21d+)')
   );
+  renderActivity(await getActivity(), s);
 
   const q = $('search').value.trim().toLowerCase();
   const decks = Object.values(await getDecks())
@@ -240,21 +246,25 @@ async function showLibrary() {
   $('empty').classList.toggle('hidden', decks.length > 0 || !!q);
   const now = Date.now();
   $('decks').replaceChildren(
-    ...decks.map((d) => {
+    ...decks.map((d, i) => {
       const due = d.cards.filter((c) => c.due <= now).length;
       const learned = d.cards.filter((c) => c.reps > 0).length;
       const pct = d.cards.length ? Math.round((100 * learned) / d.cards.length) : 0;
       const srcs = deckSources(d);
       const first = srcs[0] || {};
       const srcText = srcs.length > 1 ? `${srcs.length} sources` : `${KIND_ICON[first.kind] || '🌐'} ${first.kind === 'selection' ? 'Selection · ' : ''}${host(first.url)}`;
+      const mastered = d.cards.filter((c) => c.interval >= 21).length;
       const node = el(
         'div',
-        { className: 'card deck' },
-        el('div', { className: 'row' }, due ? el('span', { className: 'pill', textContent: `${due} due` }) : el('span', { className: 'small muted', textContent: '✓ up to date' }), el('span', { className: 'spacer' }), el('span', { className: 'small muted', textContent: ago(d.updated || d.created) })),
+        { className: 'card deck', style: `animation-delay:${Math.min(i, 12) * 45}ms` },
+        el('div', { className: 'row' }, due ? el('span', { className: 'pill hot', textContent: `${due} due` }) : el('span', { className: 'small muted', textContent: '✓ up to date' }), el('span', { className: 'spacer' }), el('span', { className: 'small muted', textContent: ago(d.updated || d.created) })),
         el('h3', { textContent: d.title }),
         el('div', { className: 'small muted src', textContent: srcText }),
-        el('div', { className: 'meter' }, el('div', { style: `width:${pct}%` })),
-        el('div', { className: 'small muted', textContent: `${d.cards.length} cards · ${d.quiz?.length || 0} quiz questions · ${pct}% studied` })
+        el('div', { className: 'foot' },
+          ring(pct),
+          el('div', { className: 'small muted' },
+            el('div', { textContent: `${d.cards.length} cards · ${d.quiz?.length || 0} quiz questions` }),
+            el('div', { textContent: `${pct}% studied · ${mastered} mastered` })))
       );
       node.addEventListener('click', () => (location.hash = 'deck=' + d.id));
       return node;
@@ -339,7 +349,12 @@ function renderFlip() {
   $('fCount').textContent = `${idx + 1} / ${order.length}`;
 }
 const flip = () => $('flip').classList.toggle('flipped');
-const step = (d) => { if (!order.length) return; idx = (idx + d + order.length) % order.length; renderFlip(); };
+const step = (d) => {
+  if (!order.length) return;
+  idx = (idx + d + order.length) % order.length;
+  renderFlip();
+  animate($('flipWrap'), d > 0 ? 'anim-slideL' : 'anim-slideR');
+};
 $('flip').addEventListener('click', flip);
 $('prev').addEventListener('click', () => step(-1));
 $('next').addEventListener('click', () => step(1));
@@ -418,6 +433,7 @@ function renderQuiz() {
   if (s.i >= qs.length) {
     const pct = Math.round((100 * s.score) / qs.length);
     const verdict = pct === 100 ? 'Flawless.' : pct >= 70 ? 'Solid. Review the misses below.' : 'Worth another pass. The cards will help.';
+    if (pct >= 80 && !s.celebrated) { s.celebrated = true; setTimeout(() => confetti({ count: 120 }), 150); }
     const row = el('div', { className: 'row center' });
     if (s.missed.length) {
       const add = el('button', { className: 'primary', textContent: `Add ${s.missed.length} missed question${s.missed.length > 1 ? 's' : ''} to review` });
@@ -510,7 +526,10 @@ async function nextCard() {
   current = queue.shift();
   revealed = false;
   suggested = null;
-  $('reviewBar').style.width = total ? `${(100 * done) / total}%` : '100%';
+  const pct = total ? Math.round((100 * done) / total) : 100;
+  $('reviewBar').style.width = pct + '%';
+  $('pring').querySelector('.bar').style.strokeDashoffset = String(100.5 * (1 - pct / 100));
+  $('pringTxt').textContent = pct + '%';
   const finished = !current;
   ['reviewTools', 'verdict', 'grades', 'typeBox'].forEach((id) => $(id).classList.add('hidden'));
   document.querySelectorAll('.g').forEach((b) => b.classList.remove('suggested'));
@@ -521,8 +540,10 @@ async function nextCard() {
     $('reviewLeft').textContent = '';
     const next = await nextDueTime();
     $('reviewDoneMsg').textContent = (done ? `You reviewed ${done} card${done > 1 ? 's' : ''}. ` : 'Nothing is due right now. ') + (next ? `Next card is due in ${formatInterval(Math.max(60000, next - Date.now()))}.` : '');
+    if (done) confetti();
     return;
   }
+  animate($('rcard'), 'enter');
   $('reviewLeft').textContent = `${queue.length + 1} left`;
   $('rDeck').textContent = reviewDeckId ? (current.card.cloze ? 'fill in the blank' : current.card.tag || '') : current.deckTitle;
   renderFace($('rFront'), current.card, 'front');
@@ -618,5 +639,60 @@ const reviewTools = renderTools(
     fillBack($('rQuote'), $('rNote'), current.card);
   }
 );
+
+// ---------------- visual helpers ----------------
+function animate(node, cls) {
+  node.classList.remove(cls);
+  void node.offsetWidth; // restart the animation
+  node.classList.add(cls);
+}
+
+function ring(pct) {
+  const C = 2 * Math.PI * 18;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 46 46');
+  const mk = (cls, off) => {
+    const c = document.createElementNS(svgNS, 'circle');
+    c.setAttribute('class', cls); c.setAttribute('cx', 23); c.setAttribute('cy', 23); c.setAttribute('r', 18);
+    if (off != null) { c.setAttribute('stroke-dasharray', C); c.setAttribute('stroke-dashoffset', C); requestAnimationFrame(() => requestAnimationFrame(() => c.setAttribute('stroke-dashoffset', off))); }
+    return c;
+  };
+  svg.append(mk('track'), mk('bar', C * (1 - pct / 100)));
+  return el('div', { className: 'ring', title: `${pct}% studied` }, svg, el('b', { textContent: pct + '%' }));
+}
+
+// GitHub-style calendar of reviews over the last ~26 weeks.
+function renderActivity(days, s) {
+  const WEEKS = 26;
+  const key = (d) => d.toLocaleDateString('en-CA');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const start = new Date(today); start.setDate(start.getDate() - start.getDay() - (WEEKS - 1) * 7); // a Sunday
+  const cells = [];
+  let total = 0, activeDays = 0, best = 0, run = 0;
+  for (let d = new Date(start); d <= today || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
+    const k = key(d);
+    const n = days[k]?.reviews || 0;
+    const future = d > today;
+    if (!future) { total += n; if (n) { activeDays++; run++; best = Math.max(best, run); } else run = 0; }
+    const lvl = n === 0 ? 0 : n < 5 ? 1 : n < 15 ? 2 : n < 30 ? 3 : 4;
+    const label = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    cells.push(el('i', { className: `l${lvl}${k === key(today) ? ' today' : ''}${future ? ' future' : ''}`, title: `${label}: ${n} review${n === 1 ? '' : 's'}` }));
+    if (cells.length > 400) break;
+  }
+  const legend = el('div', { className: 'heat-legend small muted' }, document.createTextNode('Less '),
+    ...[0, 1, 2, 3, 4].map((l) => el('i', { className: `l${l}`, style: `background:var(--heat-${l})` })), document.createTextNode(' More'));
+  $('activity').replaceChildren(
+    el('div', { className: 'head' },
+      el('h3', { textContent: 'Study activity' }),
+      el('span', { className: 'small muted' }, el('span', { className: 'k grad-text', textContent: total.toLocaleString() }), document.createTextNode(' reviews in 6 months')),
+      el('span', { className: 'small muted' }, el('span', { className: 'k', textContent: String(activeDays) }), document.createTextNode(' active days')),
+      el('span', { className: 'small muted' }, el('span', { className: 'k', textContent: String(best) }), document.createTextNode(' best streak')),
+      el('span', { className: 'spacer' }),
+      el('span', { className: 'small muted', textContent: s.streak ? `🔥 ${s.streak}-day streak, keep it going` : 'Review today to start a streak' })),
+    el('div', { className: 'heat' }, ...cells),
+    legend
+  );
+}
 
 route();

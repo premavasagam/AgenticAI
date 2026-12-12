@@ -1,5 +1,10 @@
 import { getSettings, saveSettings, updateBadge, exportAll } from './lib/store.js';
 import { PROVIDERS, generateStudySet } from './lib/llm.js';
+import { initTheme, getThemePref, setThemePref } from './lib/theme.js';
+
+initTheme();
+document.getElementById('theme').value = getThemePref();
+document.getElementById('theme').addEventListener('change', (e) => setThemePref(e.target.value));
 
 const $ = (id) => document.getElementById(id);
 const fields = ['provider', 'apiKey', 'model', 'baseUrl', 'count', 'difficulty'];

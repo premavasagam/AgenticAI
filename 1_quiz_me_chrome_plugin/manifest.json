@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Recall – Turn Any Page into Flashcards",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Turn articles, arXiv papers, PDFs and YouTube videos into flashcards and quizzes with AI, then remember them with spaced repetition.",
   "minimum_chrome_version": "116",
   "action": {

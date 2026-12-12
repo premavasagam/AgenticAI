@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <title>Recall</title>
   <link rel="icon" href="icons/icon32.png" />
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="app.css" />
 </head>
@@ -14,12 +15,15 @@
     <a href="#library" class="navlink" data-view="library">Library</a>
     <a href="#review" class="navlink" data-view="review">Review <span class="pill" id="navDue"></span></a>
     <a href="options.html" class="navlink">Settings</a>
+    <button class="theme-btn" data-theme-btn title="Toggle theme">☀</button>
   </nav>
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
 
   <main>
     <!-- LIBRARY -->
     <section id="view-library" class="view">
       <div class="stats" id="stats"></div>
+      <div class="card activity" id="activity"></div>
       <div class="row lib-head">
         <h2>Your decks</h2>
         <span class="spacer"></span>
@@ -98,6 +102,7 @@
         <span class="spacer"></span>
         <label class="switch" title="Type your answer and let AI check it"><input type="checkbox" id="typeMode" /><span></span> Type answers</label>
         <span class="muted" id="reviewLeft"></span>
+        <div class="pring" id="pring"><svg viewBox="0 0 40 40"><circle class="track" cx="20" cy="20" r="16"/><circle class="bar" cx="20" cy="20" r="16" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><b id="pringTxt">0%</b></div>
       </div>
       <div class="progress"><div id="reviewBar"></div></div>
       <div class="card rcard" id="rcard">
