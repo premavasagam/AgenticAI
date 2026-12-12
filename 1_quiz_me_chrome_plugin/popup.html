@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { width: 340px; padding: 16px; }
+    header { margin-bottom: 14px; }
+    .page { padding: 10px 12px; margin-bottom: 12px; }
+    .page .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .go { width: 100%; padding: 11px; font-size: 14px; margin-top: 4px; }
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+    .status.working { background: var(--accent-soft); color: var(--accent); }
+    .status.error { background: var(--bad-soft); color: var(--bad); }
+    .status.done { background: var(--good-soft); color: var(--good); }
+    .review { margin-top: 14px; padding: 12px; }
+    .due-num { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1; }
+    .warn { background: var(--accent-soft); color: var(--accent); padding: 8px 10px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; }
+    footer { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="row">
+    <span class="logo"><img src="icons/icon48.png" alt="" />Recall</span>
+    <span class="spacer"></span>
+    <button class="ghost" id="settings" title="Settings">⚙︎</button>
+  </header>
+
+  <div class="warn hidden" id="nokey">Add your free API key in <a href="#" id="nokeyLink">Settings</a> to start.</div>
+
+  <div class="card page">
+    <div class="small muted" id="srcLabel">This page</div>
+    <div class="t" id="pageTitle">…</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <label for="count">Cards</label>
+      <select id="count"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select>
+    </div>
+    <div>
+      <label for="difficulty">Level</label>
+      <select id="difficulty">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="expert">Expert</option>
+      </select>
+    </div>
+  </div>
+  <label for="focus">Focus on (optional)</label>
+  <input id="focus" placeholder="e.g. the method, key formulas, exam topics" />
+
+  <button class="primary go" id="go">Make flashcards + quiz</button>
+  <div class="small muted" style="text-align:center;margin-top:6px">Tip: select text first to study just that part · <span class="kbd">Alt</span>+<span class="kbd">Shift</span>+<span class="kbd">R</span></div>
+
+  <div class="status hidden" id="status"></div>
+
+  <div class="card review row">
+    <div>
+      <div class="due-num" id="due">0</div>
+      <div class="small muted">cards due now</div>
+    </div>
+    <span class="spacer"></span>
+    <div style="text-align:right">
+      <button class="primary" id="reviewBtn">Review</button>
+      <div class="small muted" id="streak" style="margin-top:4px"></div>
+    </div>
+  </div>
+
+  <footer class="row">
+    <button class="ghost" id="library">📚 Library</button>
+    <span class="spacer"></span>
+    <span class="small muted" id="totals"></span>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

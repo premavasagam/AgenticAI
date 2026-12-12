@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Recall</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <nav class="top">
+    <a class="logo" href="#library"><img src="icons/icon48.png" alt="" />Recall</a>
+    <span class="spacer"></span>
+    <a href="#library" class="navlink" data-view="library">Library</a>
+    <a href="#review" class="navlink" data-view="review">Review <span class="pill" id="navDue"></span></a>
+    <a href="options.html" class="navlink">Settings</a>
+  </nav>
+
+  <main>
+    <!-- LIBRARY -->
+    <section id="view-library" class="view">
+      <div class="stats" id="stats"></div>
+      <div class="row lib-head">
+        <h2>Your decks</h2>
+        <span class="spacer"></span>
+        <input id="search" placeholder="Search decks and cards…" style="max-width:260px" />
+      </div>
+      <div id="decks" class="decks"></div>
+      <div id="empty" class="empty hidden">
+        <h2>No decks yet</h2>
+        <p class="muted">Open any article, paper or docs page, click the Recall icon and hit <b>Make flashcards + quiz</b>.<br />You can also right-click selected text → <i>Recall: make flashcards from selection</i>.</p>
+      </div>
+    </section>
+
+    <!-- DECK -->
+    <section id="view-deck" class="view">
+      <div class="deck-head">
+        <div>
+          <h1 id="deckTitle" contenteditable="true" spellcheck="false" title="Click to rename"></h1>
+          <div class="small muted" id="deckMeta"></div>
+        </div>
+        <div class="row">
+          <button id="deckReview" class="primary">Review this deck</button>
+          <button id="deckExport" title="Download for Anki">Export to Anki</button>
+          <button id="deckDelete" class="danger">Delete</button>
+        </div>
+      </div>
+      <div class="card takeaways" id="takeawaysBox">
+        <div class="small muted label">Key takeaways</div>
+        <ul id="takeaways"></ul>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="cards">Flashcards</button>
+        <button class="tab" data-tab="quiz">Quiz</button>
+        <button class="tab" data-tab="list">All cards</button>
+      </div>
+
+      <div id="tab-cards" class="tabpane">
+        <div class="flip-wrap">
+          <div class="flip" id="flip" tabindex="0">
+            <div class="face front"><span class="pill" id="fTag"></span><div class="qtext" id="fFront"></div><div class="hint small muted">Click or press <span class="kbd">Space</span> to flip</div></div>
+            <div class="face back"><div class="small muted label">Answer</div><div class="atext" id="fBack"></div></div>
+          </div>
+        </div>
+        <div class="row center">
+          <button id="prev">← Prev</button>
+          <span class="muted" id="fCount"></span>
+          <button id="next">Next →</button>
+          <button class="ghost" id="shuffle" title="Shuffle">⤮ Shuffle</button>
+        </div>
+      </div>
+
+      <div id="tab-quiz" class="tabpane hidden">
+        <div class="card quiz" id="quizBox"></div>
+      </div>
+
+      <div id="tab-list" class="tabpane hidden">
+        <div id="cardList" class="cardlist"></div>
+      </div>
+    </section>
+
+    <!-- REVIEW -->
+    <section id="view-review" class="view">
+      <div class="row review-top">
+        <h2 id="reviewTitle">Review</h2>
+        <span class="spacer"></span>
+        <span class="muted" id="reviewLeft"></span>
+      </div>
+      <div class="progress"><div id="reviewBar"></div></div>
+      <div class="card rcard" id="rcard">
+        <div class="small muted" id="rDeck"></div>
+        <div class="qtext" id="rFront"></div>
+        <div class="rback hidden" id="rBackBox"><hr /><div class="atext" id="rBack"></div></div>
+      </div>
+      <div class="row center" id="showRow">
+        <button class="primary big" id="show">Show answer <span class="kbd">Space</span></button>
+      </div>
+      <div class="grades hidden" id="grades">
+        <button data-g="1" class="g again"><b>Again</b><span></span><span class="kbd">1</span></button>
+        <button data-g="2" class="g hard"><b>Hard</b><span></span><span class="kbd">2</span></button>
+        <button data-g="3" class="g good"><b>Good</b><span></span><span class="kbd">3</span></button>
+        <button data-g="4" class="g easy"><b>Easy</b><span></span><span class="kbd">4</span></button>
+      </div>
+      <div class="empty hidden" id="reviewDone">
+        <div style="font-size:44px">🎉</div>
+        <h2>All caught up</h2>
+        <p class="muted" id="reviewDoneMsg"></p>
+        <a class="btn" href="#library">Back to library</a>
+      </div>
+    </section>
+  </main>
+  <div class="toast hidden" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

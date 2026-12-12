@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Recall · Settings</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    main { max-width: 600px; margin: 40px auto; padding: 0 24px; }
+    .box { padding: 22px 24px; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .help { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .check { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--ink); font-size: 14px; }
+    .check input { width: auto; }
+    #msg { font-weight: 600; }
+    #msg.ok { color: var(--good); }
+    #msg.err { color: var(--bad); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="row"><span class="logo"><img src="icons/icon48.png" alt="" />Recall settings</span><span class="spacer"></span><a href="app.html#library">Open library →</a></div>
+
+    <div class="card box">
+      <h3>AI provider</h3>
+      <div>
+        <label for="provider">Provider</label>
+        <select id="provider">
+          <option value="gemini">Google Gemini (free tier available)</option>
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="openai">OpenAI or any OpenAI-compatible API (Groq, Ollama…)</option>
+        </select>
+      </div>
+      <div>
+        <label for="apiKey">API key</label>
+        <input id="apiKey" type="password" placeholder="Paste your key" autocomplete="off" />
+        <div class="help">Stored only in this browser and sent only to the provider you pick. <a id="keyLink" target="_blank">Get a key →</a></div>
+      </div>
+      <div>
+        <label for="model">Model</label>
+        <input id="model" placeholder="" />
+        <div class="help">Leave blank for the default shown.</div>
+      </div>
+      <div id="baseUrlRow" class="hidden">
+        <label for="baseUrl">Base URL</label>
+        <input id="baseUrl" placeholder="https://api.openai.com/v1" />
+        <div class="help">For Ollama use http://localhost:11434/v1 (key can be blank).</div>
+      </div>
+    </div>
+
+    <div class="card box">
+      <h3>Defaults</h3>
+      <div class="row" style="gap:14px">
+        <div style="flex:1"><label for="count">Cards per page</label><select id="count"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+        <div style="flex:1"><label for="difficulty">Level</label><select id="difficulty"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="dailyReminder" /> Remind me when cards are due (at most every 6 hours)</label>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <button class="primary" id="save">Save</button>
+      <button id="test">Test connection</button>
+      <span id="msg"></span>
+    </div>
+
+    <div class="card box">
+      <h3>Your data</h3>
+      <div class="row">
+        <button id="backup">Download backup (JSON)</button>
+        <label class="btn" style="margin:0;color:var(--ink);font-size:13px">Restore backup<input type="file" id="restore" accept="application/json" class="hidden" /></label>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
