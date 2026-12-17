@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { width:340px; padding:16px; min-height:0; }
+  .src { padding:10px 12px; margin-top:12px; }
+  .src .t { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .seg { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:3px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.04); }
+  .seg button { border:none; background:transparent; color:var(--muted); padding:7px 4px; }
+  .seg button.on { background:var(--grad); color:#fff; }
+  .chk { display:flex; gap:8px; align-items:flex-start; margin-top:10px; font-size:12.5px; color:var(--muted); }
+  .chk input { width:auto; margin-top:3px; }
+  .go { width:100%; margin-top:14px; padding:11px; font-size:14px; }
+  .key { margin-top:12px; font-size:12px; }
+</style></head>
+<body>
+  <div class="row"><img src="icons/icon48.png" width="24" height="24" alt=""><h2 style="font-size:17px">Paper Skim</h2><span class="spacer"></span><span class="pill">streaming · JSON</span></div>
+  <div class="card src"><div class="small muted" id="srcLabel">This page</div><div class="t" id="pageTitle">…</div></div>
+
+  <label class="lbl">Output (each has its own JSON schema)</label>
+  <div class="seg" id="modes"><button data-mode="paper" class="on">Paper skim</button><button data-mode="glossary">Glossary</button><button data-mode="quiz">Quiz</button></div>
+
+  <label class="lbl" for="model">Model</label>
+  <select id="model"></select>
+  <label class="chk"><input type="checkbox" id="native"> Also use Gemini's built-in schema enforcement (off = the model must follow the schema from the prompt alone)</label>
+
+  <button class="primary go" id="go">Skim this page</button>
+
+  <div class="key" id="keyStatus"></div>
+  <div id="keyBox" class="hidden" style="margin-top:6px"><input id="keyInput" type="password" placeholder="Paste a Gemini API key (or use extension/.env)"><button id="saveKey" style="margin-top:6px;width:100%">Save key in this browser</button></div>
+  <script type="module" src="popup.js"></script>
+</body></html>

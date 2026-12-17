@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Glossary",
+  "description": "Key terms from the source, each defined in plain words and backed by a quote.",
+  "type": "object",
+  "required": ["topic", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "topic": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "terms": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["term", "definition", "quote", "category"],
+        "additionalProperties": false,
+        "properties": {
+          "term": { "type": "string", "minLength": 2, "maxLength": 60 },
+          "definition": { "type": "string", "minLength": 10, "maxLength": 300 },
+          "quote": { "type": "string", "minLength": 10 },
+          "category": { "type": "string", "enum": ["concept", "method", "metric", "tool", "other"] }
+        }
+      }
+    }
+  }
+}

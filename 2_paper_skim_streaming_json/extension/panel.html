@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Paper Skim</title><link rel="icon" href="icons/icon48.png"><link rel="stylesheet" href="style.css">
+<style>
+  main { max-width:1120px; margin:0 auto; padding:24px 22px 60px; }
+  header h1 { font-size:24px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:16px 0 12px; }
+  .stat { padding:10px 13px; } .stat .k { font:700 17px/1.2 var(--sans); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .banner { padding:12px 15px; border-radius:12px; margin-bottom:12px; border:1px solid var(--line); background:var(--surface); }
+  .banner.ok { border-color:var(--good); background:rgba(52,211,153,.1); } .banner.warn { border-color:var(--warn); background:rgba(251,191,36,.1); } .banner.bad { border-color:var(--bad); background:rgba(251,113,133,.1); }
+  .banner ul { margin:6px 0 0; padding-left:18px; font:12.5px/1.6 var(--mono); }
+  .grid { display:grid; grid-template-columns:1fr 1.1fr; gap:14px; align-items:start; }
+  .stream { overflow:hidden; } .head { display:flex; align-items:center; gap:8px; padding:9px 13px; border-bottom:1px solid var(--line); font-weight:700; font-size:12.5px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--accent2); box-shadow:0 0 10px var(--accent2); animation:blink 1s infinite; } .idle .dot { animation:none; background:var(--good); box-shadow:none; }
+  @keyframes blink { 50% { opacity:.25 } }
+  #raw { margin:0; padding:13px; height:560px; overflow:auto; font:12px/1.6 var(--mono); color:var(--accent2); white-space:pre-wrap; word-break:break-word; background:rgba(0,0,0,.2); }
+  #raw .cursor { display:inline-block; width:7px; height:14px; vertical-align:-2px; background:var(--accent); animation:blink .8s infinite; }
+  #raw .sep { color:var(--warn); }
+  .tabs { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:12px; width:max-content; margin-bottom:10px; background:rgba(255,255,255,.04); }
+  .tabs button { border:none; background:none; color:var(--muted); padding:6px 14px; } .tabs button.on { background:var(--grad); color:#fff; }
+  .out { padding:18px 20px; min-height:200px; }
+  .out h2 { font-size:21px; margin-bottom:6px; } .out h3 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 6px; }
+  .fade { animation:rise .35s ease both; } @keyframes rise { from { opacity:0; transform:translateY(6px) } }
+  .res { padding:9px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:7px; }
+  .res .v { font:700 15px var(--sans); color:var(--accent2); margin-left:6px; }
+  blockquote { margin:5px 0 0; padding:5px 10px; border-left:3px solid var(--accent2); color:var(--muted); font-style:italic; font-size:13px; }
+  .tag { display:inline-block; margin:0 5px 5px 0; }
+  .term { padding:9px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:7px; } .term b { color:var(--accent2); }
+  .q { padding:12px 14px; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; } .q .qt { font-weight:650; margin-bottom:8px; }
+  .opt { display:block; width:100%; text-align:left; margin-bottom:6px; font-weight:500; } .opt.right { border-color:var(--good); background:rgba(52,211,153,.12); } .opt.wrong { border-color:var(--bad); background:rgba(251,113,133,.12); }
+  .expl { font-size:13px; color:var(--muted); margin-top:4px; }
+  .log .a { padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; font-size:13px; } .log ul { margin:6px 0 0; padding-left:18px; font:12px/1.6 var(--mono); }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  @media (max-width:900px) { .grid, .stats { grid-template-columns:1fr; } }
+</style></head>
+<body><main>
+  <header class="row">
+    <img src="icons/icon48.png" width="30" height="30" alt="">
+    <div style="min-width:0;flex:1">
+      <div class="small muted" id="sub">Paper Skim</div>
+      <h1 id="title">Waiting for the model…</h1>
+    </div>
+  </header>
+  <div class="stats">
+    <div class="card stat"><div class="k" id="sModel">–</div><div class="small muted">model</div></div>
+    <div class="card stat"><div class="k" id="sAttempt">1 of max 2</div><div class="small muted">attempt</div></div>
+    <div class="card stat"><div class="k" id="sTtft">–</div><div class="small muted">first token</div></div>
+    <div class="card stat"><div class="k" id="sTime">0.0s</div><div class="small muted">elapsed</div></div>
+    <div class="card stat"><div class="k" id="sTok">0</div><div class="small muted">tokens out</div></div>
+    <div class="card stat"><div class="k" id="sCost">–</div><div class="small muted">cost (paid tier)</div></div>
+  </div>
+  <div class="banner hidden" id="banner"></div>
+  <div class="grid">
+    <div class="card stream" id="streamBox">
+      <div class="head"><span class="dot"></span> Live stream: raw model output <span class="spacer"></span><span class="small muted" id="reqMode"></span></div>
+      <pre id="raw"><span class="cursor"></span></pre>
+    </div>
+    <div>
+      <div class="tabs"><button data-tab="result" class="on">Result</button><button data-tab="json">Validated JSON</button><button data-tab="log">Validation log</button></div>
+      <div class="card out" id="tab-result"></div>
+      <div class="card out hidden" id="tab-json"><pre id="json" style="margin:0;font:12px/1.6 var(--mono);white-space:pre-wrap">Shown once the reply passes validation.</pre></div>
+      <div class="card out hidden log" id="tab-log"><div class="muted">Each attempt and its validation result appear here.</div></div>
+      <div class="actions hidden" id="actions">
+        <button id="copy">Copy JSON</button><button id="download">Download JSON</button>
+        <span class="spacer"></span><button class="primary" id="other">Run again with the other model</button>
+      </div>
+    </div>
+  </div>
+</main><script type="module" src="panel.js"></script></body></html>

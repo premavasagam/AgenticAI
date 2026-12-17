@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Paper Skim – streaming structured summaries",
+  "version": "1.0.0",
+  "description": "Skim any paper or article into a validated JSON card, glossary or quiz. Streams token by token; every reply is schema-checked and retried once with the errors.",
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" } },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"]
+}

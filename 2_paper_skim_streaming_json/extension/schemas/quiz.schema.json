@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quiz",
+  "description": "Exactly five multiple-choice questions that test understanding of the source.",
+  "type": "object",
+  "required": ["topic", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "topic": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "questions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["question", "options", "answer_index", "explanation", "quote"],
+        "additionalProperties": false,
+        "properties": {
+          "question": { "type": "string", "minLength": 10 },
+          "options": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "string", "minLength": 1 } },
+          "answer_index": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "explanation": { "type": "string", "minLength": 10 },
+          "quote": { "type": "string", "minLength": 10 }
+        }
+      }
+    }
+  }
+}
