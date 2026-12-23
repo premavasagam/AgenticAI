@@ -1,0 +1,1708 @@
+{
+ "models": [
+  "gemini-3.5-flash-lite",
+  "gemma-4-26b-a4b-it"
+ ],
+ "summaries": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "runs": 11,
+   "success": 11,
+   "replied": 11,
+   "parse_first": 11,
+   "schema_first": 11,
+   "valid_first": 11,
+   "valid_final": 11,
+   "retries": 0,
+   "api_errors": 0,
+   "fallbacks": 0,
+   "json_mode": 11,
+   "median_ttft": 1.72,
+   "mean_total": 6.850909090909091,
+   "p95_total": 11.327,
+   "tokens_in": 9807,
+   "tokens_out": 5637,
+   "cost": 0.017034599999999997,
+   "by_mode": {
+    "paper": [
+     4,
+     4
+    ],
+    "glossary": [
+     4,
+     4
+    ],
+    "quiz": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "model": "gemma-4-26b-a4b-it",
+   "runs": 10,
+   "success": 10,
+   "replied": 10,
+   "parse_first": 10,
+   "schema_first": 10,
+   "valid_first": 10,
+   "valid_final": 10,
+   "retries": 0,
+   "api_errors": 0,
+   "fallbacks": 0,
+   "json_mode": 10,
+   "median_ttft": 66.428,
+   "mean_total": 65.7392,
+   "p95_total": 117.993,
+   "tokens_in": 9006,
+   "tokens_out": 29516,
+   "cost": null,
+   "by_mode": {
+    "paper": [
+     4,
+     4
+    ],
+    "glossary": [
+     3,
+     3
+    ],
+    "quiz": [
+     3,
+     3
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Dropout Regularization",
+    "tldr": "Dropout is a neural network regularization technique that randomly deactivates neurons during training to prevent overfitting and encourage general feature learning.",
+    "problem": "Neural networks can suffer from overfitting, where a model memorizes the training data instead of learning patterns that generalize.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability. At test time dropout is turned off and all neurons are used, scaling the outgoing weights or using inverted dropout during training.",
+    "key_results": [
+     {
+      "claim": "Each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "During training, each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers and lower for input layers."
+     }
+    ],
+    "limitations": [
+     "Leaving dropout enabled during evaluation is a common mistake that makes predictions noisy and lowers measured accuracy."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 1,
+    "tags": [
+     "dropout",
+     "regularization",
+     "neural-networks",
+     "machine-learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.109,
+     "total_s": 2.218,
+     "usage": {
+      "input": 1024,
+      "output": 292
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.109,
+   "total_s": 2.218,
+   "usage": {
+    "input": 1024,
+    "output": 292
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Dropout regularization (short technical note)",
+    "tldr": "Dropout is a regularization technique that prevents overfitting by randomly switching off neurons during training, forcing the network to learn more general features.",
+    "problem": "Overfitting, where a model memorizes training data instead of learning patterns that generalize.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability, effectively training an ensemble of thinned networks that share weights.",
+    "key_results": [
+     {
+      "claim": "Dropout is often applied with a 0.5 probability for hidden layers.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "often 0.5 for hidden layers and lower for input layers"
+     }
+    ],
+    "limitations": [
+     "Used less in convolutional layers where batch normalization and data augmentation are common",
+     "Leaving dropout enabled during evaluation makes predictions noisy and lowers accuracy"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "neural networks",
+     "regularization",
+     "dropout",
+     "overfitting",
+     "machine learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.508,
+     "total_s": 7.013,
+     "usage": {
+      "input": 1024,
+      "output": 271
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.508,
+   "total_s": 7.013,
+   "usage": {
+    "input": 1024,
+    "output": 271
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A technique used in neural networks where specific neurons are temporarily turned off with a fixed probability during training to prevent overfitting.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "method"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "A phenomenon where a machine learning model memorizes the specific training data instead of learning general patterns.",
+      "quote": "This reduces overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A variation of dropout that scales the active neuron activations up during the training phase so that no changes are necessary when testing.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Batch normalization",
+      "definition": "A technique that plays a similar role to dropout and is often used in convolutional layers.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     },
+     {
+      "term": "Data augmentation",
+      "definition": "A method that, along with batch normalization, is frequently utilized in convolutional layers instead of dropout.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 2.21,
+     "total_s": 3.584,
+     "usage": {
+      "input": 733,
+      "output": 371
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 2.21,
+   "total_s": 3.584,
+   "usage": {
+    "input": 733,
+    "output": 371
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A technique where neurons are randomly turned off during training to prevent the network from relying on single neurons.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "concept"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "When a model learns the training data too well, including its noise, instead of learning general patterns.",
+      "quote": "This reduces overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A variation of dropout that scales activations during training to avoid changes at test time.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Ensemble",
+      "definition": "A collection of multiple models that are combined to improve prediction performance.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference.",
+      "category": "concept"
+     },
+     {
+      "term": "Batch normalization",
+      "definition": "A technique used in convolutional layers that can play a role similar to dropout.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     },
+     {
+      "term": "Data augmentation",
+      "definition": "A method used in convolutional layers that can play a role similar to dropout.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 108.287,
+     "total_s": 117.993,
+     "usage": {
+      "input": 733,
+      "output": 5588
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 108.287,
+   "total_s": 117.993,
+   "usage": {
+    "input": 733,
+    "output": 5588
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization in neural networks",
+    "questions": [
+     {
+      "question": "How does turning off neurons randomly during training affect the network?",
+      "options": [
+       "It forces the network to memorize the training data precisely.",
+       "It prevents the network from relying on any single neuron, encouraging general features.",
+       "It permanently damages the layer weights before testing.",
+       "It increases the likelihood of severe overfitting."
+      ],
+      "answer_index": 1,
+      "explanation": "Randomly switching off neurons prevents reliance on any individual neuron and forces the network to learn redundant and general features.",
+      "quote": "Because a different random subset of neurons is active on every step, the network cannot rely on any single neuron and is pushed to learn redundant, more general features."
+     },
+     {
+      "question": "What is the primary operational difference regarding dropout between training time and test time?",
+      "options": [
+       "Dropout is active during training and turned off during test time.",
+       "Dropout is turned off during training and enabled during test time.",
+       "Dropout uses a higher probability at test time than training time.",
+       "Dropout weights are completely randomized at test time."
+      ],
+      "answer_index": 0,
+      "explanation": "The text states that dropout is turned off at test time and all neurons are used.",
+      "quote": "At test time dropout is turned off and all neurons are used."
+     },
+     {
+      "question": "What is the main advantage of using inverted dropout during training?",
+      "options": [
+       "It completely eliminates the need for any weights in hidden layers.",
+       "It scales activations up during training so nothing needs to change at test time.",
+       "It forces all neurons to remain active on every step.",
+       "It slows down the training process to improve accuracy."
+      ],
+      "answer_index": 1,
+      "explanation": "Inverted dropout scales activations up during training so that no changes are necessary at test time.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time."
+     },
+     {
+      "question": "In what structural context does dropout tend to help the most?",
+      "options": [
+       "In small convolutional layers exclusively",
+       "In large fully connected layers",
+       "In input layers with a probability of 0.9",
+       "In evaluation phases where predictions are noisy"
+      ],
+      "answer_index": 1,
+      "explanation": "The source specifies that dropout tends to help most in large fully connected layers.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role."
+     },
+     {
+      "question": "What is the consequence of leaving dropout enabled during evaluation?",
+      "options": [
+       "It makes predictions noisy and lowers measured accuracy.",
+       "It automatically switches to inverted dropout.",
+       "It turns off all neurons permanently.",
+       "It creates a large ensemble of thinned networks."
+      ],
+      "answer_index": 0,
+      "explanation": "Leaving dropout enabled during evaluation results in noisy predictions and lowers measured accuracy.",
+      "quote": "A common mistake is leaving dropout enabled during evaluation, which makes predictions noisy and lowers measured accuracy."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.905,
+     "total_s": 3.423,
+     "usage": {
+      "input": 769,
+      "output": 761
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.905,
+   "total_s": 3.423,
+   "usage": {
+    "input": 769,
+    "output": 761
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Dropout Regularization in Neural Networks",
+    "questions": [
+     {
+      "question": "Why does the dropout technique help in reducing overfitting during neural network training?",
+      "options": [
+       "It increases the total number of parameters available to the model.",
+       "It forces the network to learn redundant and more general features by preventing reliance on any single neuron.",
+       "It ensures that all neurons are activated with maximum intensity during every training step.",
+       "It reduces the complexity of the network by removing layers entirely."
+      ],
+      "answer_index": 1,
+      "explanation": "By randomly disabling neurons, the network is prevented from relying on specific individual neurons, which encourages the learning of more robust, generalizable patterns.",
+      "quote": "Because a different random subset of neurons is active on every step, the network cannot rely on any single neuron and is pushed to learn redundant, more general features."
+     },
+     {
+      "question": "What is the primary advantage of using 'inverted dropout' compared to standard dropout scaling?",
+      "options": [
+       "It allows dropout to be used more effectively in convolutional layers.",
+       "It scales the weights down during the testing phase to improve accuracy.",
+       "It scales activations up during training so that no changes are required at test time.",
+       "It prevents the model from memorizing the training data by increasing noise."
+      ],
+      "answer_index": 2,
+      "explanation": "Inverted dropout handles the scaling during the training phase, which simplifies the inference process by removing the need for weight scaling at test time.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time."
+     },
+     {
+      "question": "How can dropout be conceptually interpreted in terms of model training?",
+      "options": [
+       "As a method to compress a large network into a single, highly efficient neuron.",
+       "As a way to increase the depth of a network without adding new layers.",
+       "As a process of training a large ensemble of thinned networks that share weights.",
+       "As a technique to replace data augmentation in convolutional neural networks."
+      ],
+      "answer_index": 2,
+      "explanation": "Dropout can be viewed as a computationally efficient way to simulate training many different sub-networks (thinned networks) that all share the same weights.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference."
+     },
+     {
+      "question": "In which type of neural network layer is dropout typically used less frequently?",
+      "options": [
+       "Large fully connected layers.",
+       "Input layers with low dropout probability.",
+       "Hidden layers with a 0.5 dropout probability.",
+       "Convolutional layers."
+      ],
+      "answer_index": 3,
+      "explanation": "Dropout is less common in convolutional layers because other techniques like batch normalization and data augmentation often provide similar regularization benefits.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role."
+     },
+     {
+      "question": "What is the likely result of accidentally leaving dropout enabled during the model evaluation phase?",
+      "options": [
+       "The model will achieve higher accuracy due to continuous regularization.",
+       "The training process will become significantly faster.",
+       "The predictions will become noisy and the measured accuracy will decrease.",
+       "The weights will automatically scale up to compensate for the noise."
+      ],
+      "answer_index": 2,
+      "explanation": "Dropout introduces randomness; if it is not turned off during evaluation, the resulting noise in the predictions will lead to lower measured accuracy.",
+      "quote": "A common mistake is leaving dropout enabled during evaluation, which makes predictions noisy and lowers measured accuracy."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 65.041,
+     "total_s": 83.172,
+     "usage": {
+      "input": 769,
+      "output": 3865
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 65.041,
+   "total_s": 83.172,
+   "usage": {
+    "input": 769,
+    "output": 3865
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Scaled Dot-Product Attention (Explainer)",
+    "tldr": "An explanation of scaled dot-product attention, multi-head attention, causal masking, and positional encodings in Transformer models.",
+    "problem": "Without scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down, and long contexts are expensive because the cost grows quadratically with sequence length.",
+    "method": "Every token is projected into a query, key, and value vector. Queries are compared with keys using a dot product, scaled by the square root of the key dimension, passed through a softmax, and multiplied by the value vectors.",
+    "key_results": [
+     {
+      "claim": "The cost of attention grows quadratically with sequence length, making long contexts expensive.",
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Cost grows quadratically with sequence length"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "attention",
+     "transformers",
+     "machine learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 6.895,
+     "total_s": 7.693,
+     "usage": {
+      "input": 1087,
+      "output": 282
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 6.895,
+   "total_s": 7.693,
+   "usage": {
+    "input": 1087,
+    "output": 282
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Scaled dot-product attention (explainer)",
+    "tldr": "An explanation of the scaled dot-product attention mechanism, covering query-key-value projections, scaling for gradient stability, and multi-head attention.",
+    "problem": "The need for models to decide which parts of input matter for each output and the issue of vanishing gradients in softmax when dot products grow large due to high dimensions.",
+    "method": "Projecting tokens into query, key, and value vectors, computing dot products between queries and keys, scaling by the square root of the key dimension, applying softmax, and calculating a weighted sum of value vectors.",
+    "key_results": [
+     {
+      "claim": "Scaling prevents gradients from becoming almost zero during training.",
+      "evidence_quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "claim": "The computational cost of attention increases quadratically with sequence length.",
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Cost grows quadratically with sequence length",
+     "Attention itself has no notion of order"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "attention mechanism",
+     "transformer",
+     "deep learning",
+     "multi-head attention"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.234,
+     "total_s": 8.306,
+     "usage": {
+      "input": 1087,
+      "output": 347
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.234,
+   "total_s": 8.306,
+   "usage": {
+    "input": 1087,
+    "output": 347
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "Attention",
+      "definition": "A mechanism that allows a model to determine which parts of the input are important for generating each output.",
+      "quote": "Attention lets a model decide which parts of its input matter for each output.",
+      "category": "concept"
+     },
+     {
+      "term": "Query",
+      "definition": "A vector representation of a token used to compare against the keys of all tokens.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "Key",
+      "definition": "A vector representation of a token compared with queries to determine relevance scores.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "Value",
+      "definition": "A vector representation of a token used to compute the weighted sum for the final output.",
+      "quote": "The output for the token is the weighted sum of all value vectors.",
+      "category": "concept"
+     },
+     {
+      "term": "Softmax",
+      "definition": "A function applied to scaled scores to turn them into positive weights that sum to one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "Multi-head attention",
+      "definition": "Running multiple attention operations in parallel with separate learned projections to track different relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "method"
+     },
+     {
+      "term": "Causal mask",
+      "definition": "A tool used in decoders to set scores for future positions to negative infinity so tokens only attend to earlier ones.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.615,
+     "total_s": 3.259,
+     "usage": {
+      "input": 796,
+      "output": 558
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.615,
+   "total_s": 3.259,
+   "usage": {
+    "input": 796,
+    "output": 558
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "query",
+      "definition": "A vector used to search for relevant information by comparing it with keys.",
+      "quote": "In scaled dot-product attention every token is projected into three vectors: a query, a key and a value.",
+      "category": "concept"
+     },
+     {
+      "term": "key",
+      "definition": "A vector that is compared against a query to determine the relevance of a token.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "value",
+      "definition": "The vector that provides the information used to calculate the final weighted output.",
+      "quote": "The output for the token is the weighted sum of all value vectors.",
+      "category": "concept"
+     },
+     {
+      "term": "softmax",
+      "definition": "A function that transforms scores into positive weights that total one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "multi-head attention",
+      "definition": "A method where several attention operations run in parallel to capture different types of relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "method"
+     },
+     {
+      "term": "causal mask",
+      "definition": "A mechanism in decoders that prevents a token from attending to future positions.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 90.009,
+     "total_s": 99.328,
+     "usage": {
+      "input": 796,
+      "output": 4705
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 90.009,
+   "total_s": 99.328,
+   "usage": {
+    "input": 796,
+    "output": 4705
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention mechanics and properties",
+    "questions": [
+     {
+      "question": "Why are the dot product scores divided by the square root of the key dimension?",
+      "options": [
+       "To make all token vectors positive before applying the softmax function.",
+       "To prevent large dot products from pushing the softmax gradient to nearly zero and slowing training.",
+       "To ensure that the resulting attention weights sum up to exactly one.",
+       "To increase the computational cost quadratically as the sequence length grows."
+      ],
+      "answer_index": 1,
+      "explanation": "Scaling prevents large dot products when dimensions are large, which would otherwise push the softmax into regions with near-zero gradients and slow training.",
+      "quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "question": "What does the final output for a token represent in scaled dot-product attention?",
+      "options": [
+       "The direct dot product between the query and the key vectors.",
+       "The concatenated projections of all different multi-head attention operations.",
+       "The weighted sum of all value vectors.",
+       "The causal mask applied to future token positions."
+      ],
+      "answer_index": 2,
+      "explanation": "The output for any given token is computed as the weighted sum of all value vectors using the softmax weights.",
+      "quote": "The output for the token is the weighted sum of all value vectors."
+     },
+     {
+      "question": "Why do long contexts become expensive when using scaled dot-product attention?",
+      "options": [
+       "Because the computational cost grows quadratically as every token attends to every other token.",
+       "Because multi-head attention requires too many learned projections to run in parallel.",
+       "Because positional information must be added using fixed sinusoidal encodings.",
+       "Because the causal mask sets future positions to negative infinity."
+      ],
+      "answer_index": 0,
+      "explanation": "Because every token attends to every other token, the cost grows quadratically with the sequence length.",
+      "quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     },
+     {
+      "question": "What is the purpose of running several attention operations in parallel in multi-head attention?",
+      "options": [
+       "To eliminate the need for positional information in the token embeddings.",
+       "To reduce the quadratic growth cost of long sequence lengths.",
+       "To allow different heads to track different relationships such as syntax or coreference.",
+       "To ensure that the scores for future positions are set to negative infinity."
+      ],
+      "answer_index": 2,
+      "explanation": "Multi-head attention runs parallel operations with separate learned projections so different heads can track distinct relationships like syntax and coreference.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another."
+     },
+     {
+      "question": "How does a decoder prevent a token from attending to future positions?",
+      "options": [
+       "By projecting every token into a query, a key, and a value vector.",
+       "By using a causal mask that sets the scores for future positions to negative infinity before the softmax.",
+       "By adding positional information to the token embeddings using rotary position embeddings.",
+       "By ensuring the softmax weights are positive and sum to one."
+      ],
+      "answer_index": 1,
+      "explanation": "A causal mask sets scores for future positions to negative infinity before the softmax, restricting a token to attending only to earlier tokens.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.72,
+     "total_s": 4.577,
+     "usage": {
+      "input": 832,
+      "output": 896
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.72,
+   "total_s": 4.577,
+   "usage": {
+    "input": 832,
+    "output": 896
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "questions": [
+     {
+      "question": "What is the primary purpose of dividing the dot products by the square root of the key dimension?",
+      "options": [
+       "To ensure that the resulting weights always sum to exactly one.",
+       "To prevent large dot products from causing vanishing gradients in the softmax function.",
+       "To reduce the quadratic computational complexity of the attention mechanism.",
+       "To allow the model to track multiple relationships like syntax and coreference."
+      ],
+      "answer_index": 1,
+      "explanation": "Scaling prevents large dot products from pushing the softmax into regions where gradients are near zero, which would slow down training.",
+      "quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "question": "Why does the computational cost of the attention mechanism increase quadratically with the sequence length?",
+      "options": [
+       "Because each token must be projected into query, key, and value vectors.",
+       "Because multi-head attention requires running several operations in parallel.",
+       "Because every token in the sequence attends to every other token.",
+       "Because positional embeddings must be added to every token embedding."
+      ],
+      "answer_index": 2,
+      "explanation": "The quadratic cost arises from the fact that every token attends to every other token in the sequence.",
+      "quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     },
+     {
+      "question": "What is a key advantage of using multi-head attention instead of a single attention operation?",
+      "options": [
+       "It reduces the overall memory required to store token embeddings.",
+       "It allows the model to simultaneously track different types of relationships.",
+       "It eliminates the need for a causal mask in decoder architectures.",
+       "It ensures that the dot product scores are always positive."
+      ],
+      "answer_index": 1,
+      "explanation": "Multi-head attention allows different heads to focus on different relationships, such as syntax or coreference, in parallel.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another."
+     },
+     {
+      "question": "How does a causal mask function within a decoder to control token attention?",
+      "options": [
+       "It scales the scores by the square root of the key dimension.",
+       "It adds positional information to the token embeddings.",
+       "It sets the scores for future positions to negative infinity.",
+       "It concatenates the head outputs back to the model dimension."
+      ],
+      "answer_index": 2,
+      "explanation": "By setting future position scores to negative infinity, the mask ensures a token can only attend to earlier tokens.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens."
+     },
+     {
+      "question": "Why is it necessary to include positional information in attention-based models?",
+      "options": [
+       "Because the attention mechanism itself does not inherently account for the order of tokens.",
+       "Because the softmax function requires positional weights to sum to one.",
+       "Because the dot product between queries and keys is always zero without it.",
+       "Because multi-head attention cannot run in parallel without positional data."
+      ],
+      "answer_index": 0,
+      "explanation": "Since the attention mechanism has no inherent notion of order, positional information must be added to the embeddings.",
+      "quote": "Since attention itself has no notion of order, positional information is added to the token embeddings, either with fixed sinusoidal encodings or with learned or rotary position embeddings."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 67.815,
+     "total_s": 86.225,
+     "usage": {
+      "input": 832,
+      "output": 4023
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 67.815,
+   "total_s": 86.225,
+   "usage": {
+    "input": 832,
+    "output": 4023
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Spaced repetition and the forgetting curve",
+    "tldr": "Spaced repetition systems combine the spacing and testing effects to maintain thousands of memory cards with just a few minutes of daily review.",
+    "problem": "Memory for new material fades quickly unless it is revisited, following a forgetting curve that drops steeply in the first days.",
+    "method": "Spaced repetition systems combine the spacing effect and the testing effect by asking users to recall each item and scheduling the next review further in the future after successful recalls, using algorithms like SM-2 or newer models that predict recall probability to target a specific retention rate.",
+    "key_results": [
+     {
+      "claim": "Newer schedulers fit a memory model to predict recall probability and target a ninety percent retention rate.",
+      "metric": "target recall probability",
+      "value": 90,
+      "evidence_quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     }
+    ],
+    "limitations": [
+     "Skipping days creates a backlog because overdue cards accumulate."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "memory",
+     "spaced repetition",
+     "learning",
+     "algorithms"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.087,
+     "total_s": 1.831,
+     "usage": {
+      "input": 1073,
+      "output": 307
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.087,
+   "total_s": 1.831,
+   "usage": {
+    "input": 1073,
+    "output": 307
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Spaced repetition and the forgetting curve (research summary)",
+    "tldr": "This summary explains how spaced repetition leverages the spacing and testing effects to combat the forgetting curve through scheduled active recall.",
+    "problem": "Memory for new material fades quickly unless it is revisited, following a pattern known as a forgetting curve.",
+    "method": "Spaced repetition systems combine the spacing effect and the testing effect, using algorithms like SM-2 or predictive models to schedule reviews based on recall success.",
+    "key_results": [
+     {
+      "claim": "The spacing effect allows for longer-lasting memory when study is spread over sessions.",
+      "evidence_quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one."
+     },
+     {
+      "claim": "The testing effect strengthens memory through active recall.",
+      "evidence_quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it."
+     },
+     {
+      "claim": "Newer schedulers target a specific probability of recall.",
+      "metric": "target recall probability",
+      "value": 90,
+      "evidence_quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     }
+    ],
+    "limitations": [
+     "Skipping days creates a backlog because overdue cards accumulate."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "memory",
+     "learning",
+     "spaced repetition",
+     "forgetting curve",
+     "algorithms"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 6.427,
+     "total_s": 14.723,
+     "usage": {
+      "input": 1073,
+      "output": 400
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 6.427,
+   "total_s": 14.723,
+   "usage": {
+    "input": 1073,
+    "output": 400
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "terms": [
+     {
+      "term": "forgetting curve",
+      "definition": "A pattern showing how memory for new material fades quickly at first and then flattens over time.",
+      "quote": "Memory for new material fades quickly unless it is revisited, a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens.",
+      "category": "concept"
+     },
+     {
+      "term": "spacing effect",
+      "definition": "The observation that spreading study time across multiple sessions creates longer-lasting memory than cramming.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one.",
+      "category": "concept"
+     },
+     {
+      "term": "testing effect",
+      "definition": "The observation that actively recalling an answer strengthens memory more effectively than simply rereading text.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "concept"
+     },
+     {
+      "term": "retrieval practice",
+      "definition": "Another name for the testing effect, where actively recalling an answer strengthens memory.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "method"
+     },
+     {
+      "term": "spaced repetition systems",
+      "definition": "Tools that require recalling items and schedule future reviews further apart after each successful recall.",
+      "quote": "Spaced repetition systems combine both: they ask you to recall each item and schedule the next review further in the future after every successful recall, so the interval between reviews keeps growing.",
+      "category": "tool"
+     },
+     {
+      "term": "SM-2 algorithm",
+      "definition": "An algorithm used in early versions of SuperMemo and in Anki that calculates intervals using an ease factor.",
+      "quote": "The SM-2 algorithm, used in early versions of SuperMemo and in Anki, stores an ease factor for each card that rises when the card feels easy and falls when it feels hard, and multiplies the previous interval by this factor.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.591,
+     "total_s": 3.053,
+     "usage": {
+      "input": 782,
+      "output": 542
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.591,
+   "total_s": 3.053,
+   "usage": {
+    "input": 782,
+    "output": 542
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "terms": [
+     {
+      "term": "forgetting curve",
+      "definition": "A visual representation showing how memory of new information declines rapidly at first and then slows down over time.",
+      "quote": "a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens.",
+      "category": "concept"
+     },
+     {
+      "term": "spacing effect",
+      "definition": "The phenomenon where spreading study sessions out over time leads to better long-term memory than studying everything at once.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one.",
+      "category": "concept"
+     },
+     {
+      "term": "testing effect",
+      "definition": "The idea that trying to remember information actively is more effective for learning than just reading it again.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "concept"
+     },
+     {
+      "term": "retrieval practice",
+      "definition": "The method of strengthening memory by actively trying to recall information from your mind.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "method"
+     },
+     {
+      "term": "spaced repetition systems",
+      "definition": "Software or methods that schedule reviews of information at increasing intervals to optimize memory retention.",
+      "quote": "Spaced repetition systems combine both: they ask you to recall each item and schedule the next review further in the future after every successful recall, so the interval between reviews keeps growing.",
+      "category": "tool"
+     },
+     {
+      "term": "SM-2 algorithm",
+      "definition": "A specific mathematical formula used by early spaced repetition software to calculate review intervals.",
+      "quote": "The SM-2 algorithm, used in early versions of SuperMemo and in Anki, stores an ease factor for each card that rises when the card feels easy and falls when it feels hard, and multiplies the previous interval by this factor.",
+      "category": "method"
+     },
+     {
+      "term": "ease factor",
+      "definition": "A value used in algorithms to adjust the time between reviews based on how difficult a piece of information is to remember.",
+      "quote": "stores an ease factor for each card that rises when the card feels easy and falls when it feels hard",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 82.888,
+     "total_s": 95.279,
+     "usage": {
+      "input": 782,
+      "output": 3840
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 82.888,
+   "total_s": 95.279,
+   "usage": {
+    "input": 782,
+    "output": 3840
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "questions": [
+     {
+      "question": "What happens to the forgetting curve for new material when it is not revisited?",
+      "options": [
+       "It drops steeply in the first days and then flattens.",
+       "It remains completely flat throughout the entire period.",
+       "It rises gradually before dropping off sharply at the end.",
+       "It stays high for weeks before experiencing a steep drop."
+      ],
+      "answer_index": 0,
+      "explanation": "The text explicitly states that memory fades quickly unless revisited, following a pattern that drops steeply initially and then flattens.",
+      "quote": "Memory for new material fades quickly unless it is revisited, a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens."
+     },
+     {
+      "question": "How does the spacing effect influence the retention of studied material compared to cramming?",
+      "options": [
+       "It produces identical results regardless of how study time is distributed.",
+       "It results in shorter-lasting memory when spread across sessions.",
+       "It produces longer-lasting memory when spread over several sessions.",
+       "It requires significantly more study time to achieve the same retention."
+      ],
+      "answer_index": 2,
+      "explanation": "The spacing effect demonstrates that spreading study time over multiple sessions yields longer-lasting memory than cramming.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one."
+     },
+     {
+      "question": "What is the primary advantage of the testing effect over simply rereading material?",
+      "options": [
+       "It allows learners to skip future review sessions entirely.",
+       "Actively recalling an answer strengthens memory more than rereading it.",
+       "It decreases the overall number of cards needed in a system.",
+       "It prevents the forgetting curve from ever dropping."
+      ],
+      "answer_index": 1,
+      "explanation": "The testing effect shows that active recall strengthens memory more effectively than mere rereading.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it."
+     },
+     {
+      "question": "How do spaced repetition systems adjust intervals when a user successfully recalls an item?",
+      "options": [
+       "They shorten the interval so it returns sooner.",
+       "They keep the interval exactly the same every time.",
+       "They schedule the next review further in the future after every successful recall.",
+       "They remove the item from the deck permanently."
+      ],
+      "answer_index": 2,
+      "explanation": "Successful recall prompts the system to schedule the next review further out, causing the interval to grow.",
+      "quote": "they ask you to recall each item and schedule the next review further in the future after every successful recall, so the interval between reviews keeps growing."
+     },
+     {
+      "question": "What practical consequence occurs when a user skips days of daily review?",
+      "options": [
+       "A backlog is created because overdue cards accumulate.",
+       "The scheduling algorithm automatically pauses all future reviews.",
+       "The ease factor of every card resets to its original value.",
+       "The probability of recall increases due to extra rest."
+      ],
+      "answer_index": 0,
+      "explanation": "Skipping days causes overdue cards to build up, resulting in a backlog.",
+      "quote": "while skipping days creates a backlog because overdue cards accumulate."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 23.472,
+     "total_s": 25.981,
+     "usage": {
+      "input": 818,
+      "output": 811
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 23.472,
+   "total_s": 25.981,
+   "usage": {
+    "input": 818,
+    "output": 811
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Spaced Repetition and the Forgetting Curve",
+    "questions": [
+     {
+      "question": "Why is spreading study sessions over time more effective than cramming for long-term retention?",
+      "options": [
+       "It prevents the forgetting curve from ever starting.",
+       "It utilizes the spacing effect to produce longer-lasting memory.",
+       "It eliminates the need for active recall.",
+       "It makes the ease factor of the SM-2 algorithm constant."
+      ],
+      "answer_index": 1,
+      "explanation": "The spacing effect suggests that spreading study sessions out results in better memory than cramming.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one."
+     },
+     {
+      "question": "What distinguishes the 'testing effect' from passive study methods like rereading?",
+      "options": [
+       "It increases the speed at which the forgetting curve flattens.",
+       "It focuses on increasing the number of cards in a deck.",
+       "It strengthens memory through the act of active recall.",
+       "It ensures that intervals between reviews never grow."
+      ],
+      "answer_index": 2,
+      "explanation": "The testing effect involves active recall, which is more effective than rereading.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it."
+     },
+     {
+      "question": "How does a spaced repetition system manage the intervals between reviews?",
+      "options": [
+       "It keeps intervals the same to ensure steady progress.",
+       "It increases intervals after successful recall and shortens them after failure.",
+       "It uses the ease factor to ensure intervals always decrease.",
+       "It schedules reviews based on a fixed ninety percent target."
+      ],
+      "answer_index": 1,
+      "explanation": "Successful recalls lead to longer intervals, while failures result in more frequent reviews.",
+      "quote": "they ask you to recall each item and schedule the next review further in the future after every successful recall, so the interval between reviews keeps growing. When you fail to recall an item, the interval is shortened again so the item returns soon."
+     },
+     {
+      "question": "How does the SM-2 algorithm adjust the next review interval for a specific card?",
+      "options": [
+       "By adding a fixed number of days to the previous interval.",
+       "By multiplying the previous interval by an ease factor that changes with difficulty.",
+       "By using the learner's history to predict a ninety percent recall probability.",
+       "By shortening the interval every time a card is successfully recalled."
+      ],
+      "answer_index": 1,
+      "explanation": "The SM-2 algorithm uses an ease factor that adjusts based on how easy or hard a card is.",
+      "quote": "The SM-2 algorithm, used in early versions of SuperMemo and in Anki, stores an ease factor for each card that rises when the card feels easy and falls when it feels hard, and multiplies the previous interval by this factor."
+     },
+     {
+      "question": "What is the primary goal of newer memory schedulers when selecting a review date?",
+      "options": [
+       "To ensure that the user never encounters a backlog.",
+       "To maximize the number of cards a user can review daily.",
+       "To pick a date that maintains a specific target probability of recall.",
+       "To eliminate the need for the testing effect."
+      ],
+      "answer_index": 2,
+      "explanation": "Modern schedulers aim to predict recall probability and schedule reviews to hit a target like 90%.",
+      "quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 113.047,
+     "total_s": 131.415,
+     "usage": {
+      "input": 818,
+      "output": 6014
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 113.047,
+   "total_s": 131.415,
+   "usage": {
+    "input": 818,
+    "output": 6014
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Gradient Descent Lecture",
+    "tldr": "An overview of gradient descent and its variants used to train neural networks, covering learning rates, stochastic gradient descent, momentum, Adam, and learning rate schedules.",
+    "problem": "Training neural networks requires finding the weights that make the loss function as small as possible, but computing the gradient over the entire dataset every step is expensive.",
+    "method": "Iteratively taking small steps in the opposite direction of the gradient, utilizing stochastic gradient descent with mini-batches, adding momentum to smooth updates, using Adam for parameter-specific effective learning rates, and applying learning rate schedules.",
+    "key_results": [
+     {
+      "claim": "Computing the gradient over the entire dataset every step is expensive, leading to the use of stochastic gradient descent with small random mini batches.",
+      "evidence_quote": "now computing the gradient over the entire dataset every step is expensive so in practice we use stochastic gradient descent where each step uses a small random mini batch of examples"
+     }
+    ],
+    "limitations": [
+     "If the learning rate is too small training takes forever",
+     "If the learning rate is too large you overshoot the minimum and the loss can bounce around or even blow up"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "gradient descent",
+     "neural networks",
+     "optimization",
+     "machine learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 10.644,
+     "total_s": 11.327,
+     "usage": {
+      "input": 1092,
+      "output": 273
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 10.644,
+   "total_s": 11.327,
+   "usage": {
+    "input": 1092,
+    "output": 273
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Gradient descent lecture",
+    "tldr": "An overview of gradient descent, explaining how loss functions, learning rates, stochasticity, momentum, and Adam optimization are used to train neural networks.",
+    "problem": "Finding the weights that make the loss function as small as possible in neural network training.",
+    "method": "Iterative optimization using the gradient to move in the opposite direction of the fastest loss increase, employing techniques like SGD, momentum, and Adam.",
+    "key_results": [
+     {
+      "claim": "Small learning rates result in slow training.",
+      "evidence_quote": "if the learning rate is too small training takes forever"
+     },
+     {
+      "claim": "Large learning rates can cause the loss to overshoot or blow up.",
+      "evidence_quote": "if it is too large you overshoot the minimum and the loss can bounce around or even blow up"
+     },
+     {
+      "claim": "Stochastic gradient descent is more computationally efficient than full dataset computation.",
+      "evidence_quote": "computing the gradient over the entire dataset every step is expensive so in practice we use stochastic gradient descent where each step uses a small random mini batch of examples"
+     },
+     {
+      "claim": "Momentum helps smooth out the optimization path.",
+      "evidence_quote": "you keep moving in a consistent direction and you smooth out the zig zagging"
+     },
+     {
+      "claim": "Adam provides individual learning rates for every parameter.",
+      "evidence_quote": "it keeps track of the average of the gradients and the average of the squared gradients for every parameter and uses them to give each parameter its own effective learning rate"
+     }
+    ],
+    "limitations": [
+     "Large learning rates can destabilize training",
+     "Stochastic gradient descent introduces noise"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "gradient descent",
+     "neural networks",
+     "optimization",
+     "machine learning",
+     "stochastic gradient descent",
+     "adam"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.478,
+     "total_s": 13.938,
+     "usage": {
+      "input": 1092,
+      "output": 463
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.478,
+   "total_s": 13.938,
+   "usage": {
+    "input": 1092,
+    "output": 463
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Gradient Descent in Neural Networks",
+    "terms": [
+     {
+      "term": "gradient descent",
+      "definition": "The core method used to train neural networks by minimizing a loss function through repeated steps.",
+      "quote": "today we are going to talk about gradient descent which is basically how almost every neural network gets trained",
+      "category": "method"
+     },
+     {
+      "term": "loss function",
+      "definition": "A function that measures how incorrect the model currently is.",
+      "quote": "you have a loss function that measures how wrong the model is",
+      "category": "metric"
+     },
+     {
+      "term": "learning rate",
+      "definition": "A parameter that controls the size of the step taken during training.",
+      "quote": "the size of that step is controlled by the learning rate",
+      "category": "concept"
+     },
+     {
+      "term": "stochastic gradient descent",
+      "definition": "A variation of gradient descent that computes steps using a small random mini batch of examples instead of the entire dataset.",
+      "quote": "in practice we use stochastic gradient descent where each step uses a small random mini batch of examples",
+      "category": "method"
+     },
+     {
+      "term": "momentum",
+      "definition": "An addition that maintains a running average of past gradients to smooth out movement and keep a consistent direction.",
+      "quote": "then people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction and you smooth out the zig zagging",
+      "category": "concept"
+     },
+     {
+      "term": "adam",
+      "definition": "An optimizer that tracks averages of gradients and squared gradients to provide every parameter its own effective learning rate.",
+      "quote": "and adam goes one step further it keeps track of the average of the gradients and the average of the squared gradients for every parameter and uses them to give each parameter its own effective learning rate",
+      "category": "tool"
+     },
+     {
+      "term": "learning rate schedule",
+      "definition": "A practical strategy where the learning rate changes over time, such as starting small and then decaying.",
+      "quote": "a lot of people use a learning rate schedule like warm up for the first few hundred steps and then slowly decay it",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 6.637,
+     "total_s": 8.414,
+     "usage": {
+      "input": 801,
+      "output": 544
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 6.637,
+   "total_s": 8.414,
+   "usage": {
+    "input": 801,
+    "output": 544
+   },
+   "api_error": null,
+   "source": "transcript"
+  }
+ ]
+}

@@ -32,7 +32,7 @@ MAX_SOURCE_CHARS = 30000
 # Paid-tier list prices, USD per 1M tokens. Gemma on the Gemini API has no paid price listed (free).
 PRICES = {
     "gemini-3.5-flash-lite": {"in": 0.30, "out": 2.50},
-    "gemini-3.8-flash": {"in": 0.75, "out": 3.75},
+    "gemini-3.5-flash": {"in": 0.75, "out": 3.75},
     "gemma-4-26b-a4b-it": None,
     "gemma-4-31b-it": None,
 }
@@ -274,7 +274,30 @@ def _sse_lines(resp) -> Iterator[dict]:
                     continue
 
 
-def stream_generate(model: str, system: str, messages: list[dict], *, schema: dict | None = None,
+TRANSIENT = {429, 500, 502, 503, 504}   # overloaded / rate-limited: worth waiting and trying again
+BACKOFF_S = (5, 15, 30) + (30,) * 7   # 11 tries in total, then give up
+
+
+def stream_generate(model: str, system: str, messages: list[dict], *, schema: dict | None = None, **kw) -> dict:
+    """stream_generate with automatic waits on temporary server errors (503 "high demand", 429 rate limit).
+    These network retries are separate from the single *validation* retry in structured_call()."""
+    for i, wait in enumerate((0,) + BACKOFF_S):
+        if wait:
+            print(f"\n  [server busy ({last.status}), waiting {wait}s and trying again...]", file=sys.stderr, flush=True)
+            time.sleep(wait)
+        try:
+            return _stream_generate_once(model, system, messages, schema=schema, **kw)
+        except ApiError as e:
+            if e.status not in TRANSIENT or i == len(BACKOFF_S):
+                raise
+            last = e
+        except OSError as e:  # timeout or dropped connection: also worth another try
+            if i == len(BACKOFF_S):
+                raise ApiError(0, f"network error: {e}") from e
+            last = ApiError("timeout", str(e))
+
+
+def _stream_generate_once(model: str, system: str, messages: list[dict], *, schema: dict | None = None,
                     json_mode: bool = True, native_schema: bool = False, env: dict | None = None,
                     on_text: Callable[[str], None] | None = None, timeout: int = 180) -> dict:
     """One streamed call to Gemini's streamGenerateContent (server-sent events).

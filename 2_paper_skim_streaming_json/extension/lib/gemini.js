@@ -33,7 +33,21 @@ async function* sse(res) {
 const refused = {}; // model -> index of the first request plan that worked (remembered for this page)
 const refusedWhy = {};
 
-export async function streamGenerate(model, system, messages, { schema, jsonMode = true, nativeSchema = false, env, onText } = {}) {
+// Waits and tries again on temporary server errors (503 "high demand", 429 rate limit).
+// These network retries are separate from the single validation retry in skim.js.
+const TRANSIENT = new Set([429, 500, 502, 503, 504]);
+export async function streamGenerate(model, system, messages, opts = {}) {
+  const waits = [5, 15, 30];
+  for (let i = 0; ; i++) {
+    try { return await streamGenerateOnce(model, system, messages, opts); }
+    catch (e) {
+      if (!TRANSIENT.has(e.status) || i >= waits.length) throw e;
+      await new Promise((r) => setTimeout(r, waits[i] * 1000));
+    }
+  }
+}
+
+async function streamGenerateOnce(model, system, messages, { schema, jsonMode = true, nativeSchema = false, env, onText } = {}) {
   const key = env?.GEMINI_API_KEY;
   if (!key) throw new ApiError(0, 'No GEMINI_API_KEY. Put it in extension/.env (see .env.example) or paste it in the popup.');
   const base = (env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');

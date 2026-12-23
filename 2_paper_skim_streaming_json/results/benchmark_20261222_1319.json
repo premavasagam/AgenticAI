@@ -1,0 +1,153 @@
+{
+ "models": [
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite"
+ ],
+ "summaries": [
+  {
+   "model": "gemini-3.5-flash",
+   "runs": 1,
+   "success": 0,
+   "replied": 0,
+   "parse_first": 0,
+   "schema_first": 0,
+   "valid_first": 0,
+   "valid_final": 0,
+   "retries": 0,
+   "api_errors": 1,
+   "fallbacks": 0,
+   "json_mode": 0,
+   "median_ttft": null,
+   "mean_total": null,
+   "p95_total": null,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost": 0.0,
+   "by_mode": {
+    "paper": [
+     0,
+     1
+    ],
+    "glossary": [
+     0,
+     0
+    ],
+    "quiz": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "runs": 1,
+   "success": 1,
+   "replied": 1,
+   "parse_first": 1,
+   "schema_first": 1,
+   "valid_first": 1,
+   "valid_final": 1,
+   "retries": 0,
+   "api_errors": 0,
+   "fallbacks": 0,
+   "json_mode": 1,
+   "median_ttft": 4.759,
+   "mean_total": 5.556,
+   "p95_total": 5.556,
+   "tokens_in": 1024,
+   "tokens_out": 278,
+   "cost": 0.0010022,
+   "by_mode": {
+    "paper": [
+     1,
+     1
+    ],
+    "glossary": [
+     0,
+     0
+    ],
+    "quiz": [
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash",
+   "ok": false,
+   "api_error": "API error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "attempts": [],
+   "valid_first": false,
+   "retries": 0,
+   "ttft_s": null,
+   "total_s": null,
+   "usage": {
+    "input": 0,
+    "output": 0
+   },
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Dropout Regularization",
+    "tldr": "Dropout is a regularization technique that randomly switches off neurons during training to prevent overfitting and encourage the learning of general features.",
+    "problem": "Neural networks can suffer from overfitting, where a model memorizes the training data instead of learning patterns that generalize.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability, such as 0.5 for hidden layers, and outgoing weights or activations are scaled.",
+    "key_results": [
+     {
+      "claim": "Neurons in hidden layers are typically switched off with a fixed probability of 0.5 during training.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "During training, each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers and lower for input layers."
+     }
+    ],
+    "limitations": [
+     "Leaving dropout enabled during evaluation makes predictions noisy and lowers measured accuracy"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 1,
+    "tags": [
+     "dropout",
+     "regularization",
+     "neural-networks",
+     "machine-learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.759,
+     "total_s": 5.556,
+     "usage": {
+      "input": 1024,
+      "output": 278
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.759,
+   "total_s": 5.556,
+   "usage": {
+    "input": 1024,
+    "output": 278
+   },
+   "api_error": null,
+   "source": "dropout"
+  }
+ ]
+}

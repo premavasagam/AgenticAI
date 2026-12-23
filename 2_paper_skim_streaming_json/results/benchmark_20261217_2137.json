@@ -1,0 +1,749 @@
+{
+ "models": [
+  "gemini-3.5-flash-lite",
+  "gemma-4-26b-a4b-it"
+ ],
+ "summaries": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "runs": 6,
+   "success": 5,
+   "replied": 5,
+   "parse_first": 5,
+   "schema_first": 5,
+   "valid_first": 5,
+   "valid_final": 5,
+   "retries": 0,
+   "api_errors": 1,
+   "fallbacks": 0,
+   "json_mode": 5,
+   "median_ttft": 1.708,
+   "mean_total": 4.4726,
+   "p95_total": 6.228,
+   "tokens_in": 4472,
+   "tokens_out": 2270,
+   "cost": 0.0070166000000000004,
+   "by_mode": {
+    "paper": [
+     2,
+     2
+    ],
+    "glossary": [
+     2,
+     2
+    ],
+    "quiz": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "model": "gemma-4-26b-a4b-it",
+   "runs": 5,
+   "success": 4,
+   "replied": 4,
+   "parse_first": 4,
+   "schema_first": 4,
+   "valid_first": 4,
+   "valid_final": 4,
+   "retries": 0,
+   "api_errors": 1,
+   "fallbacks": 0,
+   "json_mode": 4,
+   "median_ttft": 20.3155,
+   "mean_total": 33.5075,
+   "p95_total": 48.657,
+   "tokens_in": 3640,
+   "tokens_out": 6157,
+   "cost": null,
+   "by_mode": {
+    "paper": [
+     2,
+     2
+    ],
+    "glossary": [
+     2,
+     2
+    ],
+    "quiz": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Dropout Regularization",
+    "tldr": "Dropout is a regularization technique that randomly switches off neurons during training to prevent overfitting and encourage the learning of general features.",
+    "problem": "Neural networks can suffer from overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability. At test time dropout is turned off, and weights or activations are scaled to keep the expected activation the same.",
+    "key_results": [
+     {
+      "claim": "Neurons in hidden layers are typically switched off with a fixed probability of 0.5 during training.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "During training, each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers and lower for input layers."
+     }
+    ],
+    "limitations": [
+     "Leaving dropout enabled during evaluation is a common mistake that makes predictions noisy and lowers measured accuracy."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "dropout",
+     "regularization",
+     "neural-networks",
+     "machine-learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.708,
+     "total_s": 2.589,
+     "usage": {
+      "input": 1024,
+      "output": 289
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.708,
+   "total_s": 2.589,
+   "usage": {
+    "input": 1024,
+    "output": 289
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Dropout regularization (short technical note)",
+    "tldr": "Dropout is a regularization technique that prevents overfitting by randomly switching off neurons during training, forcing the network to learn redundant and more general features.",
+    "problem": "Overfitting, where a model memorizes training data instead of learning patterns that generalize.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability, effectively training an ensemble of thinned networks that share weights.",
+    "key_results": [
+     {
+      "claim": "Dropout is often applied with a 0.5 probability for hidden layers.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "often 0.5 for hidden layers and lower for input layers"
+     }
+    ],
+    "limitations": [
+     "Used less in convolutional layers compared to fully connected layers",
+     "Leaving dropout enabled during evaluation makes predictions noisy and lowers accuracy"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 1,
+    "tags": [
+     "regularization",
+     "neural networks",
+     "overfitting",
+     "dropout"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.442,
+     "total_s": 6.766,
+     "usage": {
+      "input": 1024,
+      "output": 264
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.442,
+   "total_s": 6.766,
+   "usage": {
+    "input": 1024,
+    "output": 264
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization in neural networks",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A technique where random neurons are turned off during training to prevent overfitting.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "concept"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "When a machine learning model memorizes training data rather than learning generalizable patterns.",
+      "quote": "overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A variation that scales activations up during training so that test time modifications are unnecessary.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Batch normalization",
+      "definition": "A technique used similarly to dropout, especially in convolutional layers.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "tool"
+     },
+     {
+      "term": "Data augmentation",
+      "definition": "A technique that, like batch normalization, often plays a similar role in convolutional layers.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.518,
+     "total_s": 2.258,
+     "usage": {
+      "input": 733,
+      "output": 269
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.518,
+   "total_s": 2.258,
+   "usage": {
+    "input": 733,
+    "output": 269
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A method where neurons are randomly turned off during training to prevent the network from relying on any single neuron.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "concept"
+     },
+     {
+      "term": "Regularization",
+      "definition": "A technique used to prevent a model from overfitting the training data.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "concept"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "When a model learns the training data too well, including its noise, rather than general patterns.",
+      "quote": "This reduces overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A way to scale activations during training so that no changes are needed during testing.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Ensemble",
+      "definition": "A group of multiple networks that share weights and average their results.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference.",
+      "category": "concept"
+     },
+     {
+      "term": "Batch normalization",
+      "definition": "A technique used in convolutional layers that can serve a similar purpose to dropout.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 60.222,
+     "total_s": 69.542,
+     "usage": {
+      "input": 733,
+      "output": 3259
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 60.222,
+   "total_s": 69.542,
+   "usage": {
+    "input": 733,
+    "output": 3259
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": false,
+   "api_error": "API error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "attempts": [],
+   "valid_first": false,
+   "retries": 0,
+   "ttft_s": null,
+   "total_s": null,
+   "usage": {
+    "input": 0,
+    "output": 0
+   },
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": false,
+   "api_error": "API error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "attempts": [],
+   "valid_first": false,
+   "retries": 0,
+   "ttft_s": null,
+   "total_s": null,
+   "usage": {
+    "input": 0,
+    "output": 0
+   },
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Scaled dot-product attention (explainer)",
+    "tldr": "An explanation of scaled dot-product attention mechanisms, how token vectors interact via queries, keys, and values, and related concepts like multi-head attention and masking.",
+    "problem": "Without scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down.",
+    "method": "Every token is projected into three vectors (query, key, value). The query is compared with keys using a dot product, scores are divided by the square root of the key dimension, passed through a softmax, and used as weights for a sum of value vectors.",
+    "key_results": [
+     {
+      "claim": "The computational cost grows quadratically with sequence length.",
+      "metric": "complexity growth",
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Cost grows quadratically with sequence length, making long contexts expensive",
+     "Attention itself has no notion of order, requiring additional positional information"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "attention",
+     "deep-learning",
+     "transformers",
+     "nlp"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 5.592,
+     "total_s": 6.228,
+     "usage": {
+      "input": 1087,
+      "output": 312
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 5.592,
+   "total_s": 6.228,
+   "usage": {
+    "input": 1087,
+    "output": 312
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "paper",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "title": "Scaled dot-product attention (explainer)",
+    "tldr": "An explanation of how scaled dot-product attention works, including query-key-value projections, the necessity of scaling to prevent gradient issues, and the mechanics of multi-head and causal attention.",
+    "problem": "The need for models to decide which parts of their input are relevant for each output, and the challenge of large dot products causing vanishing gradients during training.",
+    "method": "Projecting tokens into query, key, and value vectors, computing dot products between queries and keys, scaling by the square root of the key dimension, applying softmax, and calculating a weighted sum of values.",
+    "key_results": [
+     {
+      "claim": "Scaling prevents dot products from growing too large, which would push softmax into regions with near-zero gradients.",
+      "evidence_quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "claim": "The computational cost of attention increases quadratically with the length of the sequence.",
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Cost grows quadratically with sequence length",
+     "Attention itself has no notion of order"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "attention mechanism",
+     "transformer",
+     "deep learning",
+     "multi-head attention"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.499,
+     "total_s": 9.065,
+     "usage": {
+      "input": 1087,
+      "output": 367
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.499,
+   "total_s": 9.065,
+   "usage": {
+    "input": 1087,
+    "output": 367
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "Attention",
+      "definition": "A mechanism that allows a model to determine which parts of the input are important for generating each output.",
+      "quote": "Attention lets a model decide which parts of its input matter for each output.",
+      "category": "concept"
+     },
+     {
+      "term": "Query",
+      "definition": "A vector representation of a token used to compare against the keys of all tokens.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "Key",
+      "definition": "A vector representation of a token that is compared with queries to determine relevance scores.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "Value",
+      "definition": "A vector representation of a token used to compute the final output as a weighted sum.",
+      "quote": "The output for the token is the weighted sum of all value vectors.",
+      "category": "concept"
+     },
+     {
+      "term": "Softmax",
+      "definition": "A mathematical function applied to scaled scores to convert them into positive weights that sum to one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "Multi-head attention",
+      "definition": "An approach that runs multiple attention operations in parallel with distinct learned projections to track different relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "concept"
+     },
+     {
+      "term": "Causal mask",
+      "definition": "A mechanism in a decoder that sets future position scores to negative infinity so tokens can only attend to earlier ones.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 6.535,
+     "total_s": 7.922,
+     "usage": {
+      "input": 796,
+      "output": 563
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 6.535,
+   "total_s": 7.922,
+   "usage": {
+    "input": 796,
+    "output": 563
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemma-4-26b-a4b-it",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "Query",
+      "definition": "A vector used to search for relevant information by comparing it to keys.",
+      "quote": "In scaled dot-product attention every token is projected into three vectors: a query, a key and a value.",
+      "category": "concept"
+     },
+     {
+      "term": "Key",
+      "definition": "A vector used to match against a query to determine how relevant a token is.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "concept"
+     },
+     {
+      "term": "Dot product",
+      "definition": "A mathematical operation used to calculate the relevance between a query and a key.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "method"
+     },
+     {
+      "term": "Softmax",
+      "definition": "A function that transforms scores into positive weights that total one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "Multi-head attention",
+      "definition": "Running multiple attention operations simultaneously to capture various relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "method"
+     },
+     {
+      "term": "Causal mask",
+      "definition": "A mechanism in decoders that prevents tokens from seeing future information.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 39.132,
+     "total_s": 48.657,
+     "usage": {
+      "input": 796,
+      "output": 2267
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 39.132,
+   "total_s": 48.657,
+   "usage": {
+    "input": 796,
+    "output": 2267
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "questions": [
+     {
+      "question": "What is the purpose of dividing the dot product scores by the square root of the key dimension?",
+      "options": [
+       "To increase the speed of the output projection",
+       "To prevent large dot products from pushing the softmax into regions with near-zero gradients",
+       "To ensure that the value vectors sum to a positive number",
+       "To eliminate the need for positional embeddings in the sequence"
+      ],
+      "answer_index": 1,
+      "explanation": "Without scaling, large dot products push the softmax into flat regions where gradients vanish, slowing down training.",
+      "quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "question": "How are the final token outputs computed after the attention scores go through the softmax function?",
+      "options": [
+       "By concatenating the query and key vectors together",
+       "By taking the weighted sum of all value vectors",
+       "By multiplying the softmax weights by the query vectors",
+       "By applying a causal mask to future positions"
+      ],
+      "answer_index": 1,
+      "explanation": "The text states that the output for the token is calculated as the weighted sum of all value vectors.",
+      "quote": "The output for the token is the weighted sum of all value vectors."
+     },
+     {
+      "question": "Why do long contexts become expensive when using scaled dot-product attention?",
+      "options": [
+       "Because multi-head attention requires too many parallel projections",
+       "Because every token attends to every other token, causing quadratic cost growth",
+       "Because causal masks require infinite negative values for future tokens",
+       "Because positional encodings double the dimension size"
+      ],
+      "answer_index": 1,
+      "explanation": "The computational cost grows quadratically because every token attends to every other token.",
+      "quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     },
+     {
+      "question": "What is the function of a causal mask in a decoder?",
+      "options": [
+       "It sets scores for future positions to negative infinity so tokens only attend to earlier ones.",
+       "It projects the concatenated head outputs back to the model dimension.",
+       "It adds fixed sinusoidal encodings to account for token order.",
+       "It scales down the dot product scores to prevent gradient vanishing."
+      ],
+      "answer_index": 0,
+      "explanation": "A causal mask sets future position scores to negative infinity before softmax, restricting attention to earlier tokens.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens."
+     },
+     {
+      "question": "How does attention handle the order of tokens in a sequence?",
+      "options": [
+       "Order is naturally inferred through the dot-product similarity scores.",
+       "Order is preserved by restricting each token to attend only to its immediate neighbors.",
+       "Attention has no inherent notion of order, so positional information must be added.",
+       "Order is managed automatically by multi-head parallel projections."
+      ],
+      "answer_index": 2,
+      "explanation": "Attention mechanism itself lacks a notion of order, requiring positional information to be added.",
+      "quote": "Since attention itself has no notion of order, positional information is added to the token embeddings, either with fixed sinusoidal encodings or with learned or rotary position embeddings."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.029,
+     "total_s": 3.366,
+     "usage": {
+      "input": 832,
+      "output": 837
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.029,
+   "total_s": 3.366,
+   "usage": {
+    "input": 832,
+    "output": 837
+   },
+   "api_error": null,
+   "source": "attention"
+  }
+ ]
+}

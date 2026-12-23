@@ -29,8 +29,8 @@ def run_one(src, mode, model, native, delay_on_429=35):
             rep = core.structured_call(mode, src["text"], title=src["title"], model=model, native_schema=native)
             rep["api_error"] = None
             return rep
-        except core.ApiError as e:
-            if e.status == 429 and tries == 1:
+        except Exception as e:  # never let one task stop the whole benchmark
+            if getattr(e, "status", None) == 429 and tries == 1:
                 print(f"    rate limited, waiting {delay_on_429}s…", flush=True)
                 time.sleep(delay_on_429)
                 continue
@@ -159,7 +159,7 @@ Bold marks the better model on that metric.
     (core.ROOT / "RESULTS.md").write_text(md, encoding="utf-8")
     out = core.ROOT / "results"
     out.mkdir(exist_ok=True)
-    (out / f"benchmark_{started:%Y%m%d_%H%M}.json").write_text(json.dumps({"models": models, "summaries": sums, "runs": runs}, indent=1, default=str), encoding="utf-8")
+    (out / f"{started:%Y-%m-%d_%H%M}_{'_vs_'.join(models)}.json").write_text(json.dumps({"models": models, "summaries": sums, "runs": runs}, indent=1, default=str), encoding="utf-8")
     return sums
 
 
@@ -202,7 +202,7 @@ def main():
     for s in sums:
         print(f"  {s['model']:24} success {s['success']}/{s['runs']} · valid 1st try {pct(s['valid_first'], s['replied'])} · "
               f"mean {secs(s['mean_total'])}")
-    print(f"\nWrote RESULTS.md and results/benchmark_{started:%Y%m%d_%H%M}.json")
+    print(f"\nWrote RESULTS.md and results/{started:%Y-%m-%d_%H%M}_{'_vs_'.join(models)}.json")
 
 
 if __name__ == "__main__":

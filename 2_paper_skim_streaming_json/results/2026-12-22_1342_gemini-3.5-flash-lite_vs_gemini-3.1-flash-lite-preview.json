@@ -1,0 +1,3882 @@
+{
+ "models": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite-preview"
+ ],
+ "summaries": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "runs": 24,
+   "success": 24,
+   "replied": 24,
+   "parse_first": 23,
+   "schema_first": 23,
+   "valid_first": 23,
+   "valid_final": 24,
+   "retries": 1,
+   "api_errors": 0,
+   "fallbacks": 0,
+   "json_mode": 24,
+   "median_ttft": 0.9695,
+   "mean_total": 3.9191666666666665,
+   "p95_total": 7.795,
+   "tokens_in": 23408,
+   "tokens_out": 14589,
+   "cost": 0.0434949,
+   "by_mode": {
+    "paper": [
+     8,
+     8
+    ],
+    "glossary": [
+     8,
+     8
+    ],
+    "quiz": [
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "model": "gemini-3.1-flash-lite-preview",
+   "runs": 24,
+   "success": 24,
+   "replied": 24,
+   "parse_first": 24,
+   "schema_first": 24,
+   "valid_first": 23,
+   "valid_final": 24,
+   "retries": 1,
+   "api_errors": 0,
+   "fallbacks": 0,
+   "json_mode": 24,
+   "median_ttft": 0.95,
+   "mean_total": 11.028374999999999,
+   "p95_total": 14.739,
+   "tokens_in": 22711,
+   "tokens_out": 13675,
+   "cost": null,
+   "by_mode": {
+    "paper": [
+     8,
+     8
+    ],
+    "glossary": [
+     8,
+     8
+    ],
+    "quiz": [
+     8,
+     8
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Dropout regularization",
+    "tldr": "Dropout is a neural network regularization technique that randomly switches off neurons during training to prevent overfitting and encourage general feature learning.",
+    "problem": "Neural networks can suffer from overfitting, memorizing training data instead of learning patterns that generalize well.",
+    "method": "During training, each neuron in a layer is switched off with a fixed probability, and outgoing weights are scaled or inverted dropout is used to scale activations up during training.",
+    "key_results": [
+     {
+      "claim": "Hidden layers commonly use a switch off probability of 0.5 during training.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "During training, each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers and lower for input layers."
+     }
+    ],
+    "limitations": [
+     "It tends to help most in large fully connected layers and is used less in convolutional layers.",
+     "Leaving dropout enabled during evaluation makes predictions noisy and lowers measured accuracy."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 1,
+    "tags": [
+     "neural-networks",
+     "regularization",
+     "dropout",
+     "machine-learning",
+     "overfitting"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 10.085,
+     "total_s": 10.734,
+     "usage": {
+      "input": 1024,
+      "output": 248
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 10.085,
+   "total_s": 10.734,
+   "usage": {
+    "input": 1024,
+    "output": 248
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Dropout regularization",
+    "tldr": "Dropout is a regularization technique that randomly disables neurons during training to prevent overfitting and encourage the learning of robust, generalizable features.",
+    "problem": "Neural networks often suffer from overfitting, where the model memorizes training data rather than learning generalizable patterns.",
+    "method": "During training, neurons are randomly switched off with a fixed probability; at test time, all neurons are used, typically with weights or activations scaled to maintain expected activation levels.",
+    "key_results": [
+     {
+      "claim": "Dropout effectively functions as an ensemble method by training multiple thinned networks.",
+      "evidence_quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference."
+     },
+     {
+      "claim": "The standard probability for dropping neurons in hidden layers is 0.5.",
+      "metric": "probability",
+      "value": 0.5,
+      "evidence_quote": "During training, each neuron in a layer is switched off with a fixed probability, often 0.5 for hidden layers and lower for input layers."
+     }
+    ],
+    "limitations": [
+     "Less effective in convolutional layers compared to batch normalization and data augmentation.",
+     "Leaving dropout enabled during evaluation leads to noisy predictions and lower accuracy."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "deep learning",
+     "regularization",
+     "neural networks",
+     "overfitting"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 13.051,
+     "total_s": 13.877,
+     "usage": {
+      "input": 1024,
+      "output": 359
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 13.051,
+   "total_s": 13.877,
+   "usage": {
+    "input": 1024,
+    "output": 359
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A technique where neurons are randomly turned off during training to prevent the model from memorizing data.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "method"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "A problem where a machine learning model memorizes the training data rather than learning general patterns.",
+      "quote": "This reduces overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A method that scales activations up during training so that no changes are required at test time.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Batch normalization",
+      "definition": "A technique often used in convolutional layers that plays a similar role to dropout.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     },
+     {
+      "term": "Data augmentation",
+      "definition": "A technique that can play a similar role to dropout in convolutional layers.",
+      "quote": "where batch normalization and data augmentation often play a similar role.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.831,
+     "total_s": 1.929,
+     "usage": {
+      "input": 733,
+      "output": 353
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.831,
+   "total_s": 1.929,
+   "usage": {
+    "input": 733,
+    "output": 353
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization in neural networks",
+    "terms": [
+     {
+      "term": "Dropout",
+      "definition": "A technique used in neural networks where neurons are randomly deactivated during training to prevent the model from becoming too reliant on specific connections.",
+      "quote": "Dropout is a regularization technique for neural networks.",
+      "category": "concept"
+     },
+     {
+      "term": "Overfitting",
+      "definition": "A scenario where a machine learning model performs well on training data by memorizing it, but fails to generalize to new, unseen data.",
+      "quote": "This reduces overfitting, which is when a model memorizes the training data instead of learning patterns that generalize.",
+      "category": "concept"
+     },
+     {
+      "term": "Inverted dropout",
+      "definition": "A variation of dropout where activations are scaled up during the training phase, allowing the model to be used during testing without further modification.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time.",
+      "category": "method"
+     },
+     {
+      "term": "Ensemble",
+      "definition": "A collection of multiple models whose combined predictions are often more accurate than any single model alone.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference.",
+      "category": "concept"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 2.63,
+     "total_s": 3.487,
+     "usage": {
+      "input": 733,
+      "output": 337
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 2.63,
+   "total_s": 3.487,
+   "usage": {
+    "input": 733,
+    "output": 337
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization in neural networks",
+    "questions": [
+     {
+      "question": "What is the primary effect of dropping out random subsets of neurons during training?",
+      "options": [
+       "It forces the network to learn redundant and more general features instead of memorizing training data.",
+       "It permanently disables poorly performing neurons to speed up inference times.",
+       "It increases the model capacity by adding new random layers dynamically.",
+       "It ensures that every neuron is trained independently without any shared weights."
+      ],
+      "answer_index": 0,
+      "explanation": "The source explains that because a different random subset of neurons is active on every step, the network learns redundant, more general features, which reduces overfitting.",
+      "quote": "Because a different random subset of neurons is active on every step, the network cannot rely on any single neuron and is pushed to learn redundant, more general features."
+     },
+     {
+      "question": "How are weights or activations handled during test time when dropout is applied?",
+      "options": [
+       "Dropout is kept active to maintain consistent noise levels across all layers.",
+       "Dropout is turned off, and weights are scaled by the keep probability or activations are scaled up during training using inverted dropout.",
+       "The network automatically discards half of the layers based on performance.",
+       "All outgoing weights are doubled to compensate for missing neurons."
+      ],
+      "answer_index": 1,
+      "explanation": "The text states that dropout is turned off at test time and outgoing weights are scaled by the keep probability, or inverted dropout is used to scale activations up during training.",
+      "quote": "At test time dropout is turned off and all neurons are used. To keep the expected activation the same as during training, the outgoing weights are scaled by the keep probability; most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time."
+     },
+     {
+      "question": "Which conceptual interpretation is associated with dropout regularization?",
+      "options": [
+       "It acts as a compression algorithm to reduce the physical size of neural network weights.",
+       "It functions as a dynamic learning rate scheduler that adjusts gradients per layer.",
+       "It can be viewed as cheaply training a large ensemble of thinned networks sharing weights and averaging their predictions.",
+       "It is equivalent to adding gaussian noise directly to the target labels."
+      ],
+      "answer_index": 2,
+      "explanation": "Dropout can be interpreted as training an ensemble of thinned networks sharing weights and averaging their predictions at inference.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference."
+     },
+     {
+      "question": "Where does dropout tend to be most beneficial, and where is it used less frequently?",
+      "options": [
+       "It helps most in large fully connected layers and is used less in convolutional layers.",
+       "It helps most in convolutional layers and is rarely used in fully connected layers.",
+       "it is used equally across all types of neural network layers without exception.",
+       "It helps most in input layers and is avoided in hidden layers."
+      ],
+      "answer_index": 0,
+      "explanation": "The source specifies that dropout helps most in large fully connected layers and is used less in convolutional layers where batch normalization and data augmentation play similar roles.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role."
+     },
+     {
+      "question": "What happens if a practitioner makes the common mistake of leaving dropout enabled during evaluation?",
+      "options": [
+       "The model training process restarts automatically.",
+       "The predictions become noisy and measured accuracy is lowered.",
+       "The network trains faster because fewer activations are computed.",
+       "The model completely stops accepting new inputs."
+      ],
+      "answer_index": 1,
+      "explanation": "Leaving dropout enabled during evaluation makes predictions noisy and lowers measured accuracy.",
+      "quote": "A common mistake is leaving dropout enabled during evaluation, which makes predictions noisy and lowers measured accuracy."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 5.221,
+     "total_s": 7.795,
+     "usage": {
+      "input": 769,
+      "output": 928
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 5.221,
+   "total_s": 7.795,
+   "usage": {
+    "input": 769,
+    "output": 928
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Dropout regularization in neural networks",
+    "questions": [
+     {
+      "question": "Why does dropout prevent a neural network from overfitting?",
+      "options": [
+       "It forces the network to use only the most important neurons.",
+       "It prevents the network from relying on any single neuron, encouraging redundant feature learning.",
+       "It reduces the total number of weights in the network permanently.",
+       "It increases the training time so the model learns more slowly."
+      ],
+      "answer_index": 1,
+      "explanation": "By randomly disabling neurons, the network is forced to learn redundant and general features rather than memorizing specific training data.",
+      "quote": "Because a different random subset of neurons is active on every step, the network cannot rely on any single neuron and is pushed to learn redundant, more general features."
+     },
+     {
+      "question": "What is the primary difference between standard dropout and inverted dropout?",
+      "options": [
+       "Inverted dropout is only used for convolutional layers.",
+       "Inverted dropout scales activations during training to avoid changes during testing.",
+       "Standard dropout is more computationally expensive than inverted dropout.",
+       "Inverted dropout keeps neurons active during testing."
+      ],
+      "answer_index": 1,
+      "explanation": "Inverted dropout scales activations during training, which eliminates the need to modify weights or activations during the inference phase.",
+      "quote": "most libraries instead use inverted dropout, which scales activations up during training so nothing needs to change at test time."
+     },
+     {
+      "question": "How can dropout be conceptually interpreted in terms of model architecture?",
+      "options": [
+       "As a method to compress the model size.",
+       "As a way to train multiple independent models from scratch.",
+       "As training an ensemble of thinned networks that share weights.",
+       "As a technique to replace batch normalization entirely."
+      ],
+      "answer_index": 2,
+      "explanation": "Dropout effectively approximates training many different sub-networks and averaging their outputs, which is a form of ensemble learning.",
+      "quote": "Dropout can be seen as cheaply training a large ensemble of thinned networks that share weights, and averaging their predictions at inference."
+     },
+     {
+      "question": "What is a common error when evaluating a model that used dropout during training?",
+      "options": [
+       "Failing to scale the weights by the keep probability.",
+       "Leaving dropout enabled during the evaluation phase.",
+       "Using too many neurons in the hidden layers.",
+       "Applying dropout to the output layer."
+      ],
+      "answer_index": 1,
+      "explanation": "Keeping dropout active during evaluation introduces unnecessary noise, which negatively impacts the accuracy of the model's predictions.",
+      "quote": "A common mistake is leaving dropout enabled during evaluation, which makes predictions noisy and lowers measured accuracy."
+     },
+     {
+      "question": "Why is dropout used less frequently in convolutional layers compared to fully connected layers?",
+      "options": [
+       "Convolutional layers are too small for dropout to be effective.",
+       "Other techniques like batch normalization and data augmentation often serve a similar purpose.",
+       "Dropout is mathematically incompatible with convolutional operations.",
+       "Convolutional layers already have built-in dropout mechanisms."
+      ],
+      "answer_index": 1,
+      "explanation": "In convolutional architectures, other regularization methods like batch normalization are often preferred over dropout.",
+      "quote": "It tends to help most in large fully connected layers and is used less in convolutional layers, where batch normalization and data augmentation often play a similar role."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.381,
+     "total_s": 6.601,
+     "usage": {
+      "input": 769,
+      "output": 810
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.381,
+   "total_s": 6.601,
+   "usage": {
+    "input": 769,
+    "output": 810
+   },
+   "api_error": null,
+   "source": "dropout"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Scaled dot-product attention (explainer)",
+    "tldr": "An explanation of scaled dot-product attention, explaining how queries, keys, and values are used to compute relevance scores, scale them, and generate weighted outputs.",
+    "problem": "Without scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down, and long contexts are expensive because the cost grows quadratically with sequence length.",
+    "method": "Every token is projected into three vectors (query, key, and value). The query of one token is compared with the keys of all tokens using a dot product, the scores are divided by the square root of the key dimension, passed through a softmax, and multiplied by the value vectors.",
+    "key_results": [
+     {
+      "claim": "The cost of attention grows quadratically with sequence length because every token attends to every other token.",
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Cost grows quadratically with sequence length"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "attention",
+     "transformers",
+     "deep learning",
+     "machine learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.832,
+     "total_s": 1.851,
+     "usage": {
+      "input": 1087,
+      "output": 310
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.832,
+   "total_s": 1.851,
+   "usage": {
+    "input": 1087,
+    "output": 310
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Scaled dot-product attention (explainer)",
+    "tldr": "Scaled dot-product attention is a mechanism that allows models to weigh the relevance of different input tokens by projecting them into queries, keys, and values, enabling parallelized relationship tracking.",
+    "problem": "Unscaled dot products grow large in high dimensions, pushing the softmax function into regions with near-zero gradients, which significantly slows down model training.",
+    "method": "Tokens are projected into query, key, and value vectors. Queries are compared to keys via dot products, scaled by the square root of the key dimension, passed through a softmax, and used to compute a weighted sum of value vectors.",
+    "key_results": [
+     {
+      "claim": "The computational cost of attention increases quadratically as sequence length grows.",
+      "metric": "quadratic growth",
+      "value": 2,
+      "evidence_quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     }
+    ],
+    "limitations": [
+     "Quadratic computational complexity relative to sequence length",
+     "Requires external positional information as attention has no inherent sense of order"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "Attention",
+     "Deep Learning",
+     "Transformers",
+     "Neural Networks"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 6.332,
+     "total_s": 7.185,
+     "usage": {
+      "input": 1087,
+      "output": 327
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 6.332,
+   "total_s": 7.185,
+   "usage": {
+    "input": 1087,
+    "output": 327
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "Attention",
+      "definition": "A mechanism that allows a model to determine which parts of the input are important for each output.",
+      "quote": "Attention lets a model decide which parts of its input matter for each output.",
+      "category": "concept"
+     },
+     {
+      "term": "Query",
+      "definition": "A vector representation of a token used to compare against keys to determine relevance.",
+      "quote": "In scaled dot-product attention every token is projected into three vectors: a query, a key and a value.",
+      "category": "concept"
+     },
+     {
+      "term": "Softmax",
+      "definition": "A mathematical function applied to scaled scores to produce positive weights that sum to one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "Multi-head attention",
+      "definition": "Running multiple attention operations in parallel with distinct projections to track various relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "concept"
+     },
+     {
+      "term": "Causal mask",
+      "definition": "A mechanism used in a decoder to set future position scores to negative infinity so tokens only look backward.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.833,
+     "total_s": 3.088,
+     "usage": {
+      "input": 796,
+      "output": 403
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.833,
+   "total_s": 3.088,
+   "usage": {
+    "input": 796,
+    "output": 403
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "terms": [
+     {
+      "term": "Query",
+      "definition": "A vector representation of a token used to search for relevant information from other tokens.",
+      "quote": "In scaled dot-product attention every token is projected into three vectors: a query, a key and a value.",
+      "category": "concept"
+     },
+     {
+      "term": "Dot product",
+      "definition": "A mathematical operation used to calculate a relevance score by comparing a query vector with key vectors.",
+      "quote": "The query of one token is compared with the keys of all tokens using a dot product, which gives a score for how relevant each token is.",
+      "category": "method"
+     },
+     {
+      "term": "Softmax",
+      "definition": "A function that converts raw scores into positive weights that sum to one.",
+      "quote": "The scaled scores go through a softmax so they become positive weights that sum to one.",
+      "category": "method"
+     },
+     {
+      "term": "Multi-head attention",
+      "definition": "A technique that runs multiple attention operations in parallel to capture different types of relationships.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another.",
+      "category": "method"
+     },
+     {
+      "term": "Causal mask",
+      "definition": "A mechanism used in decoders to prevent tokens from attending to future positions by setting their scores to negative infinity.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens.",
+      "category": "concept"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.939,
+     "total_s": 1.915,
+     "usage": {
+      "input": 796,
+      "output": 423
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.939,
+   "total_s": 1.915,
+   "usage": {
+    "input": 796,
+    "output": 423
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention",
+    "questions": [
+     {
+      "question": "What is the primary purpose of dividing the dot product scores by the square root of the key dimension?",
+      "options": [
+       "To speed up the softmax calculation by reducing the number of tokens",
+       "To prevent large dot products from pushing the softmax into regions with near-zero gradients",
+       "To ensure that all value vectors sum to a total of one before weighting",
+       "To increase the sequence length capability without quadratic cost growth"
+      ],
+      "answer_index": 1,
+      "explanation": "Scaling prevents dot products from growing too large in high dimensions, which would otherwise push the softmax gradient close to zero and slow down training.",
+      "quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "question": "How are the final output vectors for a token derived in scaled dot-product attention?",
+      "options": [
+       "By taking the weighted sum of all value vectors using weights produced by the softmax function",
+       "By concatenating the query, key, and value vectors together before a linear projection",
+       "By summing the raw dot product scores directly with the position embeddings",
+       "By projecting every token into three separate vectors and multiplying them by the causal mask"
+      ],
+      "answer_index": 0,
+      "explanation": "The output for a token is computed as the weighted sum of all value vectors, where the weights come from the softmax of the scaled scores.",
+      "quote": "The output for the token is the weighted sum of all value vectors."
+     },
+     {
+      "question": "Why do long contexts become expensive when using scaled dot-product attention?",
+      "options": [
+       "Because the key dimension must grow larger as the model dimension increases",
+       "Because every token attends to every other token, causing the computational cost to grow quadratically",
+       "Because causal masks require infinite negative values for future positions",
+       "Because multi-head attention runs several operations in parallel"
+      ],
+      "answer_index": 1,
+      "explanation": "Quadratic cost growth happens because every token attends to every other token in the sequence.",
+      "quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     },
+     {
+      "question": "What is the function of multi-head attention running several attention operations in parallel?",
+      "options": [
+       "To eliminate the need for positional information in the token embeddings",
+       "To prevent the softmax function from entering regions where its gradient is almost zero",
+       "To allow different heads to track different relationships such as syntax and coreference",
+       "To reduce the quadratic computational cost of long sequences"
+      ],
+      "answer_index": 2,
+      "explanation": "Running attention operations in parallel with learned projections enables different heads to track distinct relationships like syntax or coreference.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another."
+     },
+     {
+      "question": "How does a causal mask operate inside a decoder?",
+      "options": [
+       "It sets the scores for future positions to negative infinity before the softmax function",
+       "It adds positional information using learned or rotary position embeddings",
+       "It projects the token embeddings into queries, keys, and values",
+       "It concatenates the head outputs and projects them back to the model dimension"
+      ],
+      "answer_index": 0,
+      "explanation": "A causal mask modifies future positions by setting their scores to negative infinity prior to the softmax calculation.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.54,
+     "total_s": 3.123,
+     "usage": {
+      "input": 832,
+      "output": 903
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.54,
+   "total_s": 3.123,
+   "usage": {
+    "input": 832,
+    "output": 903
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Scaled dot-product attention mechanism",
+    "questions": [
+     {
+      "question": "Why is it necessary to divide the dot product scores by the square root of the key dimension?",
+      "options": [
+       "To ensure the weights are always positive integers.",
+       "To prevent the softmax function from entering regions with near-zero gradients.",
+       "To reduce the computational cost of the quadratic sequence length.",
+       "To allow the model to process multiple heads in parallel."
+      ],
+      "answer_index": 1,
+      "explanation": "Scaling prevents the dot products from becoming too large, which would otherwise lead to vanishing gradients during training.",
+      "quote": "Without this scaling, dot products grow large when the dimension is large, which pushes the softmax into regions where its gradient is almost zero and training slows down."
+     },
+     {
+      "question": "What is the primary reason that long sequences are computationally expensive in standard attention?",
+      "options": [
+       "The number of heads increases linearly with sequence length.",
+       "The softmax function requires exponential time to compute.",
+       "The computational cost grows quadratically as every token attends to every other token.",
+       "Positional embeddings must be recalculated for every token in the sequence."
+      ],
+      "answer_index": 2,
+      "explanation": "Because each token interacts with every other token, the complexity scales with the square of the sequence length.",
+      "quote": "Because every token attends to every other token, the cost grows quadratically with sequence length, which is the main reason long contexts are expensive."
+     },
+     {
+      "question": "How does multi-head attention improve the model's ability to process information?",
+      "options": [
+       "It allows the model to track different types of relationships simultaneously.",
+       "It eliminates the need for positional encodings.",
+       "It reduces the total number of parameters in the model.",
+       "It forces the model to ignore irrelevant tokens."
+      ],
+      "answer_index": 0,
+      "explanation": "Multiple heads allow for parallel operations that can focus on different linguistic features like syntax or coreference.",
+      "quote": "Multi-head attention runs several attention operations in parallel, each with its own learned projections, so different heads can track different relationships such as syntax in one head and coreference in another."
+     },
+     {
+      "question": "What is the function of a causal mask in a decoder?",
+      "options": [
+       "To normalize the value vectors.",
+       "To increase the weight of future tokens.",
+       "To prevent tokens from attending to future positions.",
+       "To convert the attention scores into probabilities."
+      ],
+      "answer_index": 2,
+      "explanation": "The causal mask ensures that a token only considers information from preceding tokens by setting future scores to negative infinity.",
+      "quote": "In a decoder, a causal mask sets the scores for future positions to negative infinity before the softmax, so a token can only attend to earlier tokens."
+     },
+     {
+      "question": "How does the attention mechanism handle the lack of inherent order in input tokens?",
+      "options": [
+       "By sorting the tokens based on their value vectors.",
+       "By adding positional information to the token embeddings.",
+       "By using a recurrent neural network to process tokens sequentially.",
+       "By ignoring the order entirely."
+      ],
+      "answer_index": 1,
+      "explanation": "Since attention is order-agnostic, positional information is explicitly added to the embeddings.",
+      "quote": "Since attention itself has no notion of order, positional information is added to the token embeddings, either with fixed sinusoidal encodings or with learned or rotary position embeddings."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.673,
+     "total_s": 2.834,
+     "usage": {
+      "input": 832,
+      "output": 832
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.673,
+   "total_s": 2.834,
+   "usage": {
+    "input": 832,
+    "output": 832
+   },
+   "api_error": null,
+   "source": "attention"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Spaced repetition and the forgetting curve (research summary)",
+    "tldr": "Spaced repetition combines the spacing effect and retrieval practice to maintain thousands of memories with daily reviews, using algorithms like SM-2 or probabilistic models.",
+    "problem": "Memory for new material fades quickly unless it is revisited, following a forgetting curve that drops steeply in the first days.",
+    "method": "Spaced repetition systems combine the spacing effect and testing effect, scheduling reviews further in the future after successful recalls and shortening the interval upon failure.",
+    "key_results": [
+     {
+      "claim": "Newer schedulers fit a memory model to keep recall probability near a target such as ninety percent.",
+      "metric": "target recall probability",
+      "value": 90,
+      "evidence_quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     }
+    ],
+    "limitations": [
+     "Skipping days creates a backlog because overdue cards accumulate."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "spaced repetition",
+     "memory",
+     "forgetting curve",
+     "SM-2",
+     "learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.709,
+     "total_s": 2.467,
+     "usage": {
+      "input": 1073,
+      "output": 299
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.709,
+   "total_s": 2.467,
+   "usage": {
+    "input": 1073,
+    "output": 299
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Spaced repetition and the forgetting curve",
+    "tldr": "Spaced repetition leverages the spacing and testing effects to optimize long-term memory retention by scheduling reviews based on recall performance and forgetting curves.",
+    "problem": "Human memory for new material fades quickly over time, making it difficult to retain information without efficient review strategies.",
+    "method": "Spaced repetition systems combine retrieval practice with adaptive scheduling, using algorithms like SM-2 or predictive models to increase review intervals after successful recall and decrease them after failure.",
+    "key_results": [
+     {
+      "claim": "Modern schedulers aim to maintain a specific high probability of recall for items.",
+      "metric": "percent",
+      "value": 90,
+      "evidence_quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     }
+    ],
+    "limitations": [
+     "Skipping review days leads to a backlog of overdue cards.",
+     "Requires consistent daily effort to maintain large card sets."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "memory",
+     "learning",
+     "spaced-repetition",
+     "education",
+     "algorithms"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 27.793,
+     "total_s": 28.583,
+     "usage": {
+      "input": 1073,
+      "output": 314
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 27.793,
+   "total_s": 28.583,
+   "usage": {
+    "input": 1073,
+    "output": 314
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "terms": [
+     {
+      "term": "forgetting curve",
+      "definition": "A pattern showing how memory for new material drops steeply in the first days and then flattens.",
+      "quote": "a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens",
+      "category": "concept"
+     },
+     {
+      "term": "spacing effect",
+      "definition": "The observation that studying produces longer-lasting memory when spread over several sessions.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one.",
+      "category": "concept"
+     },
+     {
+      "term": "testing effect",
+      "definition": "The observation that actively recalling an answer strengthens memory more than rereading it.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "concept"
+     },
+     {
+      "term": "SM-2 algorithm",
+      "definition": "An algorithm used in early versions of SuperMemo and in Anki that stores an ease factor and multiplies the previous interval.",
+      "quote": "The SM-2 algorithm, used in early versions of SuperMemo and in Anki, stores an ease factor for each card that rises when the card feels easy and falls when it feels hard, and multiplies the previous interval by this factor.",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 5.628,
+     "total_s": 6.503,
+     "usage": {
+      "input": 782,
+      "output": 364
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 5.628,
+   "total_s": 6.503,
+   "usage": {
+    "input": 782,
+    "output": 364
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "terms": [
+     {
+      "term": "Forgetting curve",
+      "definition": "A visual representation showing how memory for new information declines rapidly over time if not reviewed.",
+      "quote": "Memory for new material fades quickly unless it is revisited, a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens.",
+      "category": "concept"
+     },
+     {
+      "term": "Spacing effect",
+      "definition": "The principle that learning is more effective and durable when study sessions are distributed over time rather than performed all at once.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one.",
+      "category": "concept"
+     },
+     {
+      "term": "Retrieval practice",
+      "definition": "The act of actively trying to remember information, which improves memory retention more effectively than passive rereading.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it.",
+      "category": "method"
+     },
+     {
+      "term": "SM-2 algorithm",
+      "definition": "A specific mathematical formula used in software to calculate the next review interval based on how difficult a card is perceived to be.",
+      "quote": "The SM-2 algorithm, used in early versions of SuperMemo and in Anki, stores an ease factor for each card that rises when the card feels easy and falls when it feels hard, and multiplies the previous interval by this factor.",
+      "category": "tool"
+     },
+     {
+      "term": "Backlog",
+      "definition": "A collection of overdue review items that accumulate when a learner misses their scheduled study days.",
+      "quote": "a few minutes of daily review can maintain thousands of cards, while skipping days creates a backlog because overdue cards accumulate.",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 129.899,
+     "total_s": 130.837,
+     "usage": {
+      "input": 782,
+      "output": 464
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 129.899,
+   "total_s": 130.837,
+   "usage": {
+    "input": 782,
+    "output": 464
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "questions": [
+     {
+      "question": "What happens to the forgetting curve for new material over time?",
+      "options": [
+       "It rises steadily over time",
+       "It drops steeply in the first days and then flattens",
+       "It remains completely flat from the beginning",
+       "It fluctuates randomly regardless of review"
+      ],
+      "answer_index": 1,
+      "explanation": "The text states that the forgetting curve drops steeply initially and flattens out.",
+      "quote": "Memory for new material fades quickly unless it is revisited, a pattern often drawn as a forgetting curve that drops steeply in the first days and then flattens."
+     },
+     {
+      "question": "What is the spacing effect defined as in learning research?",
+      "options": [
+       "Studying all at once produces better results",
+       "Spreading the same amount of study over several sessions produces longer-lasting memory",
+       "Taking tests immediately after reading",
+       "Shortening intervals permanently"
+      ],
+      "answer_index": 1,
+      "explanation": "The spacing effect refers to spreading study over multiple sessions to achieve longer-lasting memory.",
+      "quote": "The spacing effect is the observation that the same amount of study produces longer-lasting memory when it is spread over several sessions rather than crammed into one."
+     },
+     {
+      "question": "How does the testing effect compare to simply rereading material?",
+      "options": [
+       "Actively recalling an answer strengthens memory more than rereading it",
+       "Rereading strengthens memory more than actively recalling",
+       "Both methods have no effect on memory",
+       "Testing only works if the interval is shortened"
+      ],
+      "answer_index": 0,
+      "explanation": "The testing effect or retrieval practice strengthens memory more than rereading.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it."
+     },
+     {
+      "question": "How do spaced repetition systems adjust the review interval after a failed recall?",
+      "options": [
+       "The interval is extended further into the future",
+       "The interval remains unchanged",
+       "The interval is shortened again so the item returns soon",
+       "The card is deleted from the system"
+      ],
+      "answer_index": 2,
+      "explanation": "When recall fails, the interval is shortened to bring the item back sooner.",
+      "quote": "When you fail to recall an item, the interval is shortened again so the item returns soon."
+     },
+     {
+      "question": "What is a practical consequence of skipping days in your review schedule?",
+      "options": [
+       "A backlog is created because overdue cards accumulate",
+       "Memory automatically improves without effort",
+       "The SM-2 algorithm deletes difficult cards",
+       "The target recall probability rises to one hundred percent"
+      ],
+      "answer_index": 0,
+      "explanation": "Skipping days leads to an accumulation of overdue cards, creating a backlog.",
+      "quote": "A practical consequence is that a few minutes of daily review can maintain thousands of cards, while skipping days creates a backlog because overdue cards accumulate."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.958,
+     "total_s": 2.802,
+     "usage": {
+      "input": 818,
+      "output": 750
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.958,
+   "total_s": 2.802,
+   "usage": {
+    "input": 818,
+    "output": 750
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Spaced repetition and the forgetting curve",
+    "questions": [
+     {
+      "question": "Why does spaced repetition schedule reviews further apart after a successful recall?",
+      "options": [
+       "To ensure the learner forgets the material before reviewing it again.",
+       "To maximize the efficiency of memory retention as the interval grows.",
+       "To prevent the forgetting curve from flattening out too quickly.",
+       "To reduce the total number of cards in the system."
+      ],
+      "answer_index": 1,
+      "explanation": "Spaced repetition systems increase the interval between reviews after successful recalls to optimize long-term retention based on the spacing effect.",
+      "quote": "Spaced repetition systems combine both: they ask you to recall each item and schedule the next review further in the future after every successful recall, so the interval between reviews keeps growing."
+     },
+     {
+      "question": "What is the primary advantage of retrieval practice over rereading material?",
+      "options": [
+       "It allows the learner to cover more material in a shorter amount of time.",
+       "It automatically adjusts the ease factor of the cards.",
+       "It strengthens memory more effectively than passive rereading.",
+       "It eliminates the need for a forgetting curve."
+      ],
+      "answer_index": 2,
+      "explanation": "The testing effect, or retrieval practice, is specifically noted for its ability to strengthen memory more than passive review methods.",
+      "quote": "The testing effect, also called retrieval practice, is the observation that actively recalling an answer strengthens memory more than rereading it."
+     },
+     {
+      "question": "How do modern spaced repetition schedulers differ from older algorithms like SM-2?",
+      "options": [
+       "They use a fixed multiplier for every card regardless of performance.",
+       "They prioritize the number of cards over the probability of recall.",
+       "They model individual learner history to target a specific probability of recall.",
+       "They eliminate the need for daily reviews."
+      ],
+      "answer_index": 2,
+      "explanation": "Newer schedulers use individual review history to predict recall probability, whereas older algorithms used a simpler ease factor approach.",
+      "quote": "Newer schedulers fit a model of each learner's memory from their review history to predict the probability of recall and pick the review date that keeps it near a target such as ninety percent."
+     },
+     {
+      "question": "What happens to the review interval when a learner fails to recall an item?",
+      "options": [
+       "The interval is shortened to ensure the item is reviewed again soon.",
+       "The interval remains the same to avoid overwhelming the learner.",
+       "The interval is reset to the original starting value.",
+       "The interval is increased to allow for more study time."
+      ],
+      "answer_index": 0,
+      "explanation": "When recall fails, the system shortens the interval to bring the item back into the review queue sooner.",
+      "quote": "When you fail to recall an item, the interval is shortened again so the item returns soon."
+     },
+     {
+      "question": "What is the practical consequence of skipping daily review sessions in a spaced repetition system?",
+      "options": [
+       "It improves memory retention by allowing for longer rest periods.",
+       "It causes a backlog of overdue cards to accumulate.",
+       "It forces the system to automatically delete difficult cards.",
+       "It has no effect on the scheduling of future reviews."
+      ],
+      "answer_index": 1,
+      "explanation": "Consistent daily review is necessary because missing sessions causes overdue cards to pile up, creating a backlog.",
+      "quote": "A practical consequence is that a few minutes of daily review can maintain thousands of cards, while skipping days creates a backlog because overdue cards accumulate."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 12.362,
+     "total_s": 14.739,
+     "usage": {
+      "input": 818,
+      "output": 853
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 12.362,
+   "total_s": 14.739,
+   "usage": {
+    "input": 818,
+    "output": 853
+   },
+   "api_error": null,
+   "source": "spacing"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Gradient Descent Lecture Transcript",
+    "tldr": "An overview of gradient descent and its variants like SGD, momentum, and Adam used for training neural networks.",
+    "problem": "Training neural networks by finding the weights that make the loss function as small as possible.",
+    "method": "Iteratively taking small steps in the opposite direction of the gradient of the loss function, using variants like stochastic gradient descent, momentum, and Adam, along with learning rate schedules.",
+    "key_results": [
+     {
+      "claim": "The learning rate controls the step size, and if it is too large it causes the loss to bounce around or blow up.",
+      "evidence_quote": "if the learning rate is too small training takes forever and if it is too large you overshoot the minimum and the loss can bounce around or even blow up"
+     },
+     {
+      "claim": "Stochastic gradient descent computes steps using a small random mini batch instead of the entire dataset to make each step much cheaper.",
+      "evidence_quote": "in practice we use stochastic gradient descent where each step uses a small random mini batch of examples this makes each step noisy but much cheaper"
+     },
+     {
+      "claim": "Momentum keeps a running average of past gradients to smooth out the zig zagging.",
+      "evidence_quote": "people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction and you smooth out the zig zagging"
+     },
+     {
+      "claim": "Adam tracks the average of the gradients and the average of the squared gradients to give each parameter its own effective learning rate.",
+      "evidence_quote": "adam goes one step further it keeps track of the average of the gradients and the average of the squared gradients for every parameter and uses them to give each parameter its own effective learning rate"
+     },
+     {
+      "claim": "Learning rate schedules like warm up and decay are used because big steps early on can destabilize training.",
+      "evidence_quote": "a lot of people use a learning rate schedule like warm up for the first few hundred steps and then slowly decay it because big steps early on can destabilize training"
+     }
+    ],
+    "limitations": [
+     "Transcript lacks punctuation and formal mathematical derivations",
+     "High-level conceptual overview without empirical benchmarks"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "gradient descent",
+     "neural networks",
+     "optimization",
+     "adam",
+     "machine learning"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.563,
+     "total_s": 5.968,
+     "usage": {
+      "input": 1092,
+      "output": 561
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.563,
+   "total_s": 5.968,
+   "usage": {
+    "input": 1092,
+    "output": 561
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Gradient Descent Lecture",
+    "tldr": "An overview of gradient descent, the fundamental optimization algorithm used to train neural networks, covering variants like SGD, momentum, and Adam.",
+    "problem": "Finding the optimal weights for a neural network by minimizing a loss function that measures model error.",
+    "method": "Iteratively updating weights by taking steps in the direction opposite to the gradient, with variations including stochastic mini-batches, momentum, and adaptive learning rates.",
+    "key_results": [
+     {
+      "claim": "Stochastic gradient descent reduces computational cost by using mini-batches instead of the full dataset.",
+      "evidence_quote": "computing the gradient over the entire dataset every step is expensive so in practice we use stochastic gradient descent where each step uses a small random mini batch of examples this makes each step noisy but much cheaper"
+     },
+     {
+      "claim": "Momentum helps stabilize training by smoothing out oscillations.",
+      "evidence_quote": "people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction and you smooth out the zig zagging"
+     },
+     {
+      "claim": "Adam provides individual learning rates for each parameter.",
+      "evidence_quote": "adam goes one step further it keeps track of the average of the gradients and the average of the squared gradients for every parameter and uses them to give each parameter its own effective learning rate"
+     }
+    ],
+    "limitations": [
+     "Learning rate selection is sensitive; too small leads to slow training, too large leads to instability.",
+     "Stochastic gradient descent introduces noise into the optimization process.",
+     "Requires manual tuning or scheduling of the learning rate for optimal performance."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "Machine Learning",
+     "Optimization",
+     "Neural Networks",
+     "Gradient Descent",
+     "Adam"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.961,
+     "total_s": 2.026,
+     "usage": {
+      "input": 1092,
+      "output": 437
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.961,
+   "total_s": 2.026,
+   "usage": {
+    "input": 1092,
+    "output": 437
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Gradient Descent in Neural Networks",
+    "terms": [
+     {
+      "term": "gradient descent",
+      "definition": "The core optimization method used to train neural networks by minimizing a loss function.",
+      "quote": "today we are going to talk about gradient descent which is basically how almost every neural network gets trained",
+      "category": "method"
+     },
+     {
+      "term": "loss function",
+      "definition": "A mathematical function that calculates how wrong a model currently is.",
+      "quote": "you have a loss function that measures how wrong the model is and you want to find the weights that make that loss as small as possible",
+      "category": "concept"
+     },
+     {
+      "term": "learning rate",
+      "definition": "A parameter that controls the size of the step taken in the opposite direction of the gradient.",
+      "quote": "the size of that step is controlled by the learning rate and this is really important if the learning rate is too small training takes forever and if it is too large you overshoot the minimum",
+      "category": "metric"
+     },
+     {
+      "term": "stochastic gradient descent",
+      "definition": "A variation of gradient descent that uses a small random mini batch of examples at each step instead of the entire dataset.",
+      "quote": "in practice we use stochastic gradient descent where each step uses a small random mini batch of examples",
+      "category": "method"
+     },
+     {
+      "term": "momentum",
+      "definition": "An enhancement that keeps a running average of past gradients to smooth out movement and keep a consistent direction.",
+      "quote": "then people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction and you smooth out the zig zagging",
+      "category": "concept"
+     },
+     {
+      "term": "adam",
+      "definition": "An advanced optimizer that tracks the average of gradients and squared gradients to provide a unique effective learning rate for every parameter.",
+      "quote": "and adam goes one step further it keeps track of the average of the gradients and the average of the squared gradients for every parameter and uses them to give each parameter its own effective learning rate",
+      "category": "tool"
+     },
+     {
+      "term": "learning rate schedule",
+      "definition": "A practical strategy like warm up and decay used to adjust the learning rate over time during training.",
+      "quote": "a lot of people use a learning rate schedule like warm up for the first few hundred steps and then slowly decay it",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 3.415,
+     "total_s": 5.015,
+     "usage": {
+      "input": 801,
+      "output": 592
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 3.415,
+   "total_s": 5.015,
+   "usage": {
+    "input": 801,
+    "output": 592
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Gradient Descent in Neural Networks",
+    "terms": [
+     {
+      "term": "Loss function",
+      "definition": "A mathematical tool used to quantify the error or inaccuracy of a model's predictions.",
+      "quote": "you have a loss function that measures how wrong the model is",
+      "category": "metric"
+     },
+     {
+      "term": "Gradient",
+      "definition": "A vector that indicates the direction of the steepest increase in the loss function.",
+      "quote": "the gradient tells you the direction in which the loss increases the fastest",
+      "category": "concept"
+     },
+     {
+      "term": "Learning rate",
+      "definition": "A hyperparameter that determines the size of the steps taken during the optimization process.",
+      "quote": "the size of that step is controlled by the learning rate",
+      "category": "concept"
+     },
+     {
+      "term": "Stochastic gradient descent",
+      "definition": "A variation of gradient descent that updates model parameters using small, randomly selected subsets of data rather than the entire dataset.",
+      "quote": "we use stochastic gradient descent where each step uses a small random mini batch of examples",
+      "category": "method"
+     },
+     {
+      "term": "Momentum",
+      "definition": "A technique that uses a running average of previous gradients to maintain consistent movement and reduce erratic updates.",
+      "quote": "people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction",
+      "category": "method"
+     },
+     {
+      "term": "Adam",
+      "definition": "An optimization algorithm that adjusts the learning rate for each parameter individually based on past gradient information.",
+      "quote": "adam goes one step further it keeps track of the average of the gradients and the average of the squared gradients for every parameter",
+      "category": "tool"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.417,
+     "total_s": 5.433,
+     "usage": {
+      "input": 801,
+      "output": 443
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.417,
+   "total_s": 5.433,
+   "usage": {
+    "input": 801,
+    "output": 443
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Gradient Descent in Neural Networks",
+    "questions": [
+     {
+      "question": "What is the primary purpose of the loss function in training a neural network?",
+      "options": [
+       "To measure how wrong the model is",
+       "To control the size of the training steps",
+       "To compute the average of past gradients",
+       "To randomize the mini batch of examples"
+      ],
+      "answer_index": 0,
+      "explanation": "The text explicitly states that the loss function measures how wrong the model is.",
+      "quote": "you have a loss function that measures how wrong the model is and you want to find the weights that make that loss as small as possible"
+     },
+     {
+      "question": "Why do we take a step in the opposite direction of the gradient?",
+      "options": [
+       "To increase the loss as fast as possible",
+       "To make the loss go down",
+       "To keep a running average of past gradients",
+       "To compute the gradient over the entire dataset"
+      ],
+      "answer_index": 1,
+      "explanation": "Since the gradient shows the direction where the loss increases the fastest, taking a step in the opposite direction makes the loss go down.",
+      "quote": "now the gradient tells you the direction in which the loss increases the fastest so if you take a small step in the opposite direction the loss should go down"
+     },
+     {
+      "question": "What negative consequence can occur if the learning rate is chosen to be too large?",
+      "options": [
+       "Training takes forever",
+       "The steps become too noisy",
+       "You overshoot the minimum and the loss can bounce around or even blow up",
+       "The mini batches become too expensive to compute"
+      ],
+      "answer_index": 2,
+      "explanation": "The text states that a learning rate that is too large causes you to overshoot the minimum, making the loss bounce around or blow up.",
+      "quote": "if the learning rate is too small training takes forever and if it is too large you overshoot the minimum and the loss can bounce around or even blow up"
+     },
+     {
+      "question": "What is the practical advantage of using stochastic gradient descent with small random mini batches?",
+      "options": [
+       "It eliminates all noise from the training process",
+       "It makes each step much cheaper",
+       "It completely replaces the need for a learning rate schedule",
+       "It avoids the need for computing weights"
+      ],
+      "answer_index": 1,
+      "explanation": "Stochastic gradient descent uses small random mini batches, which makes each step noisy but much cheaper than computing the gradient over the entire dataset.",
+      "quote": "in practice we use stochastic gradient descent where each step uses a small random mini batch of examples this makes each step noisy but much cheaper"
+     },
+     {
+      "question": "Why might a learning rate schedule like warm up and slow decay be used early in training?",
+      "options": [
+       "Because big steps early on can destabilize training",
+       "Because small steps early on make training take forever",
+       "To increase the gradient over the entire dataset",
+       "To ensure every parameter gets its own effective learning rate"
+      ],
+      "answer_index": 0,
+      "explanation": "A learning rate schedule is used because big steps early on can destabilize training.",
+      "quote": "a lot of people use a learning rate schedule like warm up for the first few hundred steps and then slowly decay it because big steps early on can destabilize training"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 5.938,
+     "total_s": 8.227,
+     "usage": {
+      "input": 837,
+      "output": 815
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 5.938,
+   "total_s": 8.227,
+   "usage": {
+    "input": 837,
+    "output": 815
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Gradient Descent and Neural Network Training",
+    "questions": [
+     {
+      "question": "Why is the gradient used in the process of training a neural network?",
+      "options": [
+       "To determine the total number of weights in the model",
+       "To identify the direction that increases the loss fastest",
+       "To calculate the exact size of the learning rate",
+       "To ensure the loss function remains constant"
+      ],
+      "answer_index": 1,
+      "explanation": "The gradient indicates the direction of steepest ascent for the loss, so moving in the opposite direction reduces the error.",
+      "quote": "the gradient tells you the direction in which the loss increases the fastest so if you take a small step in the opposite direction the loss should go down"
+     },
+     {
+      "question": "What is a potential consequence of setting the learning rate too high?",
+      "options": [
+       "The model will converge too quickly to be useful",
+       "The training process will take an excessively long time",
+       "The model may overshoot the minimum and potentially blow up",
+       "The gradient will become zero immediately"
+      ],
+      "answer_index": 2,
+      "explanation": "A large learning rate causes steps that are too big, leading to instability where the loss bounces around or fails to converge.",
+      "quote": "if it is too large you overshoot the minimum and the loss can bounce around or even blow up"
+     },
+     {
+      "question": "What is the primary advantage of using stochastic gradient descent (SGD) over computing the gradient on the entire dataset?",
+      "options": [
+       "It eliminates all noise from the training process",
+       "It makes each training step much cheaper computationally",
+       "It guarantees the global minimum will be found",
+       "It removes the need for a learning rate"
+      ],
+      "answer_index": 1,
+      "explanation": "SGD uses mini-batches, which reduces the computational cost of each step compared to using the full dataset.",
+      "quote": "computing the gradient over the entire dataset every step is expensive so in practice we use stochastic gradient descent where each step uses a small random mini batch of examples this makes each step noisy but much cheaper"
+     },
+     {
+      "question": "How does the momentum technique improve the training process?",
+      "options": [
+       "It increases the learning rate automatically",
+       "It calculates the squared gradients for every parameter",
+       "It smooths out zig-zagging by maintaining a running average of past gradients",
+       "It forces the model to use the entire dataset every step"
+      ],
+      "answer_index": 2,
+      "explanation": "Momentum helps maintain a consistent direction and reduces erratic movement by averaging previous gradient updates.",
+      "quote": "then people add momentum which keeps a running average of past gradients so you keep moving in a consistent direction and you smooth out the zig zagging"
+     },
+     {
+      "question": "What is the purpose of a learning rate schedule that includes a warm-up phase and decay?",
+      "options": [
+       "To prevent the model from destabilizing due to large steps early on",
+       "To ensure the model never reaches the minimum",
+       "To eliminate the need for stochastic gradient descent",
+       "To increase the computational cost of the training"
+      ],
+      "answer_index": 0,
+      "explanation": "Starting with large steps can destabilize training, so schedules often use warm-up and decay to manage step size over time.",
+      "quote": "a lot of people use a learning rate schedule like warm up for the first few hundred steps and then slowly decay it because big steps early on can destabilize training"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 9.229,
+     "total_s": 11.641,
+     "usage": {
+      "input": 837,
+      "output": 837
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 9.229,
+   "total_s": 11.641,
+   "usage": {
+    "input": 837,
+    "output": 837
+   },
+   "api_error": null,
+   "source": "transcript"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "The Indian monsoon",
+    "tldr": "An overview of the Indian summer monsoon mechanism, its timing, agricultural impact, and connection to ocean conditions.",
+    "problem": "Understanding how the Indian summer monsoon works, why its timing and strength matter for agriculture and water supplies, and what causes its year-to-year variation.",
+    "method": "Descriptive overview of meteorological processes, seasonal wind reversals, ocean-atmosphere links, and regional rainfall patterns.",
+    "key_results": [
+     {
+      "claim": "The summer monsoon brings most of the country's annual rainfall between June and September.",
+      "metric": "months",
+      "value": 4.0,
+      "evidence_quote": "The Indian summer monsoon is a seasonal reversal of winds that brings most of the country's annual rainfall between June and September."
+     },
+     {
+      "claim": "The monsoon usually reaches the Kerala coast around the first of June.",
+      "metric": "day",
+      "value": 1.0,
+      "evidence_quote": "The monsoon usually reaches the Kerala coast around the first of June and spreads north and west over the following weeks, covering the whole country by mid-July."
+     },
+     {
+      "claim": "A retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, between October and December.",
+      "metric": "months",
+      "value": 3.0,
+      "evidence_quote": "Between October and December, a retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, which receives much of its rainfall in this later season."
+     }
+    ],
+    "limitations": [
+     "Non-technical summary lacking quantitative meteorological data or detailed climate models."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "monsoon",
+     "climate",
+     "agriculture",
+     "india",
+     "weather"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.84,
+     "total_s": 1.859,
+     "usage": {
+      "input": 1063,
+      "output": 362
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.84,
+   "total_s": 1.859,
+   "usage": {
+    "input": 1063,
+    "output": 362
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "The Indian monsoon",
+    "tldr": "The Indian summer monsoon is a critical seasonal weather pattern that provides most of the country's annual rainfall, significantly impacting agriculture, food prices, and water security.",
+    "problem": "The reliance of Indian agriculture on rain-fed farming makes the economy and food supply highly vulnerable to the timing and strength of monsoon rains.",
+    "method": "Meteorological monitoring of sea surface temperatures in the Pacific and Indian Oceans to track atmospheric pressure zones and moisture flow.",
+    "key_results": [
+     {
+      "claim": "The monsoon covers the entire country by mid-July.",
+      "evidence_quote": "The monsoon usually reaches the Kerala coast around the first of June and spreads north and west over the following weeks, covering the whole country by mid-July."
+     },
+     {
+      "claim": "El Ni\u00f1o events are linked to weaker monsoon performance.",
+      "evidence_quote": "El Ni\u00f1o years, when the central Pacific is unusually warm, are often associated with weaker monsoons."
+     }
+    ],
+    "limitations": [
+     "High year-to-year variability in rainfall.",
+     "Dependence on complex ocean-atmospheric interactions.",
+     "Significant impact on food prices when rains are weak."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "meteorology",
+     "monsoon",
+     "climate",
+     "agriculture",
+     "India"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.828,
+     "total_s": 5.778,
+     "usage": {
+      "input": 1063,
+      "output": 341
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.828,
+   "total_s": 5.778,
+   "usage": {
+    "input": 1063,
+    "output": 341
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "The Indian monsoon",
+    "terms": [
+     {
+      "term": "Indian summer monsoon",
+      "definition": "A seasonal reversal of winds that delivers the majority of India's annual rainfall from June to September.",
+      "quote": "The Indian summer monsoon is a seasonal reversal of winds that brings most of the country's annual rainfall between June and September.",
+      "category": "concept"
+     },
+     {
+      "term": "Western Ghats",
+      "definition": "A mountain range over which moist air rises, cools, and releases heavy rain.",
+      "quote": "Moist air from the Arabian Sea and the Bay of Bengal flows in toward this low, and as it rises over the Western Ghats and the Himalayan foothills it cools and releases heavy rain.",
+      "category": "concept"
+     },
+     {
+      "term": "El Ni\u00f1o",
+      "definition": "Years when the central Pacific is unusually warm and often linked to weaker monsoons.",
+      "quote": "El Ni\u00f1o years, when the central Pacific is unusually warm, are often associated with weaker monsoons.",
+      "category": "concept"
+     },
+     {
+      "term": "Retreating monsoon",
+      "definition": "A later season between October and December that brings rain to parts of the southeast such as Tamil Nadu.",
+      "quote": "Between October and December, a retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, which receives much of its rainfall in this later season.",
+      "category": "concept"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.033,
+     "total_s": 1.822,
+     "usage": {
+      "input": 772,
+      "output": 351
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.033,
+   "total_s": 1.822,
+   "usage": {
+    "input": 772,
+    "output": 351
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "The Indian Monsoon",
+    "terms": [
+     {
+      "term": "Indian summer monsoon",
+      "definition": "A seasonal change in wind direction that provides the majority of India's yearly rainfall from June through September.",
+      "quote": "The Indian summer monsoon is a seasonal reversal of winds that brings most of the country's annual rainfall between June and September.",
+      "category": "concept"
+     },
+     {
+      "term": "Rain-fed",
+      "definition": "Agricultural land that relies on natural rainfall for water rather than artificial irrigation systems.",
+      "quote": "The timing and strength of the rains matter enormously because a large share of farmland is rain-fed rather than irrigated",
+      "category": "concept"
+     },
+     {
+      "term": "El Ni\u00f1o",
+      "definition": "A climate phenomenon characterized by unusually warm temperatures in the central Pacific Ocean, often linked to weaker monsoon rains.",
+      "quote": "El Ni\u00f1o years, when the central Pacific is unusually warm, are often associated with weaker monsoons.",
+      "category": "concept"
+     },
+     {
+      "term": "Sea surface temperatures",
+      "definition": "The temperature of the top layer of the ocean, which forecasters monitor to predict monsoon strength.",
+      "quote": "Forecasters therefore track sea surface temperatures closely.",
+      "category": "metric"
+     },
+     {
+      "term": "Retreating monsoon",
+      "definition": "The period between October and December when the monsoon moves away, bringing rainfall to the southeastern part of India.",
+      "quote": "Between October and December, a retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, which receives much of its rainfall in this later season.",
+      "category": "concept"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 4.027,
+     "total_s": 5.226,
+     "usage": {
+      "input": 772,
+      "output": 408
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 4.027,
+   "total_s": 5.226,
+   "usage": {
+    "input": 772,
+    "output": 408
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "The Indian monsoon",
+    "questions": [
+     {
+      "question": "What primary mechanism causes the moist air to cool and release heavy rain as it moves inland?",
+      "options": [
+       "It mixes with cold polar air currents.",
+       "It rises over the Western Ghats and the Himalayan foothills.",
+       "It encounters cold ocean currents near the coast.",
+       "It is cooled by artificial irrigation systems."
+      ],
+      "answer_index": 1,
+      "explanation": "The source explains that moist air cools and releases heavy rain as it rises over the Western Ghats and the Himalayan foothills.",
+      "quote": "Moist air from the Arabian Sea and the Bay of Bengal flows in toward this low, and as it rises over the Western Ghats and the Himalayan foothills it cools and releases heavy rain."
+     },
+     {
+      "question": "Why is the timing and strength of the monsoon rains so critical for the country?",
+      "options": [
+       "Because they determine the schedule of industrial manufacturing.",
+       "Because they dictate the timing of winter snow sports.",
+       "Because a large share of farmland is rain-fed rather than irrigated.",
+       "Because cities require them exclusively for hydroelectric power generation."
+      ],
+      "answer_index": 2,
+      "explanation": "The text states that the timing and strength matter enormously because a large share of farmland is rain-fed rather than irrigated.",
+      "quote": "The timing and strength of the rains matter enormously because a large share of farmland is rain-fed rather than irrigated, so a weak monsoon can reduce harvests of crops such as rice, pulses and oilseeds and push up food prices."
+     },
+     {
+      "question": "What oceanic condition is typically associated with weaker monsoons?",
+      "options": [
+       "El Ni\u00f1o years, when the central Pacific is unusually warm.",
+       "La Ni\u00f1a years, when the Indian Ocean is completely frozen.",
+       "Higher salinity levels in the Bay of Bengal.",
+       "Unusually cold sea surface temperatures in the central Pacific."
+      ],
+      "answer_index": 0,
+      "explanation": "Year-to-year variation is linked to ocean conditions, specifically El Ni\u00f1o years when the central Pacific is unusually warm.",
+      "quote": "Year-to-year variation is linked to ocean conditions in the Pacific and Indian Oceans: El Ni\u00f1o years, when the central Pacific is unusually warm, are often associated with weaker monsoons."
+     },
+     {
+      "question": "How does the land mass interact with the surrounding ocean during the summer to initiate the monsoon?",
+      "options": [
+       "The land stays cooler than the ocean, creating high pressure.",
+       "The ocean heats up much faster than the land.",
+       "The land heats up much faster than the surrounding ocean, creating a low pressure zone.",
+       "The land and ocean maintain equal temperatures to stabilize winds."
+      ],
+      "answer_index": 2,
+      "explanation": "In summer, the land heats up much faster than the ocean, which creates a zone of low pressure over the subcontinent.",
+      "quote": "In summer the land heats up much faster than the surrounding ocean, creating a zone of low pressure over the subcontinent."
+     },
+     {
+      "question": "What happens during the period between October and December regarding the monsoon?",
+      "options": [
+       "The monsoon completely halts all rainfall across the entire continent.",
+       "A retreating monsoon brings rain to parts of the southeast, including Tamil Nadu.",
+       "The monsoon starts its advance from the Kerala coast.",
+       "Heavy snowstorms replace rainfall in southern regions."
+      ],
+      "answer_index": 1,
+      "explanation": "Between October and December, a retreating monsoon brings rain to parts of the southeast such as Tamil Nadu.",
+      "quote": "Between October and December, a retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, which receives much of its rainfall in this later season."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.619,
+     "total_s": 4.215,
+     "usage": {
+      "input": 808,
+      "output": 884
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.619,
+   "total_s": 4.215,
+   "usage": {
+    "input": 808,
+    "output": 884
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "The Indian monsoon",
+    "questions": [
+     {
+      "question": "What is the primary physical mechanism that initiates the Indian summer monsoon?",
+      "options": [
+       "The cooling of the Indian Ocean relative to the land",
+       "The heating of the land creating a low-pressure zone",
+       "The movement of cold air from the Himalayas",
+       "The sudden increase in rainfall over the Kerala coast"
+      ],
+      "answer_index": 1,
+      "explanation": "The monsoon is driven by the land heating up faster than the ocean, which creates a low-pressure area that draws in moist air.",
+      "quote": "In summer the land heats up much faster than the surrounding ocean, creating a zone of low pressure over the subcontinent."
+     },
+     {
+      "question": "Why is the timing and strength of the monsoon critical for India's economy?",
+      "options": [
+       "Because it dictates the schedule of international trade",
+       "Because most farmland relies on rainfall rather than irrigation",
+       "Because it determines the temperature of the Pacific Ocean",
+       "Because it is the only source of water for the entire year"
+      ],
+      "answer_index": 1,
+      "explanation": "Since a significant portion of Indian agriculture is rain-fed, the monsoon's performance directly impacts crop yields and food prices.",
+      "quote": "The timing and strength of the rains matter enormously because a large share of farmland is rain-fed rather than irrigated, so a weak monsoon can reduce harvests of crops such as rice, pulses and oilseeds and push up food prices."
+     },
+     {
+      "question": "How do El Ni\u00f1o events typically affect the Indian monsoon?",
+      "options": [
+       "They strengthen the monsoon by cooling the Pacific",
+       "They have no impact on the Indian monsoon",
+       "They are often associated with weaker monsoons",
+       "They cause the monsoon to arrive earlier than June"
+      ],
+      "answer_index": 2,
+      "explanation": "El Ni\u00f1o conditions, characterized by an unusually warm central Pacific, are linked to a reduction in monsoon strength.",
+      "quote": "El Ni\u00f1o years, when the central Pacific is unusually warm, are often associated with weaker monsoons."
+     },
+     {
+      "question": "What role do the Western Ghats and Himalayan foothills play in the monsoon process?",
+      "options": [
+       "They block the wind and prevent rain from reaching the interior",
+       "They act as a heat sink to cool the air",
+       "They force moist air to rise, cool, and release rain",
+       "They create the low-pressure zone necessary for the monsoon"
+      ],
+      "answer_index": 2,
+      "explanation": "As moist air encounters these mountain ranges, it is forced upward, which causes it to cool and release its moisture as rain.",
+      "quote": "Moist air from the Arabian Sea and the Bay of Bengal flows in toward this low, and as it rises over the Western Ghats and the Himalayan foothills it cools and releases heavy rain."
+     },
+     {
+      "question": "Which region receives a significant portion of its rainfall during the retreating monsoon period?",
+      "options": [
+       "The Kerala coast",
+       "The Himalayan foothills",
+       "The central Pacific",
+       "Tamil Nadu"
+      ],
+      "answer_index": 3,
+      "explanation": "While the main monsoon occurs from June to September, the retreating monsoon between October and December provides rain to the southeast, specifically Tamil Nadu.",
+      "quote": "Between October and December, a retreating monsoon brings rain to parts of the southeast, including Tamil Nadu, which receives much of its rainfall in this later season."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.833,
+     "total_s": 2.924,
+     "usage": {
+      "input": 808,
+      "output": 837
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.833,
+   "total_s": 2.924,
+   "usage": {
+    "input": 808,
+    "output": 837
+   },
+   "api_error": null,
+   "source": "monsoon"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Retrieval-augmented generation (engineering guide)",
+    "tldr": "A guide on RAG pipelines, covering the offline indexing and online answering stages, chunking tradeoffs, hybrid search, and evaluation.",
+    "problem": "Language models rely only on what they memorized during training and pure vector search can miss exact terms such as product codes or names.",
+    "method": "A pipeline with an offline indexing stage (splitting documents into chunks, creating embeddings, and storing in a vector index) and an online answering stage (embedding the user's question, retrieving closest chunks, and inserting them into the prompt).",
+    "key_results": [
+     {
+      "claim": "RAG reduces hallucination and enables easy knowledge updates.",
+      "evidence_quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model"
+     }
+    ],
+    "limitations": [
+     "Fails quietly when retrieval returns the wrong chunks"
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 2,
+    "tags": [
+     "RAG",
+     "embeddings",
+     "vector search",
+     "hybrid search",
+     "NLP"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.871,
+     "total_s": 1.666,
+     "usage": {
+      "input": 1104,
+      "output": 282
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.871,
+   "total_s": 1.666,
+   "usage": {
+    "input": 1104,
+    "output": 282
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Retrieval-augmented generation (engineering guide)",
+    "tldr": "RAG connects language models to external knowledge sources by retrieving relevant document chunks at query time to reduce hallucinations and improve factual accuracy.",
+    "problem": "Language models rely solely on training data, leading to potential hallucinations and difficulty in updating knowledge without full retraining.",
+    "method": "A pipeline consisting of offline indexing (chunking and embedding documents into a vector index) and online answering (embedding the query, retrieving similar chunks, and prompting the model with context).",
+    "key_results": [
+     {
+      "claim": "RAG reduces hallucination and simplifies knowledge updates.",
+      "evidence_quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model"
+     },
+     {
+      "claim": "Hybrid search improves retrieval by combining vector and keyword search.",
+      "evidence_quote": "Pure vector search can miss exact terms such as product codes or names, so many systems combine it with keyword search, an approach called hybrid search"
+     }
+    ],
+    "limitations": [
+     "Fails quietly when retrieval returns the wrong chunks.",
+     "Chunk size trade-off between precision and context retention.",
+     "Pure vector search may miss exact terms like product codes."
+    ],
+    "difficulty": "beginner",
+    "read_time_min": 3,
+    "tags": [
+     "RAG",
+     "LLM",
+     "Information Retrieval",
+     "Embeddings",
+     "Vector Database"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.529,
+     "total_s": 1.486,
+     "usage": {
+      "input": 1104,
+      "output": 354
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.529,
+   "total_s": 1.486,
+   "usage": {
+    "input": 1104,
+    "output": 354
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Retrieval-augmented generation (RAG)",
+    "terms": [
+     {
+      "term": "Retrieval-augmented generation",
+      "definition": "A technique that connects a language model to an external knowledge source during question time.",
+      "quote": "Retrieval-augmented generation, or RAG, connects a language model to an external knowledge source at question time instead of relying only on what the model memorized during training.",
+      "category": "concept"
+     },
+     {
+      "term": "Embedding",
+      "definition": "A vector that captures the meaning of a text chunk.",
+      "quote": "Each chunk is turned into an embedding, a vector that captures its meaning, and stored in a vector index.",
+      "category": "concept"
+     },
+     {
+      "term": "Vector index",
+      "definition": "A storage system where text chunk embeddings are kept for retrieval.",
+      "quote": "Each chunk is turned into an embedding, a vector that captures its meaning, and stored in a vector index.",
+      "category": "tool"
+     },
+     {
+      "term": "Hybrid search",
+      "definition": "An approach that combines pure vector search with keyword search.",
+      "quote": "Pure vector search can miss exact terms such as product codes or names, so many systems combine it with keyword search, an approach called hybrid search",
+      "category": "method"
+     },
+     {
+      "term": "Reranker model",
+      "definition": "A model that scores each candidate chunk against the question more carefully.",
+      "quote": "and then apply a reranker model that scores each candidate chunk against the question more carefully.",
+      "category": "tool"
+     },
+     {
+      "term": "Hallucination",
+      "definition": "Incorrect or fabricated outputs that RAG helps reduce.",
+      "quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.76,
+     "total_s": 2.013,
+     "usage": {
+      "input": 813,
+      "output": 461
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.76,
+   "total_s": 2.013,
+   "usage": {
+    "input": 813,
+    "output": 461
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Retrieval-augmented generation",
+    "terms": [
+     {
+      "term": "RAG",
+      "definition": "A technique that links a language model to external information sources during the query process rather than depending solely on pre-trained knowledge.",
+      "quote": "Retrieval-augmented generation, or RAG, connects a language model to an external knowledge source at question time instead of relying only on what the model memorized during training.",
+      "category": "concept"
+     },
+     {
+      "term": "Embedding",
+      "definition": "A numerical representation of text that captures its semantic meaning in vector form.",
+      "quote": "Each chunk is turned into an embedding, a vector that captures its meaning, and stored in a vector index.",
+      "category": "concept"
+     },
+     {
+      "term": "Hybrid search",
+      "definition": "A search strategy that integrates both vector-based similarity and traditional keyword matching to improve retrieval accuracy.",
+      "quote": "Pure vector search can miss exact terms such as product codes or names, so many systems combine it with keyword search, an approach called hybrid search",
+      "category": "method"
+     },
+     {
+      "term": "Reranker",
+      "definition": "A model used to refine the results of an initial search by scoring candidate chunks more precisely against the user's query.",
+      "quote": "and then apply a reranker model that scores each candidate chunk against the question more carefully.",
+      "category": "tool"
+     },
+     {
+      "term": "Hallucination",
+      "definition": "The generation of incorrect or fabricated information by a language model, which RAG helps to mitigate.",
+      "quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model",
+      "category": "concept"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.683,
+     "total_s": 1.793,
+     "usage": {
+      "input": 813,
+      "output": 428
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.683,
+   "total_s": 1.793,
+   "usage": {
+    "input": 813,
+    "output": 428
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Retrieval-augmented generation (engineering guide)",
+    "questions": [
+     {
+      "question": "What is the primary purpose of connecting a language model to an external knowledge source at question time?",
+      "options": [
+       "To rely only on what the model memorized during training",
+       "To connect a language model to an external knowledge source instead of relying only on what it memorized",
+       "To completely eliminate the need for any prompts or context windows",
+       "To train the model from scratch on new documents"
+      ],
+      "answer_index": 1,
+      "explanation": "RAG connects a language model to external knowledge at question time rather than relying solely on training memory.",
+      "quote": "Retrieval-augmented generation, or RAG, connects a language model to an external knowledge source at question time instead of relying only on what the model memorized during training."
+     },
+     {
+      "question": "Why is document chunking typically performed with some overlap during the indexing stage?",
+      "options": [
+       "To ensure that sentences are not cut in half",
+       "To make the vector index smaller and faster to load",
+       "To increase the total number of tokens required in the prompt",
+       "To completely prevent hallucination without using a reranker"
+      ],
+      "answer_index": 0,
+      "explanation": "Documents are split into chunks with some overlap specifically so that sentences are not cut in half.",
+      "quote": "During indexing, documents are split into chunks, usually a few hundred tokens long with some overlap so that sentences are not cut in half."
+     },
+     {
+      "question": "What is the fundamental trade-off associated with chunk size in a RAG pipeline?",
+      "options": [
+       "Small chunks are too slow, while large chunks are too fast",
+       "Small chunks are precise but may lose context, while large chunks carry more context but dilute the similarity signal",
+       "Small chunks dilute the similarity signal, while large chunks lose precision entirely",
+       "Small chunks require keyword search, while large chunks require vector search"
+      ],
+      "answer_index": 1,
+      "explanation": "Small chunks offer precision at the potential cost of context, whereas large chunks carry more context but dilute the similarity signal.",
+      "quote": "Chunk size is a real trade-off: small chunks are precise but may lose context, while large chunks carry more context but dilute the similarity signal and use more of the context window."
+     },
+     {
+      "question": "Why do many systems implement hybrid search instead of relying solely on pure vector search?",
+      "options": [
+       "Pure vector search cannot run without a reranker model",
+       "Pure vector search uses too much of the context window",
+       "Pure vector search can miss exact terms such as product codes or names",
+       "Pure vector search always results in quiet failure during retrieval"
+      ],
+      "answer_index": 2,
+      "explanation": "Pure vector search can miss exact terms like product codes or names, prompting the use of hybrid search combined with keyword search.",
+      "quote": "Pure vector search can miss exact terms such as product codes or names, so many systems combine it with keyword search, an approach called hybrid search, and then apply a reranker model that scores each candidate chunk against the question more carefully."
+     },
+     {
+      "question": "How do teams typically address the issue of RAG failing quietly when retrieval returns the wrong chunks?",
+      "options": [
+       "They retrain the entire language model every time knowledge needs to be updated",
+       "They eliminate chunk overlap completely to improve the similarity signal",
+       "They evaluate retrieval quality separately, such as checking if the correct chunk appears in the top results",
+       "They rely exclusively on pure vector search without any keyword matching"
+      ],
+      "answer_index": 2,
+      "explanation": "To combat quiet failures from wrong chunks, teams evaluate retrieval quality separately by checking if the correct chunk is in the top results for test questions.",
+      "quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model, but it fails quietly when retrieval returns the wrong chunks, so teams evaluate retrieval quality separately, for example by measuring whether the correct chunk appears in the top results for a set of test questions."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.981,
+     "total_s": 3.472,
+     "usage": {
+      "input": 849,
+      "output": 968
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.981,
+   "total_s": 3.472,
+   "usage": {
+    "input": 849,
+    "output": 968
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Retrieval-augmented generation (RAG) principles and implementation",
+    "questions": [
+     {
+      "question": "Why is overlap included when splitting documents into chunks during the indexing stage?",
+      "options": [
+       "To ensure the vector index remains small",
+       "To prevent sentences from being cut in half",
+       "To increase the number of embeddings generated",
+       "To allow the model to memorize the training data"
+      ],
+      "answer_index": 1,
+      "explanation": "Overlap is used to maintain the integrity of sentences during the chunking process.",
+      "quote": "During indexing, documents are split into chunks, usually a few hundred tokens long with some overlap so that sentences are not cut in half."
+     },
+     {
+      "question": "What is the primary trade-off when determining the size of chunks in a RAG system?",
+      "options": [
+       "Speed of indexing versus speed of retrieval",
+       "Cost of storage versus cost of computation",
+       "Precision versus context retention",
+       "Model training time versus inference time"
+      ],
+      "answer_index": 2,
+      "explanation": "Small chunks offer precision but risk losing context, while large chunks provide more context but may dilute the similarity signal.",
+      "quote": "Chunk size is a real trade-off: small chunks are precise but may lose context, while large chunks carry more context but dilute the similarity signal and use more of the context window."
+     },
+     {
+      "question": "Why might a system implement hybrid search instead of relying solely on vector search?",
+      "options": [
+       "Vector search is too expensive to run",
+       "Pure vector search may fail to retrieve exact terms like product codes",
+       "Hybrid search is the only way to use a reranker model",
+       "Vector search cannot be used with language models"
+      ],
+      "answer_index": 1,
+      "explanation": "Vector search can struggle with specific, exact terms, making hybrid search necessary for better retrieval accuracy.",
+      "quote": "Pure vector search can miss exact terms such as product codes or names, so many systems combine it with keyword search, an approach called hybrid search"
+     },
+     {
+      "question": "What is a significant advantage of RAG regarding knowledge updates compared to traditional model training?",
+      "options": [
+       "RAG eliminates the need for a prompt",
+       "RAG allows for updating knowledge by re-indexing documents",
+       "RAG automatically fixes all hallucinations",
+       "RAG removes the need for an external knowledge source"
+      ],
+      "answer_index": 1,
+      "explanation": "RAG allows knowledge to be updated through re-indexing, avoiding the need to retrain the entire language model.",
+      "quote": "RAG reduces hallucination and makes it easy to update knowledge by re-indexing documents rather than retraining the model"
+     },
+     {
+      "question": "How should teams address the risk that a RAG system might 'fail quietly' when retrieving incorrect information?",
+      "options": [
+       "By retraining the model every time a query is made",
+       "By increasing the chunk size to the maximum limit",
+       "By evaluating retrieval quality separately using test questions",
+       "By removing the reranker model entirely"
+      ],
+      "answer_index": 2,
+      "explanation": "Because RAG can fail without explicit errors, teams must proactively measure retrieval quality using test sets.",
+      "quote": "it fails quietly when retrieval returns the wrong chunks, so teams evaluate retrieval quality separately, for example by measuring whether the correct chunk appears in the top results for a set of test questions."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.658,
+     "total_s": 2.877,
+     "usage": {
+      "input": 849,
+      "output": 826
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.658,
+   "total_s": 2.877,
+   "usage": {
+    "input": 849,
+    "output": 826
+   },
+   "api_error": null,
+   "source": "rag"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Sparse Window Attention",
+    "tldr": "Sparse Window Attention (SWA) replaces full self-attention with a sliding window and global tokens to achieve linear cost scaling for long-document transformers.",
+    "problem": "Full attention compares every token with every other token, so its cost grows quadratically with sequence length and limits practical context to a few thousand tokens.",
+    "method": "SWA restricts each query to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly.",
+    "key_results": [
+     {
+      "claim": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model",
+      "metric": "ROUGE-L",
+      "value": 41.2,
+      "evidence_quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model, while using 3.1 times less memory at a sequence length of 16,384 tokens."
+     },
+     {
+      "claim": "SWA uses 3.1 times less memory at a sequence length of 16,384 tokens",
+      "metric": "memory reduction factor",
+      "value": 3.1,
+      "evidence_quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model, while using 3.1 times less memory at a sequence length of 16,384 tokens."
+     },
+     {
+      "claim": "On the DocQA question answering benchmark SWA scores 67.5 percent exact match",
+      "metric": "percent exact match",
+      "value": 67.5,
+      "evidence_quote": "On the DocQA question answering benchmark SWA scores 67.5 percent exact match, 1.4 points below the dense baseline."
+     },
+     {
+      "claim": "Training throughput improves by 2.6 times at 16,384 tokens",
+      "metric": "throughput improvement factor",
+      "value": 2.6,
+      "evidence_quote": "Training throughput improves by 2.6 times at 16,384 tokens."
+     },
+     {
+      "claim": "Removing the global tokens drops DocQA accuracy by 6.3 points",
+      "metric": "DocQA accuracy drop points",
+      "value": 6.3,
+      "evidence_quote": "Ablations show that removing the global tokens drops DocQA accuracy by 6.3 points, which suggests they carry most long-range information."
+     }
+    ],
+    "limitations": [
+     "Dependencies longer than the window must pass through global tokens or through several stacked layers",
+     "Very fine-grained cross-document reasoning still degrades",
+     "Only evaluate English text and models up to 350 million parameters"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "attention",
+     "transformers",
+     "long-context",
+     "efficiency",
+     "nlp"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "errors": [
+      "The reply was not valid JSON (Expecting property name enclosed in double quotes at line 38 column 2)."
+     ],
+     "failed_stage": "parse",
+     "parse_ok": false,
+     "schema_ok": false,
+     "ttft_s": 0.725,
+     "total_s": 2.85,
+     "usage": {
+      "input": 1109,
+      "output": 743
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.742,
+     "total_s": 3.094,
+     "usage": {
+      "input": 1928,
+      "output": 747
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": false,
+   "retries": 1,
+   "ttft_s": 0.725,
+   "total_s": 5.944,
+   "usage": {
+    "input": 3037,
+    "output": 1490
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Sparse Window Attention",
+    "tldr": "Sparse Window Attention (SWA) replaces full self-attention with a sliding window and global tokens to enable efficient processing of long documents with linear computational scaling.",
+    "problem": "Full self-attention has quadratic computational cost relative to sequence length, limiting context windows to a few thousand tokens.",
+    "method": "SWA restricts queries to a sliding window of 512 tokens and incorporates 64 global tokens that attend to the entire sequence.",
+    "key_results": [
+     {
+      "claim": "SWA achieves higher summarization performance than dense attention.",
+      "metric": "ROUGE-L",
+      "value": 41.2,
+      "evidence_quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model"
+     },
+     {
+      "claim": "SWA significantly reduces memory usage at long sequence lengths.",
+      "metric": "Memory reduction factor",
+      "value": 3.1,
+      "evidence_quote": "while using 3.1 times less memory at a sequence length of 16,384 tokens."
+     },
+     {
+      "claim": "SWA improves training throughput for long sequences.",
+      "metric": "Throughput improvement factor",
+      "value": 2.6,
+      "evidence_quote": "Training throughput improves by 2.6 times at 16,384 tokens."
+     },
+     {
+      "claim": "Global tokens are critical for maintaining accuracy in question answering.",
+      "metric": "Accuracy drop",
+      "value": 6.3,
+      "evidence_quote": "Ablations show that removing the global tokens drops DocQA accuracy by 6.3 points, which suggests they carry most long-range information."
+     }
+    ],
+    "limitations": [
+     "Dependencies longer than the window must rely on global tokens or stacked layers.",
+     "Very fine-grained cross-document reasoning degrades.",
+     "Evaluation restricted to English text.",
+     "Evaluation limited to models up to 350 million parameters."
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "Transformers",
+     "Attention",
+     "NLP",
+     "Efficiency",
+     "Long-context"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.733,
+     "total_s": 2.133,
+     "usage": {
+      "input": 1109,
+      "output": 554
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.733,
+   "total_s": 2.133,
+   "usage": {
+    "input": 1109,
+    "output": 554
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Sparse Window Attention",
+    "terms": [
+     {
+      "term": "Sparse Window Attention",
+      "definition": "An alternative to full self-attention that limits how many tokens are compared to make processing faster and use less memory.",
+      "quote": "We propose Sparse Window Attention (SWA), a drop-in replacement for full self-attention in long-document transformers.",
+      "category": "concept"
+     },
+     {
+      "term": "sliding window",
+      "definition": "A restricted local span of neighboring tokens that each query is limited to in Sparse Window Attention.",
+      "quote": "SWA restricts each query to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly.",
+      "category": "method"
+     },
+     {
+      "term": "global tokens",
+      "definition": "Additional tokens added to the sequence that can attend to the entire text.",
+      "quote": "and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly.",
+      "category": "concept"
+     },
+     {
+      "term": "ROUGE-L",
+      "definition": "A metric used to measure text summarization performance on benchmarks.",
+      "quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.593,
+     "total_s": 1.447,
+     "usage": {
+      "input": 818,
+      "output": 345
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.593,
+   "total_s": 1.447,
+   "usage": {
+    "input": 818,
+    "output": 345
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Sparse Window Attention",
+    "terms": [
+     {
+      "term": "Sparse Window Attention",
+      "definition": "A technique for transformers that reduces computational costs by limiting how many tokens are compared to each other.",
+      "quote": "We propose Sparse Window Attention (SWA), a drop-in replacement for full self-attention in long-document transformers.",
+      "category": "method"
+     },
+     {
+      "term": "Full self-attention",
+      "definition": "A standard mechanism where every token in a sequence is compared to every other token, resulting in high computational costs.",
+      "quote": "Full attention compares every token with every other token, so its cost grows quadratically with sequence length and limits practical context to a few thousand tokens.",
+      "category": "concept"
+     },
+     {
+      "term": "Global tokens",
+      "definition": "Specific tokens in the model that are allowed to attend to the entire sequence to help capture long-range information.",
+      "quote": "SWA restricts each query to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly.",
+      "category": "concept"
+     },
+     {
+      "term": "ROUGE-L",
+      "definition": "A metric used to evaluate the quality of text summarization by measuring the longest common subsequence between generated and reference summaries.",
+      "quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model",
+      "category": "metric"
+     },
+     {
+      "term": "Training throughput",
+      "definition": "A measure of the speed or efficiency at which a model can be trained, often expressed by how much data is processed over time.",
+      "quote": "Training throughput improves by 2.6 times at 16,384 tokens.",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.561,
+     "total_s": 1.74,
+     "usage": {
+      "input": 818,
+      "output": 457
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.561,
+   "total_s": 1.74,
+   "usage": {
+    "input": 818,
+    "output": 457
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Sparse Window Attention",
+    "questions": [
+     {
+      "question": "Why does full self-attention limit practical context to a few thousand tokens?",
+      "options": [
+       "Because it only evaluates English text",
+       "Because its cost grows quadratically with sequence length",
+       "Because it uses 350 million parameters",
+       "Because global tokens drop accuracy by 6.3 points"
+      ],
+      "answer_index": 1,
+      "explanation": "The text explains that full attention compares every token with every other token, causing its computational cost to grow quadratically.",
+      "quote": "Full attention compares every token with every other token, so its cost grows quadratically with sequence length and limits practical context to a few thousand tokens."
+     },
+     {
+      "question": "How does Sparse Window Attention control its computational cost?",
+      "options": [
+       "By restricting each query to a sliding window and adding global tokens",
+       "By limiting the model size strictly to 16,384 parameters",
+       "By exclusively using dense-attention baselines for long-document benchmarks",
+       "By entirely removing all long-range information dependencies"
+      ],
+      "answer_index": 0,
+      "explanation": "SWA restricts queries to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, making the cost grow linearly.",
+      "quote": "SWA restricts each query to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly."
+     },
+     {
+      "question": "What did the ablation studies reveal about the global tokens in SWA?",
+      "options": [
+       "They are entirely unnecessary for maintaining high performance",
+       "They decrease training throughput by 2.6 times",
+       "They carry most long-range information",
+       "They improve the ROUGE-L score on LongSum to exactly 41.2"
+      ],
+      "answer_index": 2,
+      "explanation": "Ablations demonstrated that removing the global tokens causes a 6.3 point drop in DocQA accuracy, indicating they carry most long-range information.",
+      "quote": "Ablations show that removing the global tokens drops DocQA accuracy by 6.3 points, which suggests they carry most long-range information."
+     },
+     {
+      "question": "How did SWA perform compared to the dense model on the LongSum summarization benchmark?",
+      "options": [
+       "It scored 67.5 percent exact match",
+       "It reached 41.2 ROUGE-L compared with 40.8 for the dense model",
+       "It performed 1.4 points below the dense baseline",
+       "It used 3.1 times more memory at a sequence length of 16,384 tokens"
+      ],
+      "answer_index": 1,
+      "explanation": "On the LongSum benchmark, SWA achieved a slightly higher ROUGE-L score of 41.2 compared to the dense model's 40.8.",
+      "quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model, while using 3.1 times less memory at a sequence length of 16,384 tokens."
+     },
+     {
+      "question": "What is mentioned as a limitation regarding dependencies longer than the window size?",
+      "options": [
+       "They must pass through global tokens or through several stacked layers",
+       "They are completely impossible to process under any circumstances",
+       "They automatically improve cross-document reasoning",
+       "They increase the parameter count beyond 350 million"
+      ],
+      "answer_index": 0,
+      "explanation": "The text notes a limitation stating that dependencies exceeding the window length have to pass through global tokens or multiple stacked layers.",
+      "quote": "A limitation is that dependencies longer than the window must pass through global tokens or through several stacked layers, and very fine-grained cross-document reasoning still degrades."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.55,
+     "total_s": 3.298,
+     "usage": {
+      "input": 854,
+      "output": 949
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.55,
+   "total_s": 3.298,
+   "usage": {
+    "input": 854,
+    "output": 949
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Sparse Window Attention (SWA)",
+    "questions": [
+     {
+      "question": "Why is Sparse Window Attention (SWA) more efficient than full self-attention for long documents?",
+      "options": [
+       "It uses fewer parameters in the model architecture.",
+       "It restricts queries to a sliding window and uses global tokens to ensure linear cost growth.",
+       "It reduces the number of layers required for deep learning.",
+       "It ignores tokens that are not relevant to the summarization task."
+      ],
+      "answer_index": 1,
+      "explanation": "SWA changes the computational complexity from quadratic to linear by limiting the attention scope to a sliding window and specific global tokens.",
+      "quote": "SWA restricts each query to a sliding window of 512 neighbouring tokens and adds 64 global tokens that attend to the whole sequence, which makes the cost grow linearly."
+     },
+     {
+      "question": "What is the primary role of the 64 global tokens in the SWA architecture?",
+      "options": [
+       "To increase the total memory usage of the model.",
+       "To replace the sliding window mechanism entirely.",
+       "To facilitate the processing of long-range information.",
+       "To improve the performance on short-document benchmarks."
+      ],
+      "answer_index": 2,
+      "explanation": "The ablation study indicates that global tokens are essential for maintaining accuracy, implying they handle long-range dependencies.",
+      "quote": "Ablations show that removing the global tokens drops DocQA accuracy by 6.3 points, which suggests they carry most long-range information."
+     },
+     {
+      "question": "How does SWA compare to the dense-attention baseline in terms of memory usage at a sequence length of 16,384?",
+      "options": [
+       "It uses 3.1 times less memory.",
+       "It uses 3.1 times more memory.",
+       "It uses the same amount of memory.",
+       "It uses 2.6 times less memory."
+      ],
+      "answer_index": 0,
+      "explanation": "The source explicitly states the memory efficiency gain at the specified sequence length.",
+      "quote": "On the LongSum summarization benchmark SWA reaches 41.2 ROUGE-L compared with 40.8 for the dense model, while using 3.1 times less memory at a sequence length of 16,384 tokens."
+     },
+     {
+      "question": "What is a identified limitation of the SWA approach?",
+      "options": [
+       "It cannot be used for summarization tasks.",
+       "It requires more training data than dense models.",
+       "It struggles with very fine-grained cross-document reasoning.",
+       "It is only compatible with models larger than 350 million parameters."
+      ],
+      "answer_index": 2,
+      "explanation": "The text notes that the mechanism for handling long dependencies leads to degradation in specific types of reasoning.",
+      "quote": "A limitation is that dependencies longer than the window must pass through global tokens or through several stacked layers, and very fine-grained cross-document reasoning still degrades."
+     },
+     {
+      "question": "How does the training throughput of SWA compare to the dense baseline at 16,384 tokens?",
+      "options": [
+       "It is 3.1 times faster.",
+       "It is 2.6 times faster.",
+       "It is 1.4 times faster.",
+       "It is slower than the dense baseline."
+      ],
+      "answer_index": 1,
+      "explanation": "The source provides a specific throughput improvement metric for the SWA model compared to the dense baseline.",
+      "quote": "Training throughput improves by 2.6 times at 16,384 tokens."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.655,
+     "total_s": 3.003,
+     "usage": {
+      "input": 854,
+      "output": 877
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.655,
+   "total_s": 3.003,
+   "usage": {
+    "input": 854,
+    "output": 877
+   },
+   "api_error": null,
+   "source": "swa-paper"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "title": "Distilling reasoning into small models",
+    "tldr": "We distill step-by-step reasoning from a large teacher model into a 1.5B parameter student using answer-filtered synthetic solutions.",
+    "problem": "Large language models solve multi-step math problems far better than small models, but they are expensive to serve.",
+    "method": "The teacher generates 200,000 worked solutions to grade-school math problems, keeping the 140,000 solutions whose final answer matches the reference via answer filtering, and the student is fine-tuned on these filtered solutions for three epochs.",
+    "key_results": [
+     {
+      "claim": "Student accuracy improves significantly on a held-out set.",
+      "metric": "accuracy percent",
+      "value": 58.9,
+      "evidence_quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy, while the teacher scores 84.2 percent."
+     },
+     {
+      "claim": "Teacher score on the held-out set of problems.",
+      "metric": "teacher score percent",
+      "value": 84.2,
+      "evidence_quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy, while the teacher scores 84.2 percent."
+     },
+     {
+      "claim": "Training on unfiltered solutions yields lower accuracy.",
+      "metric": "unfiltered accuracy percent",
+      "value": 49.7,
+      "evidence_quote": "Training on unfiltered solutions gives only 49.7 percent, showing that answer filtering matters."
+     },
+     {
+      "claim": "Majority voting over eight samples improves student accuracy further.",
+      "metric": "majority vote accuracy percent",
+      "value": 66.1,
+      "evidence_quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost."
+     }
+    ],
+    "limitations": [
+     "Fails on problems that need more than six reasoning steps where accuracy falls below 30 percent",
+     "Sometimes copies the teacher's formatting without the underlying reasoning",
+     "Experiments are limited to arithmetic word problems in English"
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 2,
+    "tags": [
+     "knowledge distillation",
+     "language models",
+     "math reasoning",
+     "synthetic data"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.721,
+     "total_s": 2.448,
+     "usage": {
+      "input": 1064,
+      "output": 600
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.721,
+   "total_s": 2.448,
+   "usage": {
+    "input": 1064,
+    "output": 600
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  },
+  {
+   "mode": "paper",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "title": "Distilling reasoning into small models",
+    "tldr": "This paper investigates distilling multi-step reasoning capabilities from large language models into a 1.5 billion parameter student model using filtered synthetic data.",
+    "problem": "Large language models are expensive to serve, while smaller models struggle with multi-step math reasoning.",
+    "method": "The authors use answer filtering to select 140,000 correct solutions from 200,000 teacher-generated examples, then fine-tune a 1.5B parameter student model on this data for three epochs.",
+    "key_results": [
+     {
+      "claim": "The student model accuracy improved significantly after fine-tuning on filtered solutions.",
+      "metric": "accuracy percentage",
+      "value": 58.9,
+      "evidence_quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy"
+     },
+     {
+      "claim": "Answer filtering provides a substantial performance gain over unfiltered training.",
+      "metric": "accuracy percentage",
+      "value": 49.7,
+      "evidence_quote": "Training on unfiltered solutions gives only 49.7 percent, showing that answer filtering matters."
+     },
+     {
+      "claim": "Majority voting on sampled solutions further boosts student performance.",
+      "metric": "accuracy percentage",
+      "value": 66.1,
+      "evidence_quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost."
+     }
+    ],
+    "limitations": [
+     "Fails on problems requiring more than six reasoning steps.",
+     "Sometimes copies teacher formatting without actual reasoning.",
+     "Experiments are limited to English arithmetic word problems."
+    ],
+    "difficulty": "intermediate",
+    "read_time_min": 3,
+    "tags": [
+     "LLM",
+     "Distillation",
+     "Reasoning",
+     "Model Compression",
+     "Math"
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.688,
+     "total_s": 1.876,
+     "usage": {
+      "input": 1064,
+      "output": 489
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.688,
+   "total_s": 1.876,
+   "usage": {
+    "input": 1064,
+    "output": 489
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Distilling reasoning into small models",
+    "terms": [
+     {
+      "term": "answer filtering",
+      "definition": "The process of keeping only the solutions whose final answer matches the reference.",
+      "quote": "we keep only the 140,000 solutions whose final answer matches the reference, a process we call answer filtering.",
+      "category": "method"
+     },
+     {
+      "term": "teacher",
+      "definition": "A large language model used to generate worked solutions for training.",
+      "quote": "The teacher generates 200,000 worked solutions to grade-school math problems",
+      "category": "tool"
+     },
+     {
+      "term": "student",
+      "definition": "A 1.5 billion parameter model fine-tuned on filtered solutions to improve its problem solving.",
+      "quote": "We study whether step-by-step reasoning can be distilled from a large teacher into a 1.5 billion parameter student.",
+      "category": "tool"
+     },
+     {
+      "term": "majority vote",
+      "definition": "A technique where eight solutions are sampled and the most common outcome is chosen.",
+      "quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent",
+      "category": "method"
+     },
+     {
+      "term": "accuracy",
+      "definition": "The percentage metric indicating how often the model answers problems correctly.",
+      "quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy",
+      "category": "metric"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 1.549,
+     "total_s": 2.841,
+     "usage": {
+      "input": 773,
+      "output": 394
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 1.549,
+   "total_s": 2.841,
+   "usage": {
+    "input": 773,
+    "output": 394
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  },
+  {
+   "mode": "glossary",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Distilling reasoning into small models",
+    "terms": [
+     {
+      "term": "answer filtering",
+      "definition": "A technique where only model-generated solutions that result in the correct final answer are kept for training purposes.",
+      "quote": "The teacher generates 200,000 worked solutions to grade-school math problems, and we keep only the 140,000 solutions whose final answer matches the reference, a process we call answer filtering.",
+      "category": "method"
+     },
+     {
+      "term": "majority vote",
+      "definition": "A strategy where multiple solutions are generated for a single problem, and the most frequent answer is selected as the final output.",
+      "quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost.",
+      "category": "method"
+     },
+     {
+      "term": "inference cost",
+      "definition": "The computational resources and expense required to run a model to generate predictions or answers.",
+      "quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost.",
+      "category": "metric"
+     },
+     {
+      "term": "fine-tuned",
+      "definition": "The process of further training a pre-existing model on a specific dataset to improve its performance on a particular task.",
+      "quote": "The student is fine-tuned on these filtered solutions for three epochs.",
+      "category": "method"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "errors": [
+      "$.terms[0].term: \"Distillation\" does not appear in the source"
+     ],
+     "failed_stage": "grounding",
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.666,
+     "total_s": 1.775,
+     "usage": {
+      "input": 773,
+      "output": 388
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.946,
+     "total_s": 1.912,
+     "usage": {
+      "input": 1231,
+      "output": 378
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": false,
+   "retries": 1,
+   "ttft_s": 0.666,
+   "total_s": 3.687,
+   "usage": {
+    "input": 2004,
+    "output": 766
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "data": {
+    "topic": "Distilling reasoning into small models",
+    "questions": [
+     {
+      "question": "What role does the large teacher model play in this study?",
+      "options": [
+       "It evaluates the student's performance on held-out test sets.",
+       "It generates 200,000 worked solutions to grade-school math problems.",
+       "It filters out incorrect student answers automatically.",
+       "It executes the majority voting process during inference."
+      ],
+      "answer_index": 1,
+      "explanation": "The source explains that the teacher's role is to generate 200,000 worked solutions to grade-school math problems.",
+      "quote": "The teacher generates 200,000 worked solutions to grade-school math problems, and we keep only the 140,000 solutions whose final answer matches the reference, a process we call answer filtering."
+     },
+     {
+      "question": "Why is the process of answer filtering important for the student model's training?",
+      "options": [
+       "It reduces the total number of parameters in the student model.",
+       "Training on unfiltered solutions results in a lower accuracy of 49.7 percent compared to filtered ones.",
+       "It allows the student model to run at one twentieth of the teacher's inference cost.",
+       "It ensures the student model can solve problems requiring more than six steps."
+      ],
+      "answer_index": 1,
+      "explanation": "Answer filtering is crucial because training without it yields a lower accuracy, demonstrating its importance.",
+      "quote": "Training on unfiltered solutions gives only 49.7 percent, showing that answer filtering matters."
+     },
+     {
+      "question": "How does the student model's performance change after fine-tuning on the filtered solutions?",
+      "options": [
+       "Its accuracy improves from 31.4 percent to 58.9 percent on a held-out set of 1,000 problems.",
+       "It surpasses the large teacher model by scoring 84.2 percent.",
+       "Its accuracy drops below 30 percent across all problem types.",
+       "It reaches 66.1 percent accuracy without any additional sampling."
+      ],
+      "answer_index": 0,
+      "explanation": "Fine-tuning on the filtered solutions directly improves the student's accuracy on the held-out set from 31.4 percent to 58.9 percent.",
+      "quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy, while the teacher scores 84.2 percent."
+     },
+     {
+      "question": "What specific technique helps the student model reach 66.1 percent accuracy?",
+      "options": [
+       "Increasing the student model parameter count beyond 1.5 billion.",
+       "Training for more than three epochs on unfiltered solutions.",
+       "Sampling eight solutions and taking a majority vote.",
+       "Restricting problems to those requiring fewer than three reasoning steps."
+      ],
+      "answer_index": 2,
+      "explanation": "Sampling eight solutions and taking a majority vote allows the student to reach 66.1 percent accuracy.",
+      "quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost."
+     },
+     {
+      "question": "What limitation does the student model still exhibit despite the improvements?",
+      "options": [
+       "It fails on problems that need more than six reasoning steps, with accuracy falling below 30 percent.",
+       "It cannot process arithmetic word problems in languages other than English.",
+       "It is more expensive to serve than the large teacher model.",
+       "It generates fewer than 140,000 solutions during training."
+      ],
+      "answer_index": 0,
+      "explanation": "The student model struggles with complex problems requiring more than six reasoning steps, causing its accuracy to drop below 30 percent.",
+      "quote": "The student still fails on problems that need more than six reasoning steps, where its accuracy falls below 30 percent, and we observe that it sometimes copies the teacher's formatting without the underlying reasoning."
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.538,
+     "total_s": 3.533,
+     "usage": {
+      "input": 809,
+      "output": 977
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.538,
+   "total_s": 3.533,
+   "usage": {
+    "input": 809,
+    "output": 977
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  },
+  {
+   "mode": "quiz",
+   "model": "gemini-3.1-flash-lite-preview",
+   "ok": true,
+   "data": {
+    "topic": "Distilling reasoning into small models",
+    "questions": [
+     {
+      "question": "Why is answer filtering considered a crucial step in the distillation process described?",
+      "options": [
+       "It reduces the total number of training epochs required.",
+       "It ensures the student model only learns from solutions that reached the correct final answer.",
+       "It allows the student model to process more than 200,000 solutions.",
+       "It eliminates the need for the teacher model to generate worked solutions."
+      ],
+      "answer_index": 1,
+      "explanation": "Filtering ensures the student is trained on accurate reasoning paths, as training on unfiltered data resulted in significantly lower performance.",
+      "quote": "Training on unfiltered solutions gives only 49.7 percent, showing that answer filtering matters."
+     },
+     {
+      "question": "What is the primary trade-off observed when using the distilled student model compared to the teacher model?",
+      "options": [
+       "The student model is more accurate but requires more computational resources.",
+       "The student model is cheaper to run but has lower accuracy than the teacher.",
+       "The student model is faster but cannot solve math problems at all.",
+       "The student model is equally accurate but requires more training epochs."
+      ],
+      "answer_index": 1,
+      "explanation": "The student model achieves significant cost savings (one-twentieth the cost) while maintaining a lower, yet improved, level of accuracy compared to the teacher.",
+      "quote": "When we sample eight solutions and take a majority vote, the student reaches 66.1 percent, at roughly one twentieth of the teacher's inference cost."
+     },
+     {
+      "question": "What limitation does the student model exhibit regarding the complexity of the problems it solves?",
+      "options": [
+       "It cannot solve any problems that require more than one reasoning step.",
+       "It struggles significantly with problems requiring more than six reasoning steps.",
+       "It is unable to solve any arithmetic word problems in English.",
+       "It is unable to produce any final answers for problems with large numbers."
+      ],
+      "answer_index": 1,
+      "explanation": "The student model's performance drops significantly when the complexity of the reasoning chain exceeds six steps.",
+      "quote": "The student still fails on problems that need more than six reasoning steps, where its accuracy falls below 30 percent"
+     },
+     {
+      "question": "What phenomenon is observed regarding the student model's imitation of the teacher?",
+      "options": [
+       "The student model perfectly replicates the teacher's reasoning process every time.",
+       "The student model sometimes mimics the teacher's structure without actually performing the logic.",
+       "The student model refuses to follow the teacher's formatting.",
+       "The student model only learns the final answer and ignores the reasoning steps entirely."
+      ],
+      "answer_index": 1,
+      "explanation": "The study notes that the student model sometimes adopts the teacher's style or format without successfully internalizing the underlying reasoning.",
+      "quote": "we observe that it sometimes copies the teacher's formatting without the underlying reasoning."
+     },
+     {
+      "question": "How does the student model's accuracy change after being fine-tuned on the filtered solutions?",
+      "options": [
+       "It remains unchanged at 31.4 percent.",
+       "It decreases to 30 percent.",
+       "It increases from 31.4 percent to 58.9 percent.",
+       "It matches the teacher's accuracy of 84.2 percent."
+      ],
+      "answer_index": 2,
+      "explanation": "The fine-tuning process on filtered solutions resulted in a measurable improvement in the student model's accuracy on the held-out test set.",
+      "quote": "On a held-out set of 1,000 problems the student improves from 31.4 percent to 58.9 percent accuracy"
+     }
+    ]
+   },
+   "attempts": [
+    {
+     "attempt": 1,
+     "ok": true,
+     "errors": [],
+     "failed_stage": null,
+     "parse_ok": true,
+     "schema_ok": true,
+     "ttft_s": 0.522,
+     "total_s": 3.0,
+     "usage": {
+      "input": 809,
+      "output": 902
+     },
+     "json_mode": true,
+     "native_schema": false,
+     "fallback_reason": null
+    }
+   ],
+   "valid_first": true,
+   "retries": 0,
+   "ttft_s": 0.522,
+   "total_s": 3.0,
+   "usage": {
+    "input": 809,
+    "output": 902
+   },
+   "api_error": null,
+   "source": "distill-paper"
+  }
+ ]
+}
