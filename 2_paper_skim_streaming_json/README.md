@@ -11,17 +11,18 @@ The same logic is implemented in **Python** (`python/core.py`) and in **JavaScri
 | Step | What it does | Python | JavaScript (extension) |
 |---|---|---|---|
 | **1. The schemas** | The contract every reply must follow (3 variants) | [`extension/schemas/*.schema.json`](extension/schemas/) (shared by both) | same files, loaded by [`loadSchema()`](extension/lib/skim.js#L23-L25) |
-| **2. Ask for JSON** | The prompt includes the schema; the request sets `responseMimeType: application/json`, plus `responseJsonSchema` when native schema mode is on | [`build_prompt()`](python/core.py#L82-L89) · [request config](python/core.py#L289-L294) | [`buildPrompt()`](extension/lib/skim.js#L27-L30) · [request config](extension/lib/gemini.js#L41-L46) |
-| **3. Stream the reply** | Reads server-sent events and passes each chunk on as it arrives | [`stream_generate()`](python/core.py#L277-L360) · [`_sse_lines()`](python/core.py#L265-L274) | [`streamGenerate()`](extension/lib/gemini.js#L36-L98) · [`sse()`](extension/lib/gemini.js#L15-L31) |
+| **2. Ask for JSON** | The prompt includes the schema; the request sets `responseMimeType: application/json`, plus `responseJsonSchema` when native schema mode is on | [`build_prompt()`](python/core.py#L82-L89) · [request config](python/core.py#L313-L317) | [`buildPrompt()`](extension/lib/skim.js#L27-L30) · [request config](extension/lib/gemini.js#L56-L60) |
+| **3. Stream the reply** | Reads server-sent events and passes each chunk on as it arrives | [`stream_generate()`](python/core.py#L277-L383) · [`_sse_lines()`](python/core.py#L265-L274) | [`streamGenerate()`](extension/lib/gemini.js#L39-L112) · [`sse()`](extension/lib/gemini.js#L15-L31) |
 | **4a. Parse JSON** | Pulls the JSON object out of the reply; reports "not JSON" or "cut off" | [`parse_json_reply()`](python/core.py#L217-L230) | [`parseJsonReply()`](extension/lib/validate.js#L82-L90) |
 | **4b. Validate against the schema** | Checks types, required fields, enums, lengths, ranges, array sizes and extra keys, with error paths like `$.terms[2].quote: is required` | [`validate()`](python/core.py#L120-L160) | [`validate()`](extension/lib/validate.js#L6-L36) |
 | **4c. Grounding checks** | Quotes must appear in the source; terms must be real and unique; quiz options must differ and `answer_index` must be valid | [`semantic_checks()`](python/core.py#L188-L214) · [`is_grounded()`](python/core.py#L174-L185) | [`semanticChecks()`](extension/lib/validate.js#L56-L80) · [`isGrounded()`](extension/lib/validate.js#L43-L54) |
 | **4. All checks together** | Parse → schema → grounding; returns the errors and the stage that failed | [`check_reply()`](python/core.py#L233-L242) | [`checkReply()`](extension/lib/validate.js#L93-L100) |
-| **5. Retry once with the errors** | Validates every reply; on failure sends the model its own reply plus the exact errors, once; gives up if the second reply also fails | [`structured_call()`](python/core.py#L377-L403) · [`retry_message()`](python/core.py#L368-L374) | [`structuredCall()`](extension/lib/skim.js#L38-L53) · [`retryMessage()`](extension/lib/skim.js#L32-L36) |
-| **Fallback** | If a model rejects JSON mode (e.g. Gemma), retries the request without it and remembers that for the run | [request plans](python/core.py#L337-L360) | [request plans](extension/lib/gemini.js#L78-L98) |
+| **5. Retry once with the errors** | Validates every reply; on failure sends the model its own reply plus the exact errors, once; gives up if the second reply also fails | [`structured_call()`](python/core.py#L400-L426) · [`retry_message()`](python/core.py#L391-L397) | [`structuredCall()`](extension/lib/skim.js#L38-L53) · [`retryMessage()`](extension/lib/skim.js#L32-L36) |
+| **Fallback** | If a model rejects JSON mode (e.g. Gemma), retries the request without it and remembers that for the run | [request plans](python/core.py#L360-L383) | [request plans](extension/lib/gemini.js#L93-L112) |
+| **Network retry** | Waits and tries again on 503 "high demand", 429 and timeouts (5 s, 15 s, then 30 s), separate from the single validation retry | [`stream_generate()`](python/core.py#L277-L297) | [`streamGenerate()`](extension/lib/gemini.js#L36-L48) |
 | **Proof it works** | 14 offline tests: broken JSON, schema errors, invented quotes, and that the retry sends the errors | [`test_core.py`](python/test_core.py) | — |
 
-The heart of it, the validate-and-retry loop in [`python/core.py`](python/core.py#L384-L403):
+The heart of it, the validate-and-retry loop in [`python/core.py`](python/core.py#L407-L426):
 
 ```python
 for n in (1, 2):                                                  # at most 2 attempts = 1 retry
@@ -123,7 +124,22 @@ Open an arXiv abstract page or any article, or select some text. Click **Paper S
 
 ## Results
 
-See **[RESULTS.md](RESULTS.md)**. For each model it reports:
+Full report: **[RESULTS.md](RESULTS.md)** (raw data in [`results/`](results/)). Run on 2026-12-22, 8 sources × 3 schemas = 24 tasks per model, free tier:
+
+| Metric | `gemini-3.5-flash-lite` (better) | `gemini-3.1-flash-lite-preview` (weaker, older) |
+| --- | ---: | ---: |
+| Task success (valid + grounded, ≤1 retry) | 24/24 (100%) | 24/24 (100%) |
+| Valid JSON on the 1st try (parse + schema + grounding) | 96% | 96% |
+| Retries needed | 1 (invalid JSON) | 1 (glossary term not in the source) |
+| Median time to first token | 0.97 s | 0.95 s |
+| Mean latency per task | **3.92 s** | 11.03 s |
+| Cost at paid-tier price | $0.0435 for 24 tasks | not measured (preview model) |
+
+**What it shows:** each model failed validation once on the first try, for different reasons (one broken JSON, one invented glossary term). The retry with the exact error fixed both, which took first-try 96% to 100%. The newer model was about 3× faster. Without validation, both failures would have reached the user.
+
+> Earlier attempts with `gemini-3.5-flash` and `gemma-4-26b-a4b-it` hit constant 503 "high demand" errors on the free tier, so the code waits and retries on 503s and timeouts (see the table above), and `python/probe_models.py` checks which models are answering before a run.
+
+For each model, RESULTS.md reports:
 - task success
 - parsable, schema-valid and fully valid JSON on the first try, and validity after the retry
 - retries used

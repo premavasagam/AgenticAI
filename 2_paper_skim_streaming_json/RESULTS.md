@@ -19,7 +19,7 @@ Native schema enforcement: **off** (the models had to follow the schema from the
 | Mean latency per task (incl. retry) | **3.92 s** | 11.03 s |
 | p95 latency per task | **7.79 s** | 14.74 s |
 | Tokens in / out | 23,408 / 14,589 | 22,711 / 13,675 |
-| Cost (paid-tier list price) | $0.0435 | free model |
+| Cost (paid-tier list price) | $0.0435 | not measured (preview) |
 | Cost on the free tier | $0 | $0 |
 
 Bold marks the better model on that metric.
@@ -71,5 +71,5 @@ Bold marks the better model on that metric.
 - **Models:** `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite-preview` through the Gemini API (`streamGenerateContent?alt=sse`), temperature 0.3, free tier.
 - **Schemas** (`extension/schemas/`): `paper_skim` (card with typed fields, an enum, an integer range and nested `key_results`), `glossary` (4–10 terms with a category enum) and `quiz` (exactly 5 questions × 4 options, `answer_index` 0–3).
 - **Checks after the schema:** every quote must appear in the source; glossary terms must appear in the source and be unique; quiz options must be distinct and `answer_index` must point at one of them.
-- **Success** = the final reply passed all checks within one retry. **Latency** includes the retry. **Cost** = tokens × paid-tier list price (Gemini 3.5 Flash-Lite $0.30 in / $2.50 out per 1M tokens; Gemma has no paid price on the Gemini API). Everything ran on the free tier, so the actual cost was $0.
+- **Success** = the final reply passed all checks within one retry. **Latency** includes the retry. **Cost** = tokens × paid-tier list price (Gemini 3.5 Flash-Lite $0.30 in / $2.50 out per 1M tokens; the 3.1 preview model has no list price here, so its cost is not shown). Everything ran on the free tier, so the actual cost was $0.
 - Code: `python/core.py` (client, validator, retry), `python/benchmark.py` (this report).
