@@ -133,6 +133,14 @@ def run_tool(name: str, args: dict) -> dict:
                 "hint": "Try again with different arguments, or explain the problem to the user."}
 
 
+MAX_SAME_CALL = 2  # guardrail: the same tool with the same arguments runs at most twice per run
+
+
+def repeat_guard(name: str, args: dict) -> dict:
+    return {"error": f"You already called {name} with exactly these arguments {MAX_SAME_CALL} times; it was not run again.",
+            "hint": "Do not repeat this call. Use the results you already have (or try different arguments) and give your answer."}
+
+
 def tool_result_message(name: str, args: dict, result: dict) -> str:
     return f"TOOL RESULT for {name}({_compact(args)}):\n{json.dumps(result, ensure_ascii=False)}"
 
@@ -145,6 +153,7 @@ def run_agent(query: str, *, model: str = llm.DEFAULT_MODEL, max_steps: int = MA
     call_llm = call_llm or (lambda history, on_text, on_busy: llm.stream_generate(
         model, SYSTEM_PROMPT, history, on_text=on_text, on_busy=on_busy))
     history = [{"role": "user", "text": f"USER QUERY: {query}"}]
+    calls_seen: dict[str, int] = {}
     run = {"query": query, "model": model, "started": datetime.now().isoformat(timespec="seconds"),
            "status": "running", "answer": None, "steps": [], "history": history}
     t0 = time.perf_counter()
@@ -175,7 +184,9 @@ def run_agent(query: str, *, model: str = llm.DEFAULT_MODEL, max_steps: int = MA
 
         name, args = reply["tool_name"].strip(), reply["tool_arguments"]
         emit({"type": "tool_call", "step": n, "tool": name, "args": args})
-        result = run_tool(name, args)
+        key = f"{name}:{json.dumps(args, sort_keys=True)}"
+        calls_seen[key] = calls_seen.get(key, 0) + 1
+        result = run_tool(name, args) if calls_seen[key] <= MAX_SAME_CALL else repeat_guard(name, args)
         step.update(kind="tool", tool=name, args=args, result=result, tool_error="error" in result)
         history.append({"role": "user", "text": tool_result_message(name, args, result)})
         emit({"type": "tool_result", "step": n, "tool": name, "result": result})

@@ -63,10 +63,15 @@ export async function runTool(specs, fns, name, args) {
   }
 }
 
+export const MAX_SAME_CALL = 2; // guardrail: the same tool with the same arguments runs at most twice per run
+const sortedJson = (v) => JSON.stringify(v, (k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x));
+export const repeatGuard = (name) => ({ error: `You already called ${name} with exactly these arguments ${MAX_SAME_CALL} times; it was not run again.`, hint: 'Do not repeat this call. Use the results you already have (or try different arguments) and give your answer.' });
+
 export const toolResultMessage = (name, args, result) => `TOOL RESULT for ${name}(${compact(args)}):\n${JSON.stringify(result)}`;
 
 export async function runAgent({ query, model, system, specs, fns, callLLM, maxSteps = MAX_STEPS, onEvent = () => {}, shouldStop = () => false }) {
   const history = [{ role: 'user', text: `USER QUERY: ${query}` }];
+  const callsSeen = {};
   const run = { query, model, started: new Date().toISOString().slice(0, 19), status: 'running', answer: null, steps: [], history };
   const t0 = performance.now();
   let n = 0;
@@ -97,7 +102,9 @@ export async function runAgent({ query, model, system, specs, fns, callLLM, maxS
     }
     const name = reply.tool_name.trim(), args = reply.tool_arguments;
     onEvent({ type: 'tool_call', step: n, tool: name, args });
-    const result = await runTool(specs, fns, name, args);
+    const key = `${name}:${sortedJson(args)}`;
+    callsSeen[key] = (callsSeen[key] || 0) + 1;
+    const result = callsSeen[key] <= MAX_SAME_CALL ? await runTool(specs, fns, name, args) : repeatGuard(name);
     Object.assign(step, { kind: 'tool', tool: name, args, result, tool_error: 'error' in result });
     history.push({ role: 'user', text: toolResultMessage(name, args, result) });
     onEvent({ type: 'tool_result', step: n, tool: name, result });

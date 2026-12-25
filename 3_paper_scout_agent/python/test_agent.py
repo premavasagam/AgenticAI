@@ -53,7 +53,8 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.urls = []
         self._get, self._today, self._lists = tools.http_get, tools.today, tools.READING_LISTS
-        self._fetch, self._call = tools.web_fetch, tools.CONTEXT["call_llm"]
+        self._fetch, self._call, self._resolve = tools.web_fetch, tools.CONTEXT["call_llm"], tools.resolve_host
+        tools.resolve_host = lambda host, port: [(2, 1, 6, "", ("93.184.216.34", port))]  # a public address
         tools._last_s2_call = 0.0
         tools.today = lambda: date(2026, 12, 25)
         self.tmp = tempfile.TemporaryDirectory()
@@ -68,7 +69,7 @@ class Base(unittest.TestCase):
 
     def tearDown(self):
         tools.http_get, tools.today, tools.READING_LISTS = self._get, self._today, self._lists
-        tools.web_fetch, tools.CONTEXT["call_llm"] = self._fetch, self._call
+        tools.web_fetch, tools.CONTEXT["call_llm"], tools.resolve_host = self._fetch, self._call, self._resolve
         self.tmp.cleanup()
 
 
@@ -211,7 +212,7 @@ class NewTools(Base):
             tools.get_citation_counts(["attention"])
 
     def test_read_page_finds_arxiv_links_and_mentions(self):
-        tools.web_fetch = lambda url, data=None, headers=None: (200, BLOG)
+        tools.web_fetch = lambda url, data=None, headers=None, safe=False: (200, BLOG)
         r = tools.read_page("https://example.com/agents")
         self.assertEqual(r["title"], "LLM Powered Agents | Blog")
         self.assertEqual(r["arxiv_ids"], ["2210.03629", "2303.11366"])  # links first, then text; script ignored
@@ -223,6 +224,19 @@ class NewTools(Base):
         with self.assertRaises(tools.ToolError) as c:
             tools.read_page("current_page")
         self.assertIn("https://", c.exception.hint)
+
+    def test_read_page_only_reads_public_https_pages(self):
+        tools.web_fetch = lambda *a, **k: self.fail("blocked URLs must not be fetched")
+        for bad in ("http://example.com/post", "file:///C:/Users/HP/secrets.txt", "https://localhost:8080/admin",
+                    "https://127.0.0.1/", "https://192.168.1.10/router", "https://10.0.0.5/", "https://169.254.169.254/latest",
+                    "https://[::1]/", "https://printer.local/"):
+            with self.assertRaises(tools.ToolError, msg=bad) as c:
+                tools.read_page(bad)
+            self.assertIn("https://", c.exception.hint)
+        tools.resolve_host = lambda host, port: [(2, 1, 6, "", ("10.1.2.3", port))]  # a name that points inside
+        with self.assertRaises(tools.ToolError) as c:
+            tools.read_page("https://intranet.example.com/")
+        self.assertIn("private", str(c.exception))
 
     def test_skim_paper_validates_and_retries_once(self):
         bad = dict(GOOD_CARD, key_results=[{"claim": "x is great", "evidence_quote": "this sentence is not in the abstract at all"}])
@@ -264,6 +278,15 @@ class Loop(Base):
         kinds = [e["type"] for e in events]
         for k in ("reasoning", "tool_call", "tool_result", "format_error", "answer"):
             self.assertIn(k, kinds)
+
+    def test_repeat_call_guard(self):
+        same = '{"reasoning": "check again", "tool_name": "days_between", "tool_arguments": {"start_date": "2017-06-12"}}'
+        fake = Fake([same, same, same, '{"reasoning": "ok, answering", "answer": "3483 days."}'])
+        run = agent.run_agent("How old?", call_llm=fake)
+        results = [s["result"] for s in run["steps"] if s.get("kind") == "tool"]
+        self.assertEqual([("error" in r) for r in results], [False, False, True])
+        self.assertIn("Do not repeat this call", results[2]["hint"])
+        self.assertEqual(run["status"], "answered")
 
     def test_gives_up_after_max_steps(self):
         fake = Fake(['{"reasoning": "again", "tool_name": "days_between", "tool_arguments": {"start_date": "today"}}'] * 3)

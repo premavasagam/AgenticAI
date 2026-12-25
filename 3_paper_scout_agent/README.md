@@ -42,6 +42,19 @@ Arguments are first checked against the tool's JSON schema (unknown tool, missin
 - Clicking the notification opens Paper Scout on the digest list; **Ask the agent about these** hands the topic to the agent, which adds citation counts, picks the best three and saves them.
 - **Run now** does the same check immediately (for testing and for the demo).
 
+## Guardrails
+
+| Guardrail | What it prevents |
+|---|---|
+| **Step limit** (12 LLM calls per run) | An agent that loops forever |
+| **Repeat-call guard**: the same tool with the same arguments runs at most twice per run; a third try is not run and the model is told to answer with what it has | Wasting free-tier quota on a stuck loop |
+| **Public https pages only** for `read_page`: no `http:`, `file:`, `localhost`, `.local`/`.internal` names or private/loopback/link-local IPs (Python also checks what the name resolves to and re-checks every redirect) | The agent being used to read local files or internal network pages |
+| **Tool allow-list + JSON-schema checks** on every call | Unknown tools, wrong types, out-of-range values, extra fields |
+| **Reply format checks** (JSON, reasoning, exactly one of tool call or answer) | Unusable replies; the errors are sent back so the model fixes them |
+| **Grounding** in `skim_paper` (evidence quotes must be in the abstract) | Invented evidence |
+| **"Only tool data" rule** in the system prompt; the only action (saving to a reading list) is harmless and skips duplicates | Invented papers and risky actions |
+| **API key** in a git-ignored `.env` that web pages cannot read; throttled arXiv / Semantic Scholar calls | Leaked keys and abusing free APIs |
+
 ## How the agent loop works
 
 ```
@@ -61,21 +74,23 @@ So call 1 gets the query; call 2 gets query + reply 1 + tool result 1; and so on
 
 | What | Python CLI | Chrome extension |
 |---|---|---|
-| The agent loop | [`run_agent()`](python/agent.py#L141-L191) | [`runAgent()`](extension/lib/agent.js#L68-L115) |
+| The agent loop | [`run_agent()`](python/agent.py#L149-L202) | [`runAgent()`](extension/lib/agent.js#L72-L122) |
 | Check each LLM reply (JSON, reasoning, tool call or answer) | [`parse_agent_reply()`](python/agent.py#L83-L105) | [`parseAgentReply()`](extension/lib/agent.js#L31-L46) |
 | Validate arguments, run the tool, turn errors into error + hint | [`run_tool()`](python/agent.py#L115-L133) | [`runTool()`](extension/lib/agent.js#L52-L64) |
 | System prompt built from the tool schemas | [`tools_block()`](python/agent.py#L62-L79) + [`system_prompt.txt`](extension/agent/system_prompt.txt) | [`toolsBlock()`](extension/lib/agent.js#L18-L28) |
-| `search_arxiv` | [tools.py](python/tools.py#L147-L170) | [tools.js](extension/lib/tools.js#L142-L157) |
-| `latest_papers` (areas, topic, date window) | [tools.py](python/tools.py#L173-L225) | [tools.js](extension/lib/tools.js#L159-L179) |
-| `get_arxiv_paper` | [tools.py](python/tools.py#L228-L238) | [tools.js](extension/lib/tools.js#L181-L188) |
-| `get_citation_counts` | [tools.py](python/tools.py#L241-L272) | [tools.js](extension/lib/tools.js#L190-L208) |
-| `read_page` | [tools.py](python/tools.py#L275-L332) | [tools.js](extension/lib/tools.js#L210-L226) + `readTab()` in [`panel.js`](extension/panel.js) |
-| `skim_paper` → Paper Skim validation + retry | [tools.py](python/tools.py#L335-L344) + [`skim.py`](python/skim.py) | [tools.js](extension/lib/tools.js#L228-L235) + [`skim.js`](extension/lib/skim.js) |
-| `days_between` | [tools.py](python/tools.py#L347-L366) | [tools.js](extension/lib/tools.js#L237-L243) |
-| `save_reading_list` | [tools.py](python/tools.py#L369-L401) | [tools.js](extension/lib/tools.js#L245-L266) |
+| `search_arxiv` | [tools.py](python/tools.py#L187-L210) | [tools.js](extension/lib/tools.js#L160-L175) |
+| `latest_papers` (areas, topic, date window) | [tools.py](python/tools.py#L213-L265) | [tools.js](extension/lib/tools.js#L177-L197) |
+| `get_arxiv_paper` | [tools.py](python/tools.py#L268-L278) | [tools.js](extension/lib/tools.js#L199-L206) |
+| `get_citation_counts` | [tools.py](python/tools.py#L281-L312) | [tools.js](extension/lib/tools.js#L208-L226) |
+| `read_page` | [tools.py](python/tools.py#L315-L371) | [tools.js](extension/lib/tools.js#L228-L244) + `readTab()` in [`panel.js`](extension/panel.js) |
+| `skim_paper` → Paper Skim validation + retry | [tools.py](python/tools.py#L374-L383) + [`skim.py`](python/skim.py) | [tools.js](extension/lib/tools.js#L246-L253) + [`skim.js`](extension/lib/skim.js) |
+| `days_between` | [tools.py](python/tools.py#L386-L405) | [tools.js](extension/lib/tools.js#L255-L261) |
+| `save_reading_list` | [tools.py](python/tools.py#L408-L440) | [tools.js](extension/lib/tools.js#L263-L284) |
+| Guardrail: repeat-call limit | [`repeat_guard()` + loop](python/agent.py#L136-L141) | [`repeatGuard`](extension/lib/agent.js#L66-L68) |
+| Guardrail: public https pages only | [`check_public_url()`, `_SafeRedirect`](python/tools.py#L88-L118) | [`checkPublicUrl()`](extension/lib/tools.js#L124-L139) |
 | Weekly alarm + notification | | [`background.js`](extension/background.js) |
 | Gemini streaming + retries on 503/429/timeouts | [`llm.py`](python/llm.py) | [`gemini.js`](extension/lib/gemini.js) |
-| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L199-L270) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
+| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L210-L281) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
 
 Both versions send the model the identical system prompt and build identical arXiv queries (checked by tests).
 

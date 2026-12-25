@@ -120,6 +120,24 @@ export function latestQuery(startIso, endIso, area = '', topic = '', keywords = 
   return expr + ` AND submittedDate:[${ymd(startIso)}0000 TO ${ymd(endIso)}2359]`;
 }
 
+// Guardrail for read_page: only public https:// pages, never localhost, file: or private/internal IPs.
+export function checkPublicUrl(url) {
+  const u = url.trim();
+  let parsed;
+  try { parsed = new URL(u); } catch { parsed = null; }
+  if (!parsed || parsed.protocol !== 'https:') throw new ToolError(`Only https:// web pages can be read (got "${u.slice(0, 80)}").`, 'Give a full public link that starts with https://, or use "current_page" for the page the user had open.');
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
+  const blocked = new ToolError(`"${host}" is a local or private address; only public websites can be read.`, 'Give a public https:// link, e.g. a Medium or blog post.');
+  if (!host || host === 'localhost' || /\.(localhost|local|internal|lan)$/.test(host)) throw blocked;
+  const v4 = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    if (a === 0 || a === 10 || a === 127 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) throw blocked;
+  }
+  if (host.includes(':') && (host === '::' || host === '::1' || /^f[cd]/.test(host) || /^fe[89ab]/.test(host))) throw blocked;
+  return u;
+}
+
 // Page text + links without a DOM (works in the panel, the background worker and tests).
 export function arxivIdsIn(...texts) {
   const found = [];
@@ -215,7 +233,7 @@ export function makeTools({ httpGet = browserHttpGet, webFetch = browserWebFetch
         if (!readTab) throw new ToolError('There is no current page to read here.', 'Tell the user to open the page in Chrome, click the Paper Scout icon on that tab, and ask again.');
         page = await readTab();
       } else {
-        if (!/^https?:\/\//i.test(u)) throw new ToolError(`"${url}" is not a web address.`, 'Give a full link starting with https://, or use "current_page" for the page the user had open.');
+        checkPublicUrl(u); // guardrail: public https pages only
         const { status, text } = await webFetch(u);
         if ([401, 403, 429, 503].includes(status)) throw new ToolError(`The site refused the request (HTTP ${status}); some sites, like Medium, block this.`, 'Tell the user to open the page in Chrome, click the Paper Scout icon on that tab and ask about "current_page".');
         if (status !== 200) throw new ToolError(`The page answered with HTTP ${status}.`, 'Check the link, or ask the user for another one.');

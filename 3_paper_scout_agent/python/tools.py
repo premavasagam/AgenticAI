@@ -7,8 +7,10 @@ model can fix its arguments instead of the program crashing.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
+import socket
 import time
 import urllib.error
 import urllib.parse
@@ -80,12 +82,50 @@ def today() -> date:
     return date.today()
 
 
-def web_fetch(url: str, data: bytes | None = None, headers: dict | None = None) -> tuple[int, str]:
-    """GET (or POST when data is given) any URL -> (status, body). Network failures raise ToolError."""
+resolve_host = socket.getaddrinfo  # swappable in tests
+
+
+def check_public_url(url: str) -> str:
+    """Guardrail for read_page: only public https:// pages, never localhost, file: or private/internal IPs.
+    Returns the cleaned URL or raises ToolError."""
+    u = url.strip()
+    parts = urllib.parse.urlsplit(u)
+    if parts.scheme.lower() != "https":
+        raise ToolError(f'Only https:// web pages can be read (got "{u[:80]}").',
+                        'Give a full public link that starts with https://, e.g. a Medium or blog post.')
+    host = (parts.hostname or "").lower().rstrip(".")
+    blocked = ToolError(f'"{host or u}" is a local or private address; only public websites can be read.',
+                        "Give a public https:// link, e.g. a Medium or blog post.")
+    if not host or host == "localhost" or host.endswith((".localhost", ".local", ".internal", ".lan")):
+        raise blocked
+    try:
+        ips = {ipaddress.ip_address(host)}
+    except ValueError:  # a name: check every address it resolves to
+        try:
+            ips = {ipaddress.ip_address(info[4][0].split("%")[0]) for info in resolve_host(host, parts.port or 443)}
+        except (socket.gaierror, OSError):
+            raise ToolError(f'Could not find the website "{host}".', "Check the link for typos.") from None
+    if any(ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast or ip.is_unspecified
+           for ip in ips):
+        raise blocked
+    return u
+
+
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """Re-checks every redirect, so a public page cannot bounce the request to a private address."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_public_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def web_fetch(url: str, data: bytes | None = None, headers: dict | None = None, safe: bool = False) -> tuple[int, str]:
+    """GET (or POST when data is given) any URL -> (status, body). Network failures raise ToolError.
+    safe=True re-checks redirects with check_public_url (used by read_page)."""
     req = urllib.request.Request(url, data=data, headers={"User-Agent": "PaperScout/1.0", **(headers or {})},
                                  method="POST" if data is not None else "GET")
+    opener = urllib.request.build_opener(_SafeRedirect) if safe else urllib.request.build_opener()
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with opener.open(req, timeout=30) as resp:
             return resp.status, resp.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", errors="replace")
@@ -317,9 +357,8 @@ def read_page(url: str) -> dict:
     if url.strip().lower() == "current_page":
         raise ToolError('"current_page" only works in the Chrome extension.',
                         "In the command-line version, give the full https:// link of the page instead.")
-    if not re.match(r"^https?://", url.strip(), re.I):
-        raise ToolError(f'"{url}" is not a web address.', 'Give a full link starting with https://, e.g. "https://medium.com/...".')
-    status, html = web_fetch(url.strip(), headers={"User-Agent": BROWSER_UA, "Accept": "text/html,application/xhtml+xml"})
+    url = check_public_url(url)  # guardrail: public https pages only
+    status, html = web_fetch(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html,application/xhtml+xml"}, safe=True)
     if status in (401, 403, 429, 503):
         raise ToolError(f"The site refused the request (HTTP {status}); some sites, like Medium, block scripts.",
                         "Tell the user to open the page in Chrome, click the Paper Scout icon on that tab and ask about \"current_page\".")

@@ -136,6 +136,21 @@ test('get_citation_counts, read_page (URL and current page), skim_paper', async 
   assert.deepEqual(seen, [1, 3]);
 });
 
+test('guardrails: repeat-call guard and public https only', async () => {
+  web = async () => { throw new Error('blocked URLs must not be fetched'); };
+  for (const bad of ['http://example.com/post', 'file:///C:/secret.txt', 'https://localhost:8080/', 'https://127.0.0.1/', 'https://192.168.1.10/', 'https://10.0.0.5/', 'https://169.254.169.254/latest', 'https://[::1]/', 'https://printer.local/']) {
+    const r = await runTool(specs, fns, 'read_page', { url: bad });
+    assert.ok(r.error && /https:\/\//.test(r.hint), bad);
+  }
+  const same = '{"reasoning":"again","tool_name":"days_between","tool_arguments":{"start_date":"2017-06-12"}}';
+  const replies = [same, same, same, '{"reasoning":"ok","answer":"3483 days."}'];
+  const callLLM = async (history, onText) => { const text = replies.shift(); onText(text); return { text, usage: { input: 1, output: 1 }, ttftS: 0, totalS: 0 }; };
+  const run = await runAgent({ query: 'How old?', model: 'gemini-3.5-flash-lite', system, specs, fns, callLLM });
+  const results = run.steps.filter((s) => s.kind === 'tool').map((s) => s.result);
+  assert.deepEqual(results.map((r) => 'error' in r), [false, false, true]);
+  assert.match(results[2].hint, /Do not repeat this call/);
+});
+
 let failed = 0;
 for (const [name, fn] of tests) {
   try { await fn(); console.log(`ok   ${name}`); }
