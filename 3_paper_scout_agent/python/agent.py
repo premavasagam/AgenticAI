@@ -14,6 +14,7 @@ Usage
   python python/agent.py "Find the 3 newest papers on speculative decoding and save them"
   python python/agent.py --example 1          # the README examples (1-4)
   python python/agent.py --index              # rebuild logs/INDEX.md from the saved logs
+  python python/agent.py --example 1 --debug  # stop in pdb before every tool call (class demo 03_pdb_basic.py)
 
 Every run is saved to logs/ as markdown (to read) and JSON (to process), and logs/INDEX.md lists
 which tools the agent used for each query.
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import pdb
 import re
 import sys
 import time
@@ -42,6 +44,7 @@ if hasattr(sys.stdout, "reconfigure"):
 AGENT_DIR = llm.EXT / "agent"
 LOG_DIR = llm.ROOT / "logs"
 MAX_STEPS = 12
+DEBUG = False  # --debug: pause in pdb before each tool call
 
 EXAMPLES = [e["query"] for e in json.loads((AGENT_DIR / "examples.json").read_text(encoding="utf-8"))["examples"]]
 
@@ -184,6 +187,12 @@ def run_agent(query: str, *, model: str = llm.DEFAULT_MODEL, max_steps: int = MA
 
         name, args = reply["tool_name"].strip(), reply["tool_arguments"]
         emit({"type": "tool_call", "step": n, "tool": name, "args": args})
+        if DEBUG:
+            # The model has decided on a tool and we are about to run it: the best place to inspect the loop.
+            # Try:  p name, args   |  p reply["reasoning"]  |  p len(history)  |  p history[-1]["text"]
+            #       p run_tool(name, args)  (try the tool by hand)  |  n (next line)  |  c (continue)  |  q (quit)
+            print(f"\n[debug] step {n}: about to run {name}. Inspect name, args, reply, history; 'c' continues.")
+            pdb.set_trace()
         key = f"{name}:{json.dumps(args, sort_keys=True)}"
         calls_seen[key] = calls_seen.get(key, 0) + 1
         result = run_tool(name, args) if calls_seen[key] <= MAX_SAME_CALL else repeat_guard(name, args)
@@ -320,7 +329,10 @@ def main():
     ap.add_argument("--model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--index", action="store_true", help="only rebuild logs/INDEX.md")
     ap.add_argument("--show-prompt", action="store_true", help="print the system prompt and exit")
+    ap.add_argument("--debug", action="store_true", help="stop in pdb before each tool call to inspect the loop")
     args = ap.parse_args()
+    global DEBUG
+    DEBUG = args.debug
     if args.show_prompt:
         print(SYSTEM_PROMPT)
         return
