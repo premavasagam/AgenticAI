@@ -1,11 +1,35 @@
 {
   "manifest_version": 3,
   "name": "Paper Scout – arXiv research agent",
-  "version": "1.0.0",
-  "description": "An agent that answers research questions by calling tools in a loop: arXiv search, paper details, exact date maths and a reading list. Shows every reasoning step, tool call and result.",
-  "action": { "default_title": "Open Paper Scout", "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" } },
-  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "background": { "service_worker": "background.js" },
-  "permissions": ["activeTab", "storage"],
-  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://export.arxiv.org/*"]
+  "version": "1.1.0",
+  "description": "Research agent: new arXiv papers by area or topic, citations, papers cited in blogs, validated summaries, weekly digest.",
+  "action": {
+    "default_title": "Open Paper Scout",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://export.arxiv.org/*",
+    "https://api.semanticscholar.org/*"
+  ]
 }

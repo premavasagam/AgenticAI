@@ -14,12 +14,13 @@
       <div class="muted small">An agent that calls tools in a loop until it can answer. Every step is shown below.</div>
     </div>
     <span class="spacer"></span>
-    <span class="pill">agent · 4 tools · Gemini</span>
+    <span class="pill">agent · 8 tools · Gemini</span>
   </header>
 
   <main class="layout">
     <aside class="side">
       <section class="card pad">
+        <div id="fromPage" class="frompage hidden"></div>
         <label class="lbl" for="query">Ask the agent</label>
         <textarea id="query" rows="5" placeholder="e.g. Find the 3 newest papers on speculative decoding, tell me how many days ago each came out, and save them to a reading list."></textarea>
         <div class="row gap">
@@ -41,6 +42,16 @@
           <input id="keyInput" type="password" placeholder="Paste a Gemini API key (or use extension/.env)">
           <button id="saveKey">Save key in this browser</button>
         </div>
+      </section>
+
+      <section id="digestCard" class="card pad">
+        <div class="row"><h3>Weekly digest</h3><span class="spacer"></span>
+          <label class="switch small"><input id="digestOn" type="checkbox"> on</label></div>
+        <div class="muted small">Every 7 days Chrome checks arXiv for new papers on this topic and notifies you. It follows your last search; you can also type a topic.</div>
+        <div class="row gap"><input id="digestTopic" placeholder="e.g. llm agents, dynamic pricing"><button id="saveTopic">Set</button></div>
+        <div id="digestInfo" class="small muted digestinfo"></div>
+        <div class="row gap"><button id="runDigest">Run now</button><button id="askDigest" class="hidden">Ask the agent about these</button></div>
+        <ul id="digestList" class="digestlist"></ul>
       </section>
 
       <section class="card pad">

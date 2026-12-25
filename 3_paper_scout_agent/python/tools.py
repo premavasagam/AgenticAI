@@ -1,4 +1,4 @@
-"""The 4 custom tools of Paper Scout. Schemas and descriptions live in extension/agent/tools.json
+"""The 8 custom tools of Paper Scout. Schemas and descriptions live in extension/agent/tools.json
 (shared with the Chrome extension); this file has the Python implementations.
 
 Every tool returns a JSON-able dict. When something goes wrong it raises ToolError(message, hint):
@@ -14,8 +14,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
+from html.parser import HTMLParser
 
+import llm
+import skim
 from llm import ROOT
 
 try:  # optional: "pip install truststore" makes Python check certificates the way Windows/Chrome do
@@ -29,6 +32,12 @@ NS = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/ato
 NEW_ID = re.compile(r"^\d{4}\.\d{4,5}(v\d+)?$")
 OLD_ID = re.compile(r"^[a-z][a-z\-]*(\.[A-Za-z\-]{2,})?/\d{7}(v\d+)?$")
 READING_LISTS = ROOT / "outputs" / "reading_lists.json"
+S2_BATCH = "https://api.semanticscholar.org/graph/v1/paper/batch?fields=title,year,citationCount,influentialCitationCount,venue"
+ARXIV_REF = [re.compile(r"arxiv\.org/(?:abs|pdf|html)/(\d{4}\.\d{4,5})", re.I), re.compile(r"arxiv[:\s]\s*(\d{4}\.\d{4,5})", re.I)]
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+# Set by the agent loop: which model skim_paper uses, and how it calls the LLM (tests swap call_llm).
+CONTEXT = {"model": llm.DEFAULT_MODEL, "call_llm": None}
 
 
 class ToolError(Exception):
@@ -69,6 +78,20 @@ def http_get(url: str) -> str:
 
 def today() -> date:
     return date.today()
+
+
+def web_fetch(url: str, data: bytes | None = None, headers: dict | None = None) -> tuple[int, str]:
+    """GET (or POST when data is given) any URL -> (status, body). Network failures raise ToolError."""
+    req = urllib.request.Request(url, data=data, headers={"User-Agent": "PaperScout/1.0", **(headers or {})},
+                                 method="POST" if data is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", errors="replace")
+    except (urllib.error.URLError, OSError) as e:
+        raise ToolError(f"Could not reach {urllib.parse.urlsplit(url).netloc} ({e}).",
+                        "This is a network problem, not your arguments. Try once more; if it fails again, tell the user.") from e
 
 
 def _text(el, path) -> str:
@@ -147,7 +170,62 @@ def search_arxiv(query: str, max_results: int = 5, sort_by: str = "relevance") -
     }
 
 
-# ---------------------------------------------------------------- tool 2: get_arxiv_paper
+# ---------------------------------------------------------------- tool 2: latest_papers
+# Research areas -> arXiv categories, plus terms a paper must mention (empty = the whole category).
+AREAS = {
+    "llm_agents": (["cs.AI", "cs.CL", "cs.MA", "cs.LG"], ["agent", "agents", "agentic", '"tool use"', '"multi-agent"']),
+    "llms": (["cs.CL", "cs.AI", "cs.LG"], ['"large language model"', '"large language models"', "LLM", "LLMs"]),
+    "data_science": (["stat.ML", "stat.AP", "stat.ME", "cs.LG", "cs.DB"], []),
+    "retail_ecommerce": (["cs.IR", "cs.LG", "cs.AI", "stat.ML", "stat.AP", "econ.GN", "econ.EM"],
+                         ["retail", '"e-commerce"', "ecommerce", '"demand forecasting"', "recommender",
+                          "pricing", '"supply chain"']),
+    "ml_general": (["cs.LG", "stat.ML"], []),
+}
+
+
+def latest_query(start: date, end: date, area: str = "", topic: str = "", keywords: str = "") -> str:
+    """arXiv search_query for a preset area OR a free topic, a date window and optional keywords
+    (the extension builds exactly the same string)."""
+    if area:
+        cats, terms = AREAS[area]
+        expr = "(" + " OR ".join(f"cat:{c}" for c in cats) + ")"
+        if terms:
+            expr += " AND (" + " OR ".join(f"all:{t}" for t in terms) + ")"
+    else:
+        expr = " AND ".join(f"all:{w}" for w in re.findall(r"[\w\-]+", topic)[:6])
+    for w in re.findall(r"[\w\-]+", keywords)[:5]:
+        expr += f" AND all:{w}"
+    return expr + f" AND submittedDate:[{start:%Y%m%d}0000 TO {end:%Y%m%d}2359]"
+
+
+def latest_papers(area: str = "", topic: str = "", days_back: int = 7, keywords: str = "", max_results: int = 10) -> dict:
+    if bool(area) == bool(topic.strip()):
+        raise ToolError("Give exactly one of area or topic." if area else "Give an area or a topic.",
+                        'Use {"area": "llm_agents"} for a preset area, or {"topic": "dynamic pricing"} for anything else.')
+    if topic and not re.findall(r"[\w\-]+", topic):
+        raise ToolError(f'The topic "{topic}" has no searchable words.', 'Use plain words, e.g. "graph neural networks".')
+    end = today()
+    start = end - timedelta(days=days_back)
+    query = urllib.parse.quote(latest_query(start, end, area, topic, keywords), safe="").replace("%20", "+")
+    url = f"{ARXIV_API}?search_query={query}&start=0&max_results={max_results}&sortBy=submittedDate&sortOrder=descending"
+    papers = _parse_entries(http_get(url))
+    label = area or f'"{topic}"'
+    if not papers:
+        raise ToolError(f"No new papers for {label} in the last {days_back} days" + (f' with "{keywords}"' if keywords else "") + ".",
+                        "Try a larger days_back (arXiv does not publish on weekends), fewer keywords, or broader topic words.")
+    return {
+        ("area" if area else "topic"): area or topic, "from_date": start.isoformat(), "to_date": end.isoformat(),
+        "keywords": keywords, "count": len(papers),
+        "papers": [{
+            "arxiv_id": p["arxiv_id"], "title": p["title"],
+            "authors": p["authors"][:3] + ([f"+{len(p['authors']) - 3} more"] if len(p["authors"]) > 3 else []),
+            "published": p["published"], "primary_category": p["primary_category"],
+            "summary": p["abstract"][:250] + ("..." if len(p["abstract"]) > 250 else ""), "url": p["url"],
+        } for p in papers],
+    }
+
+
+# ---------------------------------------------------------------- tool 3: get_arxiv_paper
 def get_arxiv_paper(arxiv_id: str) -> dict:
     pid = normalize_arxiv_id(arxiv_id)
     papers = _parse_entries(http_get(f"{ARXIV_API}?id_list={urllib.parse.quote(pid)}&max_results=1"))
@@ -160,7 +238,113 @@ def get_arxiv_paper(arxiv_id: str) -> dict:
     return p
 
 
-# ---------------------------------------------------------------- tool 3: days_between
+# ---------------------------------------------------------------- tool 4: get_citation_counts
+_last_s2_call = 0.0
+
+
+def get_citation_counts(arxiv_ids: list[str]) -> dict:
+    global _last_s2_call
+    ids = []
+    for i, raw in enumerate(arxiv_ids):
+        try:
+            ids.append(re.sub(r"v\d+$", "", normalize_arxiv_id(raw)))
+        except ToolError as e:
+            raise ToolError(f"arxiv_ids[{i}]: {e}", e.hint) from None
+    wait = 1.1 - (time.time() - _last_s2_call)
+    if wait > 0:
+        time.sleep(wait)
+    _last_s2_call = time.time()
+    status, body = web_fetch(S2_BATCH, json.dumps({"ids": [f"ARXIV:{i}" for i in ids]}).encode(), {"Content-Type": "application/json"})
+    if status == 429:
+        raise ToolError("Semantic Scholar is rate-limiting requests right now (free tier).",
+                        "Wait a moment and try once more; if it fails again, answer without citation counts and say so.")
+    if status != 200:
+        raise ToolError(f"Semantic Scholar answered with HTTP {status}.", "Try once more, or answer without citation counts and say so.")
+    rows = json.loads(body)
+    papers = []
+    for pid, r in zip(ids, rows):
+        if r is None:
+            papers.append({"arxiv_id": pid, "found": False, "note": "Not in Semantic Scholar yet (very new papers take a few days)."})
+        else:
+            papers.append({"arxiv_id": pid, "found": True, "title": r.get("title"), "year": r.get("year"),
+                           "citation_count": r.get("citationCount"), "influential_citation_count": r.get("influentialCitationCount"),
+                           "venue": r.get("venue") or ""})
+    return {"source": "Semantic Scholar", "papers": papers}
+
+
+# ---------------------------------------------------------------- tool 5: read_page
+class _PageText(HTMLParser):
+    SKIP = {"script", "style", "noscript", "svg", "head", "template"}
+
+    def __init__(self):
+        super().__init__()
+        self.depth, self.parts, self.links, self.title, self._in_title = 0, [], [], "", False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.depth += 1
+        if tag == "title":
+            self._in_title = True
+        if tag == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.links.append(href)
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.depth:
+            self.depth -= 1
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        elif not self.depth:
+            self.parts.append(data)
+
+
+def arxiv_ids_in(*texts: str) -> list[str]:
+    found = []
+    for t in texts:
+        for rx in ARXIV_REF:
+            for m in rx.finditer(t):
+                if m.group(1) not in found:
+                    found.append(m.group(1))
+    return found[:30]
+
+
+def read_page(url: str) -> dict:
+    if url.strip().lower() == "current_page":
+        raise ToolError('"current_page" only works in the Chrome extension.',
+                        "In the command-line version, give the full https:// link of the page instead.")
+    if not re.match(r"^https?://", url.strip(), re.I):
+        raise ToolError(f'"{url}" is not a web address.', 'Give a full link starting with https://, e.g. "https://medium.com/...".')
+    status, html = web_fetch(url.strip(), headers={"User-Agent": BROWSER_UA, "Accept": "text/html,application/xhtml+xml"})
+    if status in (401, 403, 429, 503):
+        raise ToolError(f"The site refused the request (HTTP {status}); some sites, like Medium, block scripts.",
+                        "Tell the user to open the page in Chrome, click the Paper Scout icon on that tab and ask about \"current_page\".")
+    if status != 200:
+        raise ToolError(f"The page answered with HTTP {status}.", "Check the link, or ask the user for another one.")
+    parser = _PageText()
+    parser.feed(html)
+    text = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
+    return {"url": url.strip(), "title": re.sub(r"\s+", " ", parser.title).strip(),
+            "arxiv_ids": arxiv_ids_in(" ".join(parser.links), text), "word_count": len(text.split()), "text": text[:4000]}
+
+
+# ---------------------------------------------------------------- tool 6: skim_paper (the Paper Skim pipeline)
+def skim_paper(arxiv_id: str) -> dict:
+    paper = get_arxiv_paper(arxiv_id)
+    call = CONTEXT["call_llm"] or (lambda system, messages: llm.stream_generate(CONTEXT["model"], system, messages)["text"])
+    r = skim.skim_source(paper["title"], paper["abstract"], call)
+    if not r["valid"]:
+        raise ToolError("The summary card failed validation twice: " + "; ".join(r["errors"][:5]),
+                        "Use get_arxiv_paper to give the user the plain abstract instead.")
+    return {"arxiv_id": paper["arxiv_id"], "card": r["card"],
+            "validation": {"valid": True, "attempts": r["attempts"], "first_try_errors": r["first_try_errors"]}}
+
+
+# ---------------------------------------------------------------- tool 7: days_between
 def _parse_date(value: str, field: str) -> date:
     s = value.strip().lower()
     if s == "today":
@@ -182,7 +366,7 @@ def days_between(start_date: str, end_date: str = "today") -> dict:
             "weeks": round(days / 7, 1), "years": round(days / 365.25, 2)}
 
 
-# ---------------------------------------------------------------- tool 4: save_reading_list
+# ---------------------------------------------------------------- tool 8: save_reading_list
 def save_reading_list(list_name: str, papers: list[dict]) -> dict:
     name = list_name.strip()
     clean = []
@@ -219,7 +403,11 @@ def save_reading_list(list_name: str, papers: list[dict]) -> dict:
 
 FUNCTIONS = {
     "search_arxiv": search_arxiv,
+    "latest_papers": latest_papers,
     "get_arxiv_paper": get_arxiv_paper,
+    "get_citation_counts": get_citation_counts,
+    "read_page": read_page,
+    "skim_paper": skim_paper,
     "days_between": days_between,
     "save_reading_list": save_reading_list,
 }

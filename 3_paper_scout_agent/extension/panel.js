@@ -1,7 +1,7 @@
 // Paper Scout panel: runs the agent loop and shows every step (LLM reply, reasoning, tool call, tool result).
 import { loadEnv } from './lib/env.js';
 import { streamGenerate } from './lib/gemini.js';
-import { makeTools } from './lib/tools.js';
+import { makeTools, ToolError } from './lib/tools.js';
 import { runAgent, buildSystemPrompt, runToMarkdown, MAX_STEPS } from './lib/agent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,16 +10,39 @@ const linkify = (s) => esc(s).replace(/\b(\d{4}\.\d{4,5})(v\d+)?\b/g, '<a href="
 const pretty = (v) => JSON.stringify(v, null, 2);
 const getText = async (path) => (await fetch(chrome.runtime.getURL(path))).text();
 
-let env = {}, specs = [], system = '', lastRun = null, stopRequested = false, running = false;
-const fns = makeTools();
+let env = {}, specs = [], system = '', lastRun = null, stopRequested = false, running = false, fns = null;
+const params = new URLSearchParams(location.search);
+const sourceTab = params.get('tab') ? Number(params.get('tab')) : null;
+
+// read_page("current_page"): read the tab the user clicked the icon on (allowed by the activeTab permission).
+async function readTab() {
+  if (sourceTab == null) throw new ToolError('There is no current page to read.', 'Tell the user to open the page in Chrome, click the Paper Scout icon on that tab, and ask again.');
+  try {
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId: sourceTab },
+      func: () => ({ url: location.href, title: document.title, text: document.body ? document.body.innerText : '', links: [...document.links].map((a) => a.href) })
+    });
+    return res.result;
+  } catch (e) {
+    throw new ToolError(`Could not read the page (${e.message}).`, 'The tab may have been closed or navigated away. Tell the user to reopen the page, click the Paper Scout icon there, and ask again.');
+  }
+}
+// skim_paper: the Paper Skim pipeline calls the LLM with the model chosen in the panel.
+const callModel = async (sys, messages) => (await streamGenerate($('model').value, sys, messages, { env })).text;
 
 // ---------------------------------------------------------------- setup
 async function init() {
   specs = JSON.parse(await getText('agent/tools.json')).tools;
   system = buildSystemPrompt(await getText('agent/system_prompt.txt'), specs, MAX_STEPS);
+  fns = makeTools({ readTab, callModel, skimSchema: JSON.parse(await getText('agent/paper_skim.schema.json')) });
   const examples = JSON.parse(await getText('agent/examples.json')).examples;
 
-  const paper = new URLSearchParams(location.search).get('paper');
+  const paper = params.get('paper');
+  if (sourceTab != null && !paper) {
+    examples.unshift({ label: 'The page you came from', query: "Read the page I came from, find the arXiv papers it mentions, get their citation counts, and save them to a reading list called 'From this page'." });
+    $('fromPage').textContent = `Opened from: ${params.get('from') || 'a web page'}. The agent can read it (read_page "current_page").`;
+    $('fromPage').classList.remove('hidden');
+  }
   if (paper) examples.unshift({ label: 'About the paper you were reading', query: `Get the details of arXiv paper ${paper}, tell me exactly how many days ago it was published, then find 3 related papers and save all four to a reading list called 'Related to ${paper}'.` });
   $('examples').replaceChildren(...examples.map((e) => {
     const b = document.createElement('button');
@@ -37,7 +60,13 @@ async function init() {
   $('model').onchange = () => chrome.storage.local.set({ model: $('model').value });
   await refreshKey();
   await renderLists();
-  chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.readingLists) renderLists(true); });
+  await renderDigest();
+  if (params.get('digest')) { $('digestCard').scrollIntoView({ block: 'start' }); $('digestCard').classList.add('flash'); }
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local') return;
+    if (changes.readingLists) renderLists(true);
+    if (changes.lastTopic || changes.lastDigest) renderDigest();
+  });
 }
 
 async function refreshKey() {
@@ -165,7 +194,15 @@ async function run() {
     if (cards[currentStep]) cards[currentStep].timing.textContent = `LLM ${r.totalS}s`;
     return r;
   };
-  const events = (e) => { if (e.type === 'tool_result') stat('sTools', ++toolCalls); onEvent(e); };
+  let lastArgs = {};
+  const events = (e) => {
+    if (e.type === 'tool_call') lastArgs = e.args;
+    if (e.type === 'tool_result') {
+      stat('sTools', ++toolCalls);
+      if (!('error' in e.result)) rememberTopic(e.tool, lastArgs);
+    }
+    onEvent(e);
+  };
 
   try {
     lastRun = await runAgent({ query, model, system, specs, fns, callLLM, onEvent: events, shouldStop: () => stopRequested });
@@ -190,6 +227,48 @@ async function run() {
     $('run').disabled = false; $('stop').classList.add('hidden');
   }
 }
+
+// ---------------------------------------------------------------- weekly digest (alarm + notification in background.js)
+const topicLabel = (t) => (t.area ? t.area.replace(/_/g, ' ') : t.topic) + (t.keywords ? ` + ${t.keywords}` : '');
+async function rememberTopic(tool, args) {
+  let t = null;
+  if (tool === 'latest_papers') t = args.area ? { area: args.area, keywords: args.keywords || '' } : { topic: args.topic, keywords: args.keywords || '' };
+  if (tool === 'search_arxiv') t = { topic: args.query };
+  if (t) await chrome.storage.local.set({ lastTopic: t });
+}
+async function renderDigest() {
+  const { lastTopic, lastDigest, digestOn = true } = await chrome.storage.local.get(['lastTopic', 'lastDigest', 'digestOn']);
+  $('digestOn').checked = digestOn;
+  if (document.activeElement !== $('digestTopic')) $('digestTopic').value = lastTopic ? topicLabel(lastTopic) : '';
+  const alarm = await chrome.alarms.get('weekly-digest');
+  const next = digestOn && alarm ? `Next check: ${new Date(alarm.scheduledTime).toLocaleString()}.` : 'Weekly check is off.';
+  const last = lastDigest ? ` Last run: ${new Date(lastDigest.ran_at).toLocaleString()} (${lastDigest.count} new on ${esc(lastDigest.label)}).` : '';
+  $('digestInfo').innerHTML = (lastTopic ? `Topic: <b>${esc(topicLabel(lastTopic))}</b>. ` : 'No topic yet. ') + next + last;
+  $('digestList').innerHTML = (lastDigest?.papers || []).map((p) => `<li><a href="https://arxiv.org/abs/${esc(p.arxiv_id)}" target="_blank">${esc(p.title)}</a> <span class="muted">(${esc(p.published)})</span></li>`).join('')
+    + (lastDigest && !lastDigest.count && lastDigest.note ? `<li class="muted">${esc(lastDigest.note)}</li>` : '');
+  $('askDigest').classList.toggle('hidden', !lastDigest?.count);
+}
+$('digestOn').onchange = () => chrome.runtime.sendMessage({ type: 'digest-setting', on: $('digestOn').checked }).then(renderDigest);
+$('saveTopic').onclick = async () => {
+  const v = $('digestTopic').value.trim();
+  if (!v) return;
+  const presets = { 'llm agents': 'llm_agents', llms: 'llms', 'data science': 'data_science', 'retail ecommerce': 'retail_ecommerce', 'ml general': 'ml_general' };
+  const key = v.toLowerCase().replace(/[_-]/g, ' ');
+  await chrome.storage.local.set({ lastTopic: presets[key] ? { area: presets[key], keywords: '' } : { topic: v, keywords: '' } });
+};
+$('runDigest').onclick = async () => {
+  $('runDigest').disabled = true; $('runDigest').textContent = 'Checking arXiv…';
+  const r = await chrome.runtime.sendMessage({ type: 'run-digest' });
+  $('runDigest').disabled = false; $('runDigest').textContent = 'Run now';
+  if (r?.error) $('digestInfo').innerHTML = `<span class="err">${esc(r.error)}</span>`;
+};
+$('askDigest').onclick = async () => {
+  const { lastDigest } = await chrome.storage.local.get('lastDigest');
+  const t = lastDigest.topic;
+  const what = t.area ? `the ${t.area} area` : `the topic "${t.topic}"`;
+  $('query').value = `What's new in the last 7 days in ${what}${t.keywords ? ` (keywords: ${t.keywords})` : ''}? Get citation counts for the new papers, pick the 3 most promising, say in one line why each matters, and save them to a reading list called 'Weekly: ${topicLabel(t)}'.`;
+  run();
+};
 
 // ---------------------------------------------------------------- logs
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'run';

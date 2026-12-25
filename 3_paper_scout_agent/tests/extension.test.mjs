@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { makeTools, normalizeArxivId } from '../extension/lib/tools.js';
+import { makeTools, normalizeArxivId, latestQuery } from '../extension/lib/tools.js';
 import { runAgent, buildSystemPrompt, parseAgentReply, runTool, runToMarkdown } from '../extension/lib/agent.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -18,14 +18,21 @@ const FEED = `<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxi
 <arxiv:primary_category term="cs.CL"/><category term="cs.CL"/><category term="cs.LG"/></entry></feed>`;
 const ERROR = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/api/errors#incorrect_id_format_for_1706.3762</id><title>Error</title><summary>incorrect id format for 1706.3762</summary></entry></feed>';
 
-let store = {}, urls = [], feed = FEED;
-const fns = makeTools({ httpGet: async (u) => { urls.push(u); return feed; }, today: () => '2026-12-25', store: { get: async () => store, set: async (s) => { store = s; } } });
-const pyPrompt = () => {
+let store = {}, urls = [], feed = FEED, web = async () => ({ status: 200, text: '' }), model = async () => '';
+const skimSchema = JSON.parse(read('extension/agent/paper_skim.schema.json'));
+const fns = makeTools({
+  httpGet: async (u) => { urls.push(u); return feed; }, today: () => '2026-12-25',
+  store: { get: async () => store, set: async (s) => { store = s; } },
+  webFetch: (...a) => web(...a), callModel: (...a) => model(...a), skimSchema,
+  readTab: async () => ({ url: 'https://medium.com/@x/post', title: 'A Medium post', text: 'We build on arXiv:2303.11366 heavily.', links: ['https://arxiv.org/abs/2210.03629v2', 'https://medium.com/other'] })
+});
+const pyRun = (args) => {
   for (const py of ['python', 'python3']) {
-    try { return execFileSync(py, ['python/agent.py', '--show-prompt'], { encoding: 'utf8' }); } catch { /* try the next name */ }
+    try { return execFileSync(py, args, { encoding: 'utf8' }); } catch { /* try the next name */ }
   }
   throw new Error('Python not found');
 };
+const pyPrompt = () => pyRun(['python/agent.py', '--show-prompt']);
 const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 
@@ -86,6 +93,47 @@ test('loop sends the full history every time and recovers from errors', async ()
   for (const k of ['reasoning', 'tool_call', 'tool_result', 'format_error', 'answer']) assert.ok(events.includes(k), k);
   const md = runToMarkdown(run, system);
   assert.match(md, /Tools used \(in order\):\*\* `get_arxiv_paper`, `days_between`/);
+});
+
+test('latest_papers: preset area, any topic, and the same query as Python', async () => {
+  urls = [];
+  const r = await fns.latest_papers({ area: 'retail_ecommerce', keywords: 'forecasting' });
+  assert.equal(r.from_date, '2026-12-18');
+  assert.match(urls[0], /cat%3Acs\.IR/);
+  assert.match(urls[0], /submittedDate%3A%5B202612180000\+TO\+202612252359%5D/);
+  const t = await fns.latest_papers({ topic: 'graph neural networks', days_back: 10 });
+  assert.equal(t.topic, 'graph neural networks');
+  assert.match(urls[1], /all%3Agraph\+AND\+all%3Aneural\+AND\+all%3Anetworks/);
+  const py = pyRun(['-c', 'import sys; sys.path.insert(0,"python"); import tools; from datetime import date; print(tools.latest_query(date(2026,12,18), date(2026,12,25), "retail_ecommerce", "", "demand forecasting"))']).trim();
+  assert.equal(latestQuery('2026-12-18', '2026-12-25', 'retail_ecommerce', '', 'demand forecasting'), py);
+  assert.match((await runTool(specs, fns, 'latest_papers', {})).hint, /"area": "llm_agents"/);
+});
+
+test('get_citation_counts, read_page (URL and current page), skim_paper', async () => {
+  web = async (url, opts) => {
+    if (url.includes('semanticscholar')) {
+      assert.deepEqual(JSON.parse(opts.body), { ids: ['ARXIV:1706.03762', 'ARXIV:2612.40677'] });
+      return { status: 200, text: JSON.stringify([{ title: 'Attention', year: 2017, citationCount: 150000, influentialCitationCount: 1, venue: 'NeurIPS' }, null]) };
+    }
+    return { status: 200, text: '<html><head><title>Blog</title><script>arxiv.org/abs/9999.99999</script></head><body><a href="https://arxiv.org/abs/2210.03629">ReAct</a> and arXiv:2303.11366</body></html>' };
+  };
+  const c = await fns.get_citation_counts({ arxiv_ids: ['1706.03762v7', '2612.40677'] });
+  assert.deepEqual([c.papers[0].citation_count, c.papers[1].found], [150000, false]);
+  const p = await fns.read_page({ url: 'https://example.com/blog' });
+  assert.deepEqual([p.title, p.arxiv_ids], ['Blog', ['2210.03629', '2303.11366']]);
+  const cur = await fns.read_page({ url: 'current_page' });
+  assert.deepEqual([cur.title, cur.arxiv_ids], ['A Medium post', ['2210.03629', '2303.11366']]);
+  web = async () => ({ status: 403, text: '' });
+  assert.match((await runTool(specs, fns, 'read_page', { url: 'https://medium.com/x' })).hint, /current_page/);
+
+  const good = { title: 'Attention Is All You Need', tldr: 'Introduces the Transformer, built only on attention, no recurrence.', problem: 'Sequence models rely on recurrence.', method: 'Attention-only encoder-decoder.', key_results: [{ claim: 'Recurrent models dominate', evidence_quote: 'The dominant models & more' }], limitations: [], difficulty: 'advanced', read_time_min: 30, tags: ['transformers'] };
+  const replies = [JSON.stringify({ ...good, difficulty: 'expert' }), JSON.stringify(good)];
+  const seen = [];
+  model = async (sys, messages) => { seen.push(messages.length); return replies.shift(); };
+  const s = await fns.skim_paper({ arxiv_id: '1706.03762' });
+  assert.equal(s.validation.attempts, 2);
+  assert.match(s.validation.first_try_errors[0], /\[schema\].*difficulty/);
+  assert.deepEqual(seen, [1, 3]);
 });
 
 let failed = 0;

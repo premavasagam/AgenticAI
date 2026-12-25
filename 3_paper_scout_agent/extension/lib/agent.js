@@ -1,7 +1,7 @@
 // The Paper Scout agent loop. Mirrors python/agent.py (same prompt, same checks, same messages).
 //
 //   history = [user query]
-//   repeat (max 10 steps):
+//   repeat (max 12 steps):
 //     reply = LLM(system prompt + the FULL history)        <- every call carries all past steps
 //     not valid JSON in the required shape -> tell the model what is wrong, loop
 //     "answer"    -> done
@@ -11,7 +11,7 @@ import { validate, parseJsonReply, applyDefaults } from './validate.js';
 import { ToolError } from './tools.js';
 import { costUSD } from './gemini.js';
 
-export const MAX_STEPS = 10;
+export const MAX_STEPS = 12;
 export const compact = (v) => JSON.stringify(v);
 
 // Same text as tools_block() in python/agent.py.

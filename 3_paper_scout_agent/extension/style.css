@@ -85,3 +85,11 @@ label.lbl:first-child { margin-top:0; }
 
 .answer { border-color:rgba(52,211,153,.45); background:rgba(52,211,153,.06); }
 .answertext { margin-top:8px; white-space:pre-wrap; font-size:15px; line-height:1.6; }
+
+.frompage { font-size:12px; padding:7px 10px; border-radius:10px; background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.3); margin-bottom:12px; }
+.switch { display:flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; }
+.switch input { width:auto; }
+.digestinfo { margin-top:8px; }
+.digestlist { margin:8px 0 0 18px; padding:0; font-size:12.5px; max-height:260px; overflow:auto; }
+.digestlist li { margin:3px 0; }
+#digestCard.flash { animation:flash 1.6s ease-out; }

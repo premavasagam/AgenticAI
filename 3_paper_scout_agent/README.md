@@ -2,38 +2,51 @@
 
 A Chrome extension (plus a Python CLI) that turns an LLM into an **agent**. You ask a research question; the agent decides which tool to call, sees the result, and keeps going in a loop until it can answer. Every step is shown: the model's **reasoning**, the **tool call** and the **tool result**.
 
-Built on Paper Skim, my earlier extension: the same Gemini streaming client, JSON replies and schema validation, now used for tool calls.
+I built it to keep up with research in my own areas: **what's new this week** in LLM agents, LLMs, data science or AI in retail (or any topic I type), **which papers are actually cited**, and **which papers a Medium post or blog is built on**. A **weekly Chrome alarm** checks arXiv for new papers on my last searched topic and sends a notification.
 
-**Why an agent is needed here:** an LLM alone cannot know recent arXiv papers, exact paper details or today's date, and it guesses at date maths. Paper Scout gets those from tools, so nothing in the answer is invented.
+Built on Paper Skim, my earlier extension: the same Gemini streaming client and JSON-schema validation, now used for tool calls, and its whole validate-and-retry pipeline is one of the agent's tools (`skim_paper`).
+
+**Why an agent is needed here:** an LLM alone cannot know this week's papers, citation counts, what a web page says, or today's date, and it guesses at date maths. Paper Scout gets all of that from tools, so nothing in the answer is invented.
 
 - Demo video: *(add YouTube link)*
 - Agent logs: [`logs/`](logs/) · index of runs and tools used: [`logs/INDEX.md`](logs/INDEX.md)
 
-## The 4 custom tools
+## The 8 custom tools
 
 Defined once in [`extension/agent/tools.json`](extension/agent/tools.json) (name, description, JSON schema, return shape, example). Both the extension and the Python CLI build the system prompt from this file.
 
 | Tool | What it does | Arguments (schema) | Why the LLM can't do it alone |
 |---|---|---|---|
-| `search_arxiv` | Searches arXiv and returns real papers: id, title, first authors, date, short abstract | `query` (2-200 chars), `max_results` (1-10, default 5), `sort_by` (`relevance` \| `newest`) | It doesn't know recent papers |
-| `get_arxiv_paper` | Full details of one paper: all authors, dates, categories, full abstract, PDF link | `arxiv_id` (e.g. `1706.03762`; a link or `v2` also works) | It would guess or misremember details |
-| `days_between` | Exact days between two dates, or between a date and **today** | `start_date`, `end_date` (YYYY-MM-DD or `today`, default `today`) | It doesn't know today's date and is unreliable at date maths |
+| `search_arxiv` | Best-matching arXiv papers for a topic | `query`, `max_results` (1-10), `sort_by` (`relevance` \| `newest`) | It doesn't know recent papers |
+| `latest_papers` | **Newest** papers from the last N days, by preset area **or any topic** | `area` (`llm_agents` \| `llms` \| `data_science` \| `retail_ecommerce` \| `ml_general`) **or** `topic` (free text), `days_back` (1-30), `keywords`, `max_results` (1-20) | It has no idea what was published this week |
+| `get_arxiv_paper` | Full details of one paper: authors, dates, categories, abstract, PDF | `arxiv_id` | It would misremember details |
+| `get_citation_counts` | Citation and influential-citation counts from Semantic Scholar | `arxiv_ids` (1-20) | Citation counts change daily; it would invent them |
+| `read_page` | Reads a web page (e.g. a Medium post): title, text, and every arXiv paper it links to or mentions | `url` (`current_page` = the tab you opened Paper Scout from, or an https link) | It can't see web pages |
+| `skim_paper` | Validated summary card of a paper: the Paper Skim pipeline (JSON → schema → quotes grounded in the abstract, one retry with the errors) | `arxiv_id` | Structured output needs checking; this tool validates it |
+| `days_between` | Exact days between two dates, or a date and **today** | `start_date`, `end_date` (YYYY-MM-DD or `today`) | It doesn't know today's date |
 | `save_reading_list` | An action: saves papers to a named reading list, skipping duplicates | `list_name`, `papers`: 1-10 × {`arxiv_id`, `title`, `note`?} | It can't store anything |
 
-**Helpful errors:** a tool never crashes the loop. Bad arguments come back to the model as `{"error": ..., "hint": ...}`, for example:
+**Helpful errors:** a tool never crashes the loop. Problems come back to the model as `{"error": ..., "hint": ...}`, for example:
 
 ```json
-{"error": "start_date \"12-06-2017\" is not a valid date.",
- "hint": "Use YYYY-MM-DD, e.g. \"2017-06-12\", or \"today\". Copy dates from the \"published\" field of a paper."}
+{"error": "The site refused the request (HTTP 403); some sites, like Medium, block scripts.",
+ "hint": "Tell the user to open the page in Chrome, click the Paper Scout icon on that tab and ask about \"current_page\"."}
 ```
 
-Arguments are first checked against the tool's JSON schema (unknown tool, missing field, wrong type, out of range, extra keys); then the tool itself checks things like the arXiv id format, whether the paper exists, and network problems. The model reads the hint and fixes its call in the next step.
+Arguments are first checked against the tool's JSON schema (unknown tool, missing field, wrong type, out of range, extra keys); then each tool checks its own rules (arXiv id format, area *or* topic, valid dates, rate limits, network errors). The model reads the hint and fixes its next call.
+
+## Weekly digest (Chrome alarms + notifications)
+
+- Every search the agent makes (`latest_papers` or `search_arxiv`) is remembered as your **last topic**. You can also type a topic in the *Weekly digest* box.
+- A `chrome.alarms` alarm fires **every 7 days** in [`background.js`](extension/background.js). It asks arXiv for papers from the **last 7 days** on that topic and shows a **Chrome notification** ("6 new papers on llm agents in the last 7 days").
+- Clicking the notification opens Paper Scout on the digest list; **Ask the agent about these** hands the topic to the agent, which adds citation counts, picks the best three and saves them.
+- **Run now** does the same check immediately (for testing and for the demo).
 
 ## How the agent loop works
 
 ```
 history = [user query]
-repeat (max 10 steps):
+repeat (max 12 steps):
     reply = LLM(system prompt + the FULL history)        # every call carries all past steps
     reply not valid JSON / wrong shape -> send the errors back, loop
     {"reasoning", "answer"}            -> done
@@ -42,56 +55,66 @@ repeat (max 10 steps):
                                           append (LLM reply + tool result) to history, loop
 ```
 
-So call 1 gets the query; call 2 gets query + reply 1 + tool result 1; call 3 gets all of that + reply 2 + tool result 2; and so on. The panel shows how many messages each call sent ("sent the system prompt + 5 messages of history").
+So call 1 gets the query; call 2 gets query + reply 1 + tool result 1; and so on. The panel shows how many messages each call sent.
 
 ## Where the code is
 
 | What | Python CLI | Chrome extension |
 |---|---|---|
-| The agent loop | [`run_agent()`](python/agent.py#L141-L190) | [`runAgent()`](extension/lib/agent.js#L68-L115) |
+| The agent loop | [`run_agent()`](python/agent.py#L141-L191) | [`runAgent()`](extension/lib/agent.js#L68-L115) |
 | Check each LLM reply (JSON, reasoning, tool call or answer) | [`parse_agent_reply()`](python/agent.py#L83-L105) | [`parseAgentReply()`](extension/lib/agent.js#L31-L46) |
 | Validate arguments, run the tool, turn errors into error + hint | [`run_tool()`](python/agent.py#L115-L133) | [`runTool()`](extension/lib/agent.js#L52-L64) |
 | System prompt built from the tool schemas | [`tools_block()`](python/agent.py#L62-L79) + [`system_prompt.txt`](extension/agent/system_prompt.txt) | [`toolsBlock()`](extension/lib/agent.js#L18-L28) |
-| `search_arxiv` | [tools.py](python/tools.py#L110-L132) | [tools.js](extension/lib/tools.js#L92-L106) |
-| `get_arxiv_paper` | [tools.py](python/tools.py#L136-L145) | [tools.js](extension/lib/tools.js#L109-L115) |
-| `days_between` | [tools.py](python/tools.py#L149-L167) | [tools.js](extension/lib/tools.js#L118-L123) |
-| `save_reading_list` | [tools.py](python/tools.py#L171-L202) | [tools.js](extension/lib/tools.js#L126-L146) |
+| `search_arxiv` | [tools.py](python/tools.py#L147-L170) | [tools.js](extension/lib/tools.js#L142-L157) |
+| `latest_papers` (areas, topic, date window) | [tools.py](python/tools.py#L173-L225) | [tools.js](extension/lib/tools.js#L159-L179) |
+| `get_arxiv_paper` | [tools.py](python/tools.py#L228-L238) | [tools.js](extension/lib/tools.js#L181-L188) |
+| `get_citation_counts` | [tools.py](python/tools.py#L241-L272) | [tools.js](extension/lib/tools.js#L190-L208) |
+| `read_page` | [tools.py](python/tools.py#L275-L332) | [tools.js](extension/lib/tools.js#L210-L226) + `readTab()` in [`panel.js`](extension/panel.js) |
+| `skim_paper` → Paper Skim validation + retry | [tools.py](python/tools.py#L335-L344) + [`skim.py`](python/skim.py) | [tools.js](extension/lib/tools.js#L228-L235) + [`skim.js`](extension/lib/skim.js) |
+| `days_between` | [tools.py](python/tools.py#L347-L366) | [tools.js](extension/lib/tools.js#L237-L243) |
+| `save_reading_list` | [tools.py](python/tools.py#L369-L401) | [tools.js](extension/lib/tools.js#L245-L266) |
+| Weekly alarm + notification | | [`background.js`](extension/background.js) |
 | Gemini streaming + retries on 503/429/timeouts | [`llm.py`](python/llm.py) | [`gemini.js`](extension/lib/gemini.js) |
-| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L198-L269) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
+| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L199-L270) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
 
-Both versions send the model the identical system prompt (checked by a test).
+Both versions send the model the identical system prompt and build identical arXiv queries (checked by tests).
 
 ## Examples and the tools the agent used
 
-The four built-in examples (in [`extension/agent/examples.json`](extension/agent/examples.json)) each need several tool calls. The exact sequence for every real run is in [`logs/INDEX.md`](logs/INDEX.md), with a full log per run.
+The built-in examples are in [`extension/agent/examples.json`](extension/agent/examples.json). The exact tool sequence of every real run is in [`logs/INDEX.md`](logs/INDEX.md), with a full log per run.
 
-| # | Query (short) | Tools the agent used (real run, in order of first use) | LLM calls |
-|---|---|---|---:|
-| 1 | 3 newest papers on speculative decoding, days since each was published, save to a reading list | `search_arxiv` → `days_between` → `save_reading_list` (all 3 papers had the same date, so one `days_between` call was enough) | 4 |
-| 2 | Which is older, 1706.03762 or 1810.04805, by how many days, and how many years ago was the older one published | `get_arxiv_paper` ×2 → `days_between` ×2 | 5 |
-| 3 | Most relevant RAG paper, 3-bullet summary, save it with a note | `search_arxiv` → `get_arxiv_paper` → `save_reading_list` | 4 |
-| 4 | Title and age of "1706.3762" (a wrong id) | `get_arxiv_paper` ×2, `search_arxiv` ×3, `days_between` (recovers from the bad id instead of guessing) | 7 |
-
-All four runs answered; full logs are linked from [`logs/INDEX.md`](logs/INDEX.md).
+| # | Query (short) | Tools the agent used |
+|---|---|---|
+| 1 | What's new this week in LLM agents, top 5 with one line each, save them | `latest_papers` → `save_reading_list` |
+| 2 | New papers on AI in retail / e-commerce (last 14 days), age of each, save the best 3 | `latest_papers` → `days_between` → `save_reading_list` |
+| 3 | Most relevant RAG papers ranked by citations | `search_arxiv` → `get_citation_counts` |
+| 4 | Which is more cited, Transformer or BERT, and how many days apart | `get_citation_counts` → `get_arxiv_paper` / `days_between` |
+| 5 | Validated summary card of the RAG paper + its citation count | `skim_paper` → `get_citation_counts` |
+| 6 | Blog post → the arXiv papers it cites → citations → save the top 3 | `read_page` → `get_citation_counts` → `save_reading_list` |
+| 7 | Title and age of "1706.3762" (a wrong id) | `get_arxiv_paper` (error + hint) → `search_arxiv` → `days_between` |
+| Extension | "Read the page I came from…" on a Medium post | `read_page("current_page")` → `get_citation_counts` → `save_reading_list` |
 
 ## Run it
 
 **1. API key (never committed).** Copy `extension/.env.example` to `extension/.env` and put your free Gemini key after `GEMINI_API_KEY=`. `.gitignore` excludes every `.env`.
 
-**2. Chrome extension.** Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose the `extension` folder. Click the Paper Scout icon: the agent opens in a tab. Pick an example or type a question. If you click the icon while on an arXiv paper page, you get an extra example about that paper.
+**2. Chrome extension.** Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose the `extension` folder. Click the Paper Scout icon: the agent opens in a tab.
+- Click the icon **while on a Medium post or any blog** to ask about that page.
+- Click it on an arXiv paper page to get an example about that paper.
+- The *Weekly digest* box shows the topic, the next check and the last results; **Run now** tests it.
 
-**3. Python CLI** (standard library only, nothing to install):
+**3. Python CLI** (standard library only; on Windows, `pip install truststore` if arXiv gives a certificate error):
 
 ```bash
-python python/agent.py --example 1          # run example 1 (1-4)
-python python/agent.py "Find 2 recent papers on mixture of experts and tell me how old each is"
+python python/agent.py --example 1          # run a built-in example (1-7)
+python python/agent.py "What's new in the last 7 days on dynamic pricing? Get citation counts and save the top 3"
 python python/agent.py --index              # rebuild logs/INDEX.md
 python python/agent.py --show-prompt        # print the system prompt the model gets
 ```
 
-Every CLI run saves `logs/<time>_<query>.md` (reasoning chain, final answer and the full conversation the model saw) plus a `.json`, and updates `logs/INDEX.md`. Logs downloaded from the extension can go into `logs/` too; then run `--index`.
+Every CLI run saves `logs/<time>_<query>.md` (reasoning chain, final answer and the full conversation the model saw) plus a `.json`, and updates `logs/INDEX.md`.
 
-**4. Tests** (offline: a scripted fake LLM and a sample arXiv feed):
+**4. Tests** (offline: a scripted fake LLM, a sample arXiv feed, a sample blog page and fake citation data):
 
 ```bash
 python python/test_agent.py
@@ -102,21 +125,26 @@ node --no-warnings tests/extension.test.mjs
 
 ```
 extension/
-  manifest.json, background.js     MV3; the icon opens the agent tab
-  panel.html, panel.js, style.css   the UI: query, live steps, final answer, reading lists, logs
-  agent/tools.json                  the 4 tool schemas (shared with Python)
+  manifest.json                     MV3: activeTab, scripting, storage, alarms, notifications
+  background.js                     opens the agent tab; weekly alarm + notification
+  panel.html, panel.js, style.css   the UI: query, live steps, answer, reading lists, weekly digest, logs
+  agent/tools.json                  the 8 tool schemas (shared with Python)
   agent/system_prompt.txt           the agent's instructions (shared with Python)
   agent/examples.json               example queries (shared with Python)
+  agent/paper_skim.schema.json      the Paper Skim card schema used by skim_paper
   lib/agent.js                      agent loop, reply checks, run_tool, log markdown
-  lib/tools.js                      the 4 tools
+  lib/tools.js                      the 8 tools
+  lib/skim.js                       Paper Skim validation + retry
   lib/gemini.js, env.js, validate.js
 python/
   agent.py                          agent loop + CLI + logs
-  tools.py                          the 4 tools
+  tools.py                          the 8 tools
+  skim.py                           Paper Skim validation + retry
   llm.py, validate.py
   test_agent.py
 tests/extension.test.mjs
 logs/                               real agent runs (markdown + JSON) and INDEX.md
+outputs/                            reading lists saved by the CLI
 ```
 
-Model: `gemini-3.5-flash-lite` on the free tier (switchable in the panel or with `--model`).
+Model: `gemini-3.5-flash-lite` on the free tier (switchable in the panel or with `--model`). Citation data: Semantic Scholar's free API.

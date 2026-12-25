@@ -2,16 +2,28 @@
   "description": "Example queries shown in the extension and runnable with: python python/agent.py --example N",
   "examples": [
     {
-      "label": "Newest papers + exact age + save",
-      "query": "Find the 3 newest arXiv papers about speculative decoding, tell me exactly how many days ago each one was published, and save all three to a reading list called 'Speculative decoding'."
+      "label": "What's new in LLM agents (weekly)",
+      "query": "What's new this week in LLM agents? Pick the 5 most interesting papers, say in one line why each matters, and save them to a reading list called 'Agents - this week'."
     },
     {
-      "label": "Which paper is older? (date maths)",
-      "query": "Which paper is older, 'Attention Is All You Need' (arXiv 1706.03762) or BERT (arXiv 1810.04805), and by how many days? Also tell me how many years ago the older one was published."
+      "label": "New retail / e-commerce AI papers",
+      "query": "Find new papers from the last 14 days on AI in retail or e-commerce. Tell me exactly how many days old each one is, and save the 3 most relevant to a reading list called 'Retail AI'."
     },
     {
-      "label": "Find, summarise and save",
-      "query": "Find the most relevant arXiv paper on retrieval-augmented generation, summarise its abstract in 3 short bullet points, and add it to my 'RAG' reading list with a one-line note."
+      "label": "Any topic + citation ranking",
+      "query": "Search for the most relevant papers on retrieval-augmented generation, get their citation counts, and rank them from most to least cited."
+    },
+    {
+      "label": "Which paper is more cited?",
+      "query": "Which is more cited, 'Attention Is All You Need' (arXiv 1706.03762) or BERT (arXiv 1810.04805), and how many days apart were they published?"
+    },
+    {
+      "label": "Validated summary card (Paper Skim)",
+      "query": "Make a validated summary card for arXiv paper 2005.11401 (the original RAG paper) and tell me how many times it has been cited."
+    },
+    {
+      "label": "Blog post -> arXiv papers",
+      "query": "Read this blog post: https://lilianweng.github.io/posts/2023-06-23-agent/ - find the arXiv papers it cites, get citation counts for the first 8, and save the 3 most cited to a reading list called 'Agent blog picks'."
     },
     {
       "label": "Recover from a bad arXiv id",

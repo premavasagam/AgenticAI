@@ -26,5 +26,77 @@
       "note": "Introduces patch-level autoregressive retrieval augmentation for image generation.",
       "saved_at": "2026-12-25T17:27:26"
     }
+  ],
+  "Agents - this week": [
+    {
+      "arxiv_id": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "note": "Explores recursive self-improvement for agent harnesses.",
+      "saved_at": "2026-12-25T18:28:23"
+    },
+    {
+      "arxiv_id": "2612.41437",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "note": "Scales reinforcement learning for robot-use agents across simulators.",
+      "saved_at": "2026-12-25T18:28:23"
+    },
+    {
+      "arxiv_id": "2612.41435",
+      "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "note": "Multi-agent system for sustained long-term research.",
+      "saved_at": "2026-12-25T18:28:23"
+    },
+    {
+      "arxiv_id": "2612.41408",
+      "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+      "note": "Answers a question of Simon Thomas regarding finite groups.",
+      "saved_at": "2026-12-25T18:28:23"
+    },
+    {
+      "arxiv_id": "2612.41406",
+      "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+      "note": "Examines memory storage and guarantees for LLM coding agents.",
+      "saved_at": "2026-12-25T18:28:23"
+    }
+  ],
+  "Retail AI": [
+    {
+      "arxiv_id": "2612.41137",
+      "title": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+      "note": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+      "saved_at": "2026-12-25T18:28:41"
+    },
+    {
+      "arxiv_id": "2612.40880",
+      "title": "SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback",
+      "note": "SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback",
+      "saved_at": "2026-12-25T18:28:41"
+    },
+    {
+      "arxiv_id": "2612.40566",
+      "title": "Generalizable Generative Recommendation with Relationship-Aware Code Indices",
+      "note": "Generalizable Generative Recommendation with Relationship-Aware Code Indices",
+      "saved_at": "2026-12-25T18:28:41"
+    }
+  ],
+  "Agent blog picks": [
+    {
+      "arxiv_id": "2201.11903",
+      "title": "Chain of Thought Prompting Elicits Reasoning in Large Language Models",
+      "note": "Most cited paper in the list regarding reasoning.",
+      "saved_at": "2026-12-25T18:29:41"
+    },
+    {
+      "arxiv_id": "2303.11366",
+      "title": "Reflexion: language agents with verbal reinforcement learning",
+      "note": "Highly cited paper on language agents and self-reflection.",
+      "saved_at": "2026-12-25T18:29:41"
+    },
+    {
+      "arxiv_id": "2305.10601",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "note": "Extends CoT for deliberate problem solving.",
+      "saved_at": "2026-12-25T18:29:41"
+    }
   ]
 }

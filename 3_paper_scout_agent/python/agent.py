@@ -3,7 +3,7 @@
 The agent loop (same pattern as the class demo 10_full_agent.py):
 
     history = [user query]
-    repeat (max 10 steps):
+    repeat (max 12 steps):
         reply = LLM(system prompt + the FULL history)            <- every call carries all past steps
         if reply is not valid JSON in the required shape -> tell the model what is wrong, loop
         if reply has "answer"                            -> done
@@ -41,7 +41,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 AGENT_DIR = llm.EXT / "agent"
 LOG_DIR = llm.ROOT / "logs"
-MAX_STEPS = 10
+MAX_STEPS = 12
 
 EXAMPLES = [e["query"] for e in json.loads((AGENT_DIR / "examples.json").read_text(encoding="utf-8"))["examples"]]
 
@@ -141,6 +141,7 @@ def tool_result_message(name: str, args: dict, result: dict) -> str:
 def run_agent(query: str, *, model: str = llm.DEFAULT_MODEL, max_steps: int = MAX_STEPS,
               call_llm: Callable | None = None, on_event: Callable[[dict], None] | None = None) -> dict:
     emit = on_event or (lambda e: None)
+    tools.CONTEXT["model"] = model  # skim_paper uses the same model
     call_llm = call_llm or (lambda history, on_text, on_busy: llm.stream_generate(
         model, SYSTEM_PROMPT, history, on_text=on_text, on_busy=on_busy))
     history = [{"role": "user", "text": f"USER QUERY: {query}"}]

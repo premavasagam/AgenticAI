@@ -53,6 +53,8 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.urls = []
         self._get, self._today, self._lists = tools.http_get, tools.today, tools.READING_LISTS
+        self._fetch, self._call = tools.web_fetch, tools.CONTEXT["call_llm"]
+        tools._last_s2_call = 0.0
         tools.today = lambda: date(2026, 12, 25)
         self.tmp = tempfile.TemporaryDirectory()
         tools.READING_LISTS = Path(self.tmp.name) / "outputs" / "reading_lists.json"
@@ -66,6 +68,7 @@ class Base(unittest.TestCase):
 
     def tearDown(self):
         tools.http_get, tools.today, tools.READING_LISTS = self._get, self._today, self._lists
+        tools.web_fetch, tools.CONTEXT["call_llm"] = self._fetch, self._call
         self.tmp.cleanup()
 
 
@@ -75,7 +78,7 @@ class Prompt(unittest.TestCase):
             self.assertIn(f". {t['name']}\n", agent.SYSTEM_PROMPT)
             self.assertIn(agent._compact(t["parameters"]), agent.SYSTEM_PROMPT)
         self.assertNotIn("{{", agent.SYSTEM_PROMPT)
-        self.assertEqual(len(agent.TOOL_SPECS), 4)
+        self.assertEqual(len(agent.TOOL_SPECS), 8)
 
 
 class Replies(unittest.TestCase):
@@ -155,6 +158,88 @@ class Tools(Base):
         self.assertIn("(1810.04805) - encoder", md)
         with self.assertRaises(tools.ToolError):
             tools.save_reading_list("X", [{"arxiv_id": "not-an-id", "title": "Nope"}])
+
+
+BLOG = """<html><head><title>LLM Powered Agents | Blog</title><script>var x = "arxiv.org/abs/9999.99999";</script></head>
+<body><h1>Agents</h1><p>ReAct (<a href="https://arxiv.org/abs/2210.03629">Yao et al.</a>) and Reflexion, see arXiv:2303.11366.</p>
+<p>Also <a href="https://arxiv.org/pdf/2210.03629v3">the PDF</a>.</p></body></html>"""
+GOOD_CARD = {"title": "Attention Is All You Need", "tldr": "Introduces the Transformer, built only on attention, no recurrence.",
+             "problem": "Sequence models rely on recurrence.", "method": "Attention-only encoder-decoder.",
+             "key_results": [{"claim": "Recurrent models dominate", "evidence_quote": "The dominant sequence transduction models are based on complex recurrent"}],
+             "limitations": [], "difficulty": "advanced", "read_time_min": 30, "tags": ["transformers"]}
+
+
+class NewTools(Base):
+    def test_latest_papers_area_and_topic(self):
+        r = tools.latest_papers(area="retail_ecommerce", keywords="forecasting")
+        self.assertEqual((r["area"], r["from_date"], r["to_date"]), ("retail_ecommerce", "2026-12-18", "2026-12-25"))
+        self.assertIn("sortBy=submittedDate", self.urls[0])
+        self.assertIn("cat%3Acs.IR", self.urls[0])
+        self.assertIn("submittedDate%3A%5B202612180000+TO+202612252359%5D", self.urls[0])
+        r = tools.latest_papers(topic="graph neural networks", days_back=10)
+        self.assertEqual(r["topic"], "graph neural networks")
+        self.assertIn("all%3Agraph+AND+all%3Aneural+AND+all%3Anetworks", self.urls[1])
+        with self.assertRaises(tools.ToolError) as c:
+            tools.latest_papers()
+        self.assertIn('{"area": "llm_agents"}', c.exception.hint)
+        with self.assertRaises(tools.ToolError):
+            tools.latest_papers(area="llms", topic="rag")
+        self.feed(EMPTY)
+        with self.assertRaises(tools.ToolError) as c:
+            tools.latest_papers(area="llms", days_back=1)
+        self.assertIn("weekends", c.exception.hint)
+
+    def test_latest_query_matches_the_extension(self):
+        q = tools.latest_query(date(2026, 12, 18), date(2026, 12, 25), "retail_ecommerce", "", "demand forecasting")
+        self.assertTrue(q.startswith("(cat:cs.IR OR cat:cs.LG"))
+        self.assertTrue(q.endswith("AND all:demand AND all:forecasting AND submittedDate:[202612180000 TO 202612252359]"))
+
+    def test_citation_counts(self):
+        sent = []
+        def fetch(url, data=None, headers=None):
+            sent.append(json.loads(data))
+            return 200, json.dumps([{"title": "Attention Is All You Need", "year": 2017, "citationCount": 150000, "influentialCitationCount": 15000, "venue": "NeurIPS"}, None])
+        tools.web_fetch = fetch
+        r = tools.get_citation_counts(["1706.03762v7", "2612.40677"])
+        self.assertEqual(sent[0], {"ids": ["ARXIV:1706.03762", "ARXIV:2612.40677"]})
+        self.assertEqual((r["papers"][0]["citation_count"], r["papers"][1]["found"]), (150000, False))
+        tools.web_fetch = lambda *a, **k: (429, "")
+        with self.assertRaises(tools.ToolError) as c:
+            tools.get_citation_counts(["1706.03762"])
+        self.assertIn("without citation counts", c.exception.hint)
+        with self.assertRaises(tools.ToolError):
+            tools.get_citation_counts(["attention"])
+
+    def test_read_page_finds_arxiv_links_and_mentions(self):
+        tools.web_fetch = lambda url, data=None, headers=None: (200, BLOG)
+        r = tools.read_page("https://example.com/agents")
+        self.assertEqual(r["title"], "LLM Powered Agents | Blog")
+        self.assertEqual(r["arxiv_ids"], ["2210.03629", "2303.11366"])  # links first, then text; script ignored
+        self.assertNotIn("var x", r["text"])
+        tools.web_fetch = lambda *a, **k: (403, "")
+        with self.assertRaises(tools.ToolError) as c:
+            tools.read_page("https://medium.com/x")
+        self.assertIn("current_page", c.exception.hint)
+        with self.assertRaises(tools.ToolError) as c:
+            tools.read_page("current_page")
+        self.assertIn("https://", c.exception.hint)
+
+    def test_skim_paper_validates_and_retries_once(self):
+        bad = dict(GOOD_CARD, key_results=[{"claim": "x is great", "evidence_quote": "this sentence is not in the abstract at all"}])
+        replies = [json.dumps(bad), json.dumps(GOOD_CARD)]
+        seen = []
+        def call(system, messages):
+            seen.append(len(messages))
+            return replies.pop(0)
+        tools.CONTEXT["call_llm"] = call
+        r = tools.skim_paper("1706.03762")
+        self.assertEqual((r["validation"]["attempts"], r["card"]["difficulty"]), (2, "advanced"))
+        self.assertIn("[grounding]", r["validation"]["first_try_errors"][0])
+        self.assertEqual(seen, [1, 3])  # the retry carried the bad reply + the errors
+        tools.CONTEXT["call_llm"] = lambda s, m: "not json"
+        with self.assertRaises(tools.ToolError) as c:
+            tools.skim_paper("1706.03762")
+        self.assertIn("failed validation twice", str(c.exception))
 
 
 class Loop(Base):

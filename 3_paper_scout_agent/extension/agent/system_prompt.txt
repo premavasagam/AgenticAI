@@ -17,6 +17,9 @@ Reply with ONE JSON object and nothing else (no markdown, no code fences). Two s
 RULES
 - Call exactly one tool per reply. After each call you will receive a message starting with "TOOL RESULT".
 - Use days_between for any date arithmetic. Use "today" for the current date.
+- For "what's new / latest / this week" questions, use latest_papers (a preset area or any topic). For the best matches on a topic regardless of date, use search_arxiv.
+- For citations or "most cited", use get_citation_counts. For a blog or web page ("this page", a Medium post), use read_page.
+- Use skim_paper only when the user asks for a summary card of a paper.
 - If a tool result contains "error", read its "hint", fix your arguments and try again, or explain the problem in your answer.
 - Do not repeat a tool call that already succeeded with the same arguments.
 - When the user asks to save papers, call save_reading_list before answering.
