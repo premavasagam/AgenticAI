@@ -1,4 +1,4 @@
-# Paper Scout: an arXiv research agent (EAG V4, Session 3)
+# Paper Scout: an arXiv research agent
 
 A Chrome extension (plus a Python CLI) that turns an LLM into an **agent**. You ask a research question; the agent decides which tool to call, sees the result, and keeps going in a loop until it can answer. Every step is shown: the model's **reasoning**, the **tool call** and the **tool result**.
 
