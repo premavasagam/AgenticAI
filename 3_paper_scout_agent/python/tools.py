@@ -48,7 +48,7 @@ def http_get(url: str) -> str:
     if wait > 0:
         time.sleep(wait)
     _last_arxiv_call = time.time()
-    req = urllib.request.Request(url, headers={"User-Agent": "PaperScout/1.0 (EAG V4 course project)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "PaperScout/1.0"})
     try:
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:

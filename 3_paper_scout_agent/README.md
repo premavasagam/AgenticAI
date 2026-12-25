@@ -2,7 +2,7 @@
 
 A Chrome extension (plus a Python CLI) that turns an LLM into an **agent**. You ask a research question; the agent decides which tool to call, sees the result, and keeps going in a loop until it can answer. Every step is shown: the model's **reasoning**, the **tool call** and the **tool result**.
 
-Built on Session 2 (Paper Skim): the same Gemini streaming client, JSON replies and schema validation, now used for tool calls.
+Built on Paper Skim, my earlier extension: the same Gemini streaming client, JSON replies and schema validation, now used for tool calls.
 
 **Why an agent is needed here:** an LLM alone cannot know recent arXiv papers, exact paper details or today's date, and it guesses at date maths. Paper Scout gets those from tools, so nothing in the answer is invented.
 

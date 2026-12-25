@@ -1,6 +1,6 @@
 """Gemini client for Paper Scout: reads the key from extension/.env and streams replies.
 
-Carried over from Session 2 (Paper Skim): server-sent-event streaming, JSON mode, and automatic
+Carried over from Paper Skim: server-sent-event streaming, JSON mode, and automatic
 waits on temporary server errors (503 "high demand", 429 rate limit, timeouts).
 Standard library only, so there is nothing to pip install.
 """

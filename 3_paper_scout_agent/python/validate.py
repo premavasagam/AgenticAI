@@ -1,6 +1,6 @@
 """JSON helpers for Paper Scout: parse the LLM's reply and validate tool arguments against each tool's schema.
 
-validate() is the same small JSON-Schema validator as in Session 2 (Paper Skim); extension/lib/validate.js
+validate() is the same small JSON-Schema validator as in Paper Skim; extension/lib/validate.js
 mirrors it, so the Python CLI and the extension give the model exactly the same error messages.
 """
 from __future__ import annotations

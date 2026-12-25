@@ -1,4 +1,4 @@
-"""Paper Scout: an arXiv research agent (EAG V4, Session 3).
+"""Paper Scout: an arXiv research agent.
 
 The agent loop (same pattern as the class demo 10_full_agent.py):
 

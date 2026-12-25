@@ -1,5 +1,5 @@
 // Streaming Gemini client (server-sent events). Mirrors python/llm.py.
-// Carried over from Session 2 (Paper Skim): JSON mode, and automatic waits on 503 / 429 / network errors.
+// Carried over from Paper Skim: JSON mode, and automatic waits on 503 / 429 / network errors.
 
 export class ApiError extends Error {
   constructor(status, message) { super(`API error ${status}: ${message}`); this.status = status; }
