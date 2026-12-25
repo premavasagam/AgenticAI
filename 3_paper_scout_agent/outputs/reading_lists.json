@@ -1,0 +1,30 @@
+{
+  "Speculative decoding": [
+    {
+      "arxiv_id": "2612.40677",
+      "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+      "note": "",
+      "saved_at": "2026-12-25T17:26:00"
+    },
+    {
+      "arxiv_id": "2612.40521",
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "note": "",
+      "saved_at": "2026-12-25T17:26:00"
+    },
+    {
+      "arxiv_id": "2612.40371",
+      "title": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks",
+      "note": "",
+      "saved_at": "2026-12-25T17:26:00"
+    }
+  ],
+  "RAG": [
+    {
+      "arxiv_id": "2506.06962",
+      "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+      "note": "Introduces patch-level autoregressive retrieval augmentation for image generation.",
+      "saved_at": "2026-12-25T17:27:26"
+    }
+  ]
+}

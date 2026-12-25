@@ -1,0 +1,162 @@
+{
+  "description": "The 4 custom tools of the Paper Scout agent. Shared by the Chrome extension (lib/tools.js) and the Python CLI (python/tools.py). Each tool has a name, a description, a JSON schema for its arguments, what it returns, and an example call. The system prompt is built from this file.",
+  "tools": [
+    {
+      "name": "search_arxiv",
+      "description": "Search arXiv for research papers. Returns real papers with their arXiv id, title, first authors, published date and a short abstract. Use it to find papers on a topic. You cannot know recent papers yourself, so always search instead of guessing.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 200,
+            "description": "Topic keywords, e.g. \"speculative decoding\"."
+          },
+          "max_results": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "How many papers to return (1-10)."
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "relevance",
+              "newest"
+            ],
+            "default": "relevance",
+            "description": "\"newest\" for the latest papers, \"relevance\" for the best matches."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "returns": "{\"query\", \"sort_by\", \"count\", \"papers\": [{\"arxiv_id\", \"title\", \"authors\", \"published\" (YYYY-MM-DD), \"summary\", \"url\"}]}",
+      "example": {
+        "query": "speculative decoding",
+        "max_results": 3,
+        "sort_by": "newest"
+      }
+    },
+    {
+      "name": "get_arxiv_paper",
+      "description": "Get the full details of one arXiv paper by its id: title, all authors, published and updated dates, categories, the full abstract and the PDF link.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "arxiv_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 60,
+            "description": "An arXiv id like \"1706.03762\" (a version suffix like v2 or a full arxiv.org link also works)."
+          }
+        },
+        "required": [
+          "arxiv_id"
+        ],
+        "additionalProperties": false
+      },
+      "returns": "{\"arxiv_id\", \"title\", \"authors\", \"published\", \"updated\", \"primary_category\", \"categories\", \"abstract\", \"url\", \"pdf\"}",
+      "example": {
+        "arxiv_id": "1706.03762"
+      }
+    },
+    {
+      "name": "days_between",
+      "description": "Exact number of days between two dates. Use it for ANY date arithmetic (how old is a paper, which is older, how far apart). Use end_date \"today\" for the real current date, which you do not know.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 25,
+            "description": "A date as YYYY-MM-DD, or \"today\"."
+          },
+          "end_date": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 25,
+            "default": "today",
+            "description": "A date as YYYY-MM-DD, or \"today\" (default)."
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "additionalProperties": false
+      },
+      "returns": "{\"start_date\", \"end_date\", \"days\" (end minus start; negative if end is earlier), \"weeks\", \"years\"}",
+      "example": {
+        "start_date": "2017-06-12",
+        "end_date": "today"
+      }
+    },
+    {
+      "name": "save_reading_list",
+      "description": "Save papers to the user's named reading list (an action: it really stores them). Only save papers whose arxiv_id and title came from a tool result. Saving to an existing list adds the papers and skips duplicates.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "list_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Name of the reading list, e.g. \"Speculative decoding\"."
+          },
+          "papers": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 10,
+            "description": "The papers to save.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "arxiv_id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 60
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 300
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "description": "Optional one-line note, e.g. why it is worth reading."
+                }
+              },
+              "required": [
+                "arxiv_id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "list_name",
+          "papers"
+        ],
+        "additionalProperties": false
+      },
+      "returns": "{\"list_name\", \"added\", \"skipped_duplicates\", \"total_in_list\", \"saved_to\"}",
+      "example": {
+        "list_name": "Speculative decoding",
+        "papers": [
+          {
+            "arxiv_id": "2211.17192",
+            "title": "Fast Inference from Transformers via Speculative Decoding",
+            "note": "The original paper."
+          }
+        ]
+      }
+    }
+  ]
+}

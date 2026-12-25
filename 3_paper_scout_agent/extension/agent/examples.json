@@ -1,0 +1,21 @@
+{
+  "description": "Example queries shown in the extension and runnable with: python python/agent.py --example N",
+  "examples": [
+    {
+      "label": "Newest papers + exact age + save",
+      "query": "Find the 3 newest arXiv papers about speculative decoding, tell me exactly how many days ago each one was published, and save all three to a reading list called 'Speculative decoding'."
+    },
+    {
+      "label": "Which paper is older? (date maths)",
+      "query": "Which paper is older, 'Attention Is All You Need' (arXiv 1706.03762) or BERT (arXiv 1810.04805), and by how many days? Also tell me how many years ago the older one was published."
+    },
+    {
+      "label": "Find, summarise and save",
+      "query": "Find the most relevant arXiv paper on retrieval-augmented generation, summarise its abstract in 3 short bullet points, and add it to my 'RAG' reading list with a one-line note."
+    },
+    {
+      "label": "Recover from a bad arXiv id",
+      "query": "What is the title of arXiv paper 1706.3762, and how many days old is it? I think it is the Transformer paper."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Scout · arXiv research agent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div>
+      <h1>Paper Scout</h1>
+      <div class="muted small">An agent that calls tools in a loop until it can answer. Every step is shown below.</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="pill">agent · 4 tools · Gemini</span>
+  </header>
+
+  <main class="layout">
+    <aside class="side">
+      <section class="card pad">
+        <label class="lbl" for="query">Ask the agent</label>
+        <textarea id="query" rows="5" placeholder="e.g. Find the 3 newest papers on speculative decoding, tell me how many days ago each came out, and save them to a reading list."></textarea>
+        <div class="row gap">
+          <button id="run" class="primary">Run agent</button>
+          <button id="stop" class="hidden">Stop after this step</button>
+          <span class="spacer"></span>
+          <span class="muted small">Ctrl+Enter</span>
+        </div>
+        <label class="lbl">Try an example</label>
+        <div id="examples" class="chips"></div>
+        <label class="lbl" for="model">Model</label>
+        <select id="model">
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (default)</option>
+          <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash-Lite preview</option>
+          <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+        </select>
+        <div id="keyStatus" class="small keystatus"></div>
+        <div id="keyBox" class="hidden">
+          <input id="keyInput" type="password" placeholder="Paste a Gemini API key (or use extension/.env)">
+          <button id="saveKey">Save key in this browser</button>
+        </div>
+      </section>
+
+      <section class="card pad">
+        <h3>The agent's tools</h3>
+        <div class="muted small">Custom functions it can call. Arguments are checked against each tool's JSON schema.</div>
+        <div id="toolList" class="toollist"></div>
+      </section>
+
+      <section class="card pad">
+        <div class="row"><h3>Reading lists</h3><span class="spacer"></span><span class="muted small">saved by the agent</span></div>
+        <div id="lists" class="lists"><div class="muted small">Nothing saved yet.</div></div>
+      </section>
+    </aside>
+
+    <section class="main">
+      <div id="stats" class="stats card">
+        <div><b id="sStep">–</b><span>step</span></div>
+        <div><b id="sCalls">0</b><span>LLM calls</span></div>
+        <div><b id="sTools">0</b><span>tool calls</span></div>
+        <div><b id="sHist">0</b><span>messages in history</span></div>
+        <div><b id="sTokens">0</b><span>tokens in / out</span></div>
+        <div><b id="sTime">0.0s</b><span>elapsed</span></div>
+      </div>
+
+      <div id="status" class="banner hidden"></div>
+
+      <div id="empty" class="card pad empty">
+        <h2>How it works</h2>
+        <ol>
+          <li>Your question goes to the LLM together with the list of tools.</li>
+          <li>The LLM replies with JSON: its <b>reasoning</b> plus a <b>tool call</b>, or a final <b>answer</b>.</li>
+          <li>The extension checks the reply, runs the tool and appends the result to the conversation.</li>
+          <li>The <b>whole conversation</b> goes back to the LLM for the next step, until it answers.</li>
+        </ol>
+        <div class="muted small">Pick an example on the left to see it work.</div>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
+
+      <div id="answerCard" class="card pad answer hidden">
+        <div class="row"><h3>Final answer</h3><span class="spacer"></span><span id="answerMeta" class="muted small"></span></div>
+        <div id="answer" class="answertext"></div>
+      </div>
+
+      <div id="logBar" class="row gap hidden">
+        <button id="dlMd">Download log (.md)</button>
+        <button id="dlJson">Download log (.json)</button>
+        <button id="copyLog">Copy log</button>
+        <span id="logNote" class="muted small"></span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

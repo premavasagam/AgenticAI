@@ -1,0 +1,198 @@
+{
+ "query": "Find the 3 newest arXiv papers about speculative decoding, tell me exactly how many days ago each one was published, and save all three to a reading list called 'Speculative decoding'.",
+ "model": "gemini-3.5-flash-lite",
+ "started": "2026-12-25T17:25:49",
+ "status": "answered",
+ "answer": "Here are the 3 newest arXiv papers about speculative decoding, published 1 day ago: 1. TorchSpec: A Framework for Disaggregated Speculative Decode Training (2612.40677) 2. PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs (2612.40521) 3. Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks (2612.40371). All three papers have been successfully saved to your reading list 'Speculative decoding'.",
+ "steps": [
+  {
+   "step": 1,
+   "raw": "{\"reasoning\": \"I need to search for the 3 newest papers about speculative decoding on arXiv.\", \"tool_name\": \"search_arxiv\", \"tool_arguments\": {\"query\": \"speculative decoding\", \"max_results\": 3, \"sort_by\": \"newest\"}}",
+   "usage": {
+    "input": 1433,
+    "output": 61
+   },
+   "ttft_s": 4.446,
+   "total_s": 4.643,
+   "reasoning": "I need to search for the 3 newest papers about speculative decoding on arXiv.",
+   "kind": "tool",
+   "tool": "search_arxiv",
+   "args": {
+    "query": "speculative decoding",
+    "max_results": 3,
+    "sort_by": "newest"
+   },
+   "result": {
+    "query": "speculative decoding",
+    "sort_by": "newest",
+    "count": 3,
+    "papers": [
+     {
+      "arxiv_id": "2612.40677",
+      "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+      "authors": [
+       "Yubo Wang",
+       "Yinghui Liu",
+       "Qingyang Wu",
+       "+2 more"
+      ],
+      "published": "2026-12-24",
+      "summary": "Speculative decoding is a standard technique for accelerating inference of frontier large language models. Popular draft training algorithms, such as EAGLE-3 and DFlash, require target hidden states for every token and therefore a forward pass through a model with billions to trillions of parameters...",
+      "url": "https://arxiv.org/abs/2612.40677"
+     },
+     {
+      "arxiv_id": "2612.40521",
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "authors": [
+       "Ahmet Emin Yetkin",
+       "Huang Zijun",
+       "Li Jinxi"
+      ],
+      "published": "2026-12-24",
+      "summary": "Draft-tree speculative decoding boosts token acceptance over linear chains, yet rarely speeds up modern hybrid-attention LLMs running inside static accelerator graphs. Uniform tree expansion crosses matrix-multiply tile cliffs and triggers MoE expert fanout, branched verification conflicts with stat...",
+      "url": "https://arxiv.org/abs/2612.40521"
+     },
+     {
+      "arxiv_id": "2612.40371",
+      "title": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks",
+      "authors": [
+       "Yujian Chen",
+       "Hao Jiang",
+       "Mingzhi Zhang",
+       "+4 more"
+      ],
+      "published": "2026-12-24",
+      "summary": "Continuous diffusion language models (CDLMs) generate multiple text tokens by jointly denoising continuous token representation sequences. This multi-token prediction property distinguishes CDLMs from autoregressive (AR) GPT-style large language models, which generate one token at a time. In this pa...",
+      "url": "https://arxiv.org/abs/2612.40371"
+     }
+    ]
+   },
+   "tool_error": false
+  },
+  {
+   "step": 2,
+   "raw": "{\"reasoning\": \"I need to calculate the days between each paper's publication date and today to find out how many days ago they were published.\", \"tool_name\": \"days_between\", \"tool_arguments\": {\"end_date\": \"today\", \"start_date\": \"2026-12-24\"}}",
+   "usage": {
+    "input": 2013,
+    "output": 71
+   },
+   "ttft_s": 0.619,
+   "total_s": 0.816,
+   "reasoning": "I need to calculate the days between each paper's publication date and today to find out how many days ago they were published.",
+   "kind": "tool",
+   "tool": "days_between",
+   "args": {
+    "end_date": "today",
+    "start_date": "2026-12-24"
+   },
+   "result": {
+    "start_date": "2026-12-24",
+    "end_date": "2026-12-25",
+    "days": 1,
+    "weeks": 0.1,
+    "years": 0.0
+   },
+   "tool_error": false
+  },
+  {
+   "step": 3,
+   "raw": "{\"reasoning\": \"Now I need to save the three papers to the reading list 'Speculative decoding' before providing the final answer.\", \"tool_name\": \"save_reading_list\", \"tool_arguments\": {\"list_name\": \"Speculative decoding\", \"papers\": [{\"arxiv_id\": \"2612.40677\", \"title\": \"TorchSpec: A Framework for Disaggregated Speculative Decode Training\"}, {\"arxiv_id\": \"2612.40521\", \"title\": \"PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs\"}, {\"arxiv_id\": \"2612.40371\", \"title\": \"Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks\"}]}}",
+   "usage": {
+    "input": 2172,
+    "output": 169
+   },
+   "ttft_s": 3.997,
+   "total_s": 4.419,
+   "reasoning": "Now I need to save the three papers to the reading list 'Speculative decoding' before providing the final answer.",
+   "kind": "tool",
+   "tool": "save_reading_list",
+   "args": {
+    "list_name": "Speculative decoding",
+    "papers": [
+     {
+      "arxiv_id": "2612.40677",
+      "title": "TorchSpec: A Framework for Disaggregated Speculative Decode Training"
+     },
+     {
+      "arxiv_id": "2612.40521",
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs"
+     },
+     {
+      "arxiv_id": "2612.40371",
+      "title": "Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks"
+     }
+    ]
+   },
+   "result": {
+    "list_name": "Speculative decoding",
+    "added": 3,
+    "skipped_duplicates": 0,
+    "total_in_list": 3,
+    "saved_to": "outputs/reading_list_speculative-decoding.md"
+   },
+   "tool_error": false
+  },
+  {
+   "step": 4,
+   "raw": "{\"reasoning\": \"I have successfully retrieved the 3 newest papers, calculated how many days ago they were published (1 day ago), and saved them to the 'Speculative decoding' reading list.\", \"answer\": \"Here are the 3 newest arXiv papers about speculative decoding, published 1 day ago: 1. TorchSpec: A Framework for Disaggregated Speculative Decode Training (2612.40677) 2. PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs (2612.40521) 3. Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks (2612.40371). All three papers have been successfully saved to your reading list 'Speculative decoding'.\"}",
+   "usage": {
+    "input": 2516,
+    "output": 167
+   },
+   "ttft_s": 4.283,
+   "total_s": 5.204,
+   "reasoning": "I have successfully retrieved the 3 newest papers, calculated how many days ago they were published (1 day ago), and saved them to the 'Speculative decoding' reading list.",
+   "kind": "answer",
+   "answer": "Here are the 3 newest arXiv papers about speculative decoding, published 1 day ago: 1. TorchSpec: A Framework for Disaggregated Speculative Decode Training (2612.40677) 2. PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs (2612.40521) 3. Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks (2612.40371). All three papers have been successfully saved to your reading list 'Speculative decoding'."
+  }
+ ],
+ "history": [
+  {
+   "role": "user",
+   "text": "USER QUERY: Find the 3 newest arXiv papers about speculative decoding, tell me exactly how many days ago each one was published, and save all three to a reading list called 'Speculative decoding'."
+  },
+  {
+   "role": "model",
+   "text": "{\"reasoning\": \"I need to search for the 3 newest papers about speculative decoding on arXiv.\", \"tool_name\": \"search_arxiv\", \"tool_arguments\": {\"query\": \"speculative decoding\", \"max_results\": 3, \"sort_by\": \"newest\"}}"
+  },
+  {
+   "role": "user",
+   "text": "TOOL RESULT for search_arxiv({\"query\":\"speculative decoding\",\"max_results\":3,\"sort_by\":\"newest\"}):\n{\"query\": \"speculative decoding\", \"sort_by\": \"newest\", \"count\": 3, \"papers\": [{\"arxiv_id\": \"2612.40677\", \"title\": \"TorchSpec: A Framework for Disaggregated Speculative Decode Training\", \"authors\": [\"Yubo Wang\", \"Yinghui Liu\", \"Qingyang Wu\", \"+2 more\"], \"published\": \"2026-12-24\", \"summary\": \"Speculative decoding is a standard technique for accelerating inference of frontier large language models. Popular draft training algorithms, such as EAGLE-3 and DFlash, require target hidden states for every token and therefore a forward pass through a model with billions to trillions of parameters...\", \"url\": \"https://arxiv.org/abs/2612.40677\"}, {\"arxiv_id\": \"2612.40521\", \"title\": \"PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs\", \"authors\": [\"Ahmet Emin Yetkin\", \"Huang Zijun\", \"Li Jinxi\"], \"published\": \"2026-12-24\", \"summary\": \"Draft-tree speculative decoding boosts token acceptance over linear chains, yet rarely speeds up modern hybrid-attention LLMs running inside static accelerator graphs. Uniform tree expansion crosses matrix-multiply tile cliffs and triggers MoE expert fanout, branched verification conflicts with stat...\", \"url\": \"https://arxiv.org/abs/2612.40521\"}, {\"arxiv_id\": \"2612.40371\", \"title\": \"Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks\", \"authors\": [\"Yujian Chen\", \"Hao Jiang\", \"Mingzhi Zhang\", \"+4 more\"], \"published\": \"2026-12-24\", \"summary\": \"Continuous diffusion language models (CDLMs) generate multiple text tokens by jointly denoising continuous token representation sequences. This multi-token prediction property distinguishes CDLMs from autoregressive (AR) GPT-style large language models, which generate one token at a time. In this pa...\", \"url\": \"https://arxiv.org/abs/2612.40371\"}]}"
+  },
+  {
+   "role": "model",
+   "text": "{\"reasoning\": \"I need to calculate the days between each paper's publication date and today to find out how many days ago they were published.\", \"tool_name\": \"days_between\", \"tool_arguments\": {\"end_date\": \"today\", \"start_date\": \"2026-12-24\"}}"
+  },
+  {
+   "role": "user",
+   "text": "TOOL RESULT for days_between({\"end_date\":\"today\",\"start_date\":\"2026-12-24\"}):\n{\"start_date\": \"2026-12-24\", \"end_date\": \"2026-12-25\", \"days\": 1, \"weeks\": 0.1, \"years\": 0.0}"
+  },
+  {
+   "role": "model",
+   "text": "{\"reasoning\": \"Now I need to save the three papers to the reading list 'Speculative decoding' before providing the final answer.\", \"tool_name\": \"save_reading_list\", \"tool_arguments\": {\"list_name\": \"Speculative decoding\", \"papers\": [{\"arxiv_id\": \"2612.40677\", \"title\": \"TorchSpec: A Framework for Disaggregated Speculative Decode Training\"}, {\"arxiv_id\": \"2612.40521\", \"title\": \"PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs\"}, {\"arxiv_id\": \"2612.40371\", \"title\": \"Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks\"}]}}"
+  },
+  {
+   "role": "user",
+   "text": "TOOL RESULT for save_reading_list({\"list_name\":\"Speculative decoding\",\"papers\":[{\"arxiv_id\":\"2612.40677\",\"title\":\"TorchSpec: A Framework for Disaggregated Speculative Decode Training\"},{\"arxiv_id\":\"2612.40521\",\"title\":\"PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs\"},{\"arxiv_id\":\"2612.40371\",\"title\":\"Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks\"}]}):\n{\"list_name\": \"Speculative decoding\", \"added\": 3, \"skipped_duplicates\": 0, \"total_in_list\": 3, \"saved_to\": \"outputs/reading_list_speculative-decoding.md\"}"
+  },
+  {
+   "role": "model",
+   "text": "{\"reasoning\": \"I have successfully retrieved the 3 newest papers, calculated how many days ago they were published (1 day ago), and saved them to the 'Speculative decoding' reading list.\", \"answer\": \"Here are the 3 newest arXiv papers about speculative decoding, published 1 day ago: 1. TorchSpec: A Framework for Disaggregated Speculative Decode Training (2612.40677) 2. PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs (2612.40521) 3. Continuous Diffusion Language Models Can Beat GPTs on Intelligence Tasks (2612.40371). All three papers have been successfully saved to your reading list 'Speculative decoding'.\"}"
+  }
+ ],
+ "totals": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "tools_used": [
+   "search_arxiv",
+   "days_between",
+   "save_reading_list"
+  ],
+  "tokens": {
+   "input": 8134,
+   "output": 468
+  },
+  "cost_usd": 0.0036101999999999996,
+  "seconds": 16.2
+ }
+}
