@@ -9,7 +9,7 @@ export const MODES = {
 };
 export const MODELS = [
   { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (default)' },
-  { id: 'gemma-4-26b-a4b-it', label: 'Gemma 4 26B (weaker, open model)' }
+  { id: 'gemini-3.1-flash-lite-preview', label: 'Gemini 3.1 Flash-Lite preview (weaker, older)' }
 ];
 const MAX_SOURCE_CHARS = 30000;
 
