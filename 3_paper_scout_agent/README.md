@@ -83,16 +83,18 @@ Both versions send the model the identical system prompt and build identical arX
 
 The built-in examples are in [`extension/agent/examples.json`](extension/agent/examples.json). The exact tool sequence of every real run is in [`logs/INDEX.md`](logs/INDEX.md), with a full log per run.
 
-| # | Query (short) | Tools the agent used |
-|---|---|---|
-| 1 | What's new this week in LLM agents, top 5 with one line each, save them | `latest_papers` → `save_reading_list` |
-| 2 | New papers on AI in retail / e-commerce (last 14 days), age of each, save the best 3 | `latest_papers` → `days_between` → `save_reading_list` |
-| 3 | Most relevant RAG papers ranked by citations | `search_arxiv` → `get_citation_counts` |
-| 4 | Which is more cited, Transformer or BERT, and how many days apart | `get_citation_counts` → `get_arxiv_paper` / `days_between` |
-| 5 | Validated summary card of the RAG paper + its citation count | `skim_paper` → `get_citation_counts` |
-| 6 | Blog post → the arXiv papers it cites → citations → save the top 3 | `read_page` → `get_citation_counts` → `save_reading_list` |
-| 7 | Title and age of "1706.3762" (a wrong id) | `get_arxiv_paper` (error + hint) → `search_arxiv` → `days_between` |
-| Extension | "Read the page I came from…" on a Medium post | `read_page("current_page")` → `get_citation_counts` → `save_reading_list` |
+| # | Query (short) | Tools the agent used (real runs) | LLM calls | What happened |
+|---|---|---|---:|---|
+| 1 | What's new this week in LLM agents, top 5 with one line each, save them | `latest_papers` → `save_reading_list` | 3 | Picked 5 of this week's agent papers and saved them |
+| 2 | New AI papers in retail / e-commerce (last 14 days), age of each, save the best 3 | `latest_papers` → `days_between` → `save_reading_list` | 4 | Found new recommender / e-commerce papers, all 1 day old, saved 3 |
+| 5 | Validated summary card of the RAG paper + its citation count | `skim_paper` → `get_citation_counts` ×2 | 4 | Card passed the Paper Skim checks; Semantic Scholar rate-limited twice, so the agent retried once (as the hint said) and then answered without the count |
+| 6 | Lilian Weng's agents blog → the arXiv papers it cites → citations → save the top 3 | `read_page` → `get_citation_counts` → `save_reading_list` | 5 | Found 18 cited papers; top 3 by citations: Chain of Thought (25,573), Reflexion (7,861), Tree of Thoughts (5,734). One reply was rejected as invalid JSON and fixed on the next step |
+| – | 3 newest papers on speculative decoding, age, save (first version) | `search_arxiv` → `days_between` → `save_reading_list` | 4 | Answered |
+| – | Which is older, Transformer or BERT, by how many days | `get_arxiv_paper` ×2 → `days_between` ×2 | 5 | Answered |
+| – | Most relevant RAG paper, 3 bullets, save | `search_arxiv` → `get_arxiv_paper` → `save_reading_list` | 4 | Answered |
+| 7 | Title and age of "1706.3762" (a wrong id) | `get_arxiv_paper` ×2, `search_arxiv` ×3, `days_between` | 7 | Recovered from the bad id by searching instead of guessing |
+
+Examples 3 and 4 and the extension's "page you came from" (Medium) run the same way; every run is listed in [`logs/INDEX.md`](logs/INDEX.md).
 
 ## Run it
 
