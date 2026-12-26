@@ -6,7 +6,17 @@ import { runAgent, buildSystemPrompt, runToMarkdown, MAX_STEPS } from './lib/age
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const linkify = (s) => esc(s).replace(/\b(\d{4}\.\d{4,5})(v\d+)?\b/g, '<a href="https://arxiv.org/abs/$1" target="_blank">$1$2</a>');
+// Links in the final answer: full URLs, and bare arXiv ids that are not already part of a URL.
+const linkify = (s) => esc(s)
+  .replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, (u) => `<a href="${u}" target="_blank">${u}</a>`)
+  .replace(/(^|[^\/\w.">])(\d{4}\.\d{4,5})(v\d+)?\b/g, '$1<a href="https://arxiv.org/abs/$2" target="_blank">$2$3</a>');
+// Papers in a tool result, as a clickable list (title links to arXiv).
+const paperList = (r) => {
+  const papers = Array.isArray(r.papers) ? r.papers.filter((p) => p.arxiv_id && p.title) : [];
+  if (!papers.length) return '';
+  return `<ol class="papers">${papers.map((p) => `<li><a href="https://arxiv.org/abs/${esc(p.arxiv_id)}" target="_blank">${esc(p.title)}</a>
+    <span class="muted small">${esc(p.arxiv_id)}${p.published ? ' · ' + esc(p.published) : ''}${p.citation_count != null ? ' · ' + Number(p.citation_count).toLocaleString() + ' citations' : ''}</span></li>`).join('')}</ol>`;
+};
 const pretty = (v) => JSON.stringify(v, null, 2);
 const getText = async (path) => (await fetch(chrome.runtime.getURL(path))).text();
 
@@ -159,8 +169,13 @@ function onEvent(e) {
       break;
     case 'tool_result': {
       const err = 'error' in e.result;
-      add(c, `<div class="box result${err ? ' error' : ''}"><div class="h">${err ? '✗ error from' : '← result of'} ${esc(e.tool)}</div>
-        <pre>${esc(err ? e.result.error : pretty(e.result))}</pre>${err && e.result.hint ? `<div class="hint">Hint for the model: ${esc(e.result.hint)}</div>` : ''}</div>`);
+      const list = err ? '' : paperList(e.result);
+      add(c, `<div class="box result${err ? ' error' : ''}"><div class="h">${err ? '✗ error from' : '← result of'} ${esc(e.tool)}${list ? ` · ${e.result.papers.length} paper${e.result.papers.length === 1 ? "" : "s"}` : ''}</div>
+        ${list}<pre class="${list ? 'hidden' : ''}">${esc(err ? e.result.error : pretty(e.result))}</pre>${list ? '<button class="toggle jsontoggle">show JSON</button>' : ''}
+        ${err && e.result.hint ? `<div class="hint">Hint for the model: ${esc(e.result.hint)}</div>` : ''}</div>`);
+      const boxes = c.body.querySelectorAll('.box');
+      const tg = boxes[boxes.length - 1].querySelector('.jsontoggle');
+      if (tg) tg.onclick = () => { const pre = tg.previousElementSibling; const h = pre.classList.toggle('hidden'); tg.textContent = h ? 'show JSON' : 'hide JSON'; };
       break;
     }
     case 'answer':

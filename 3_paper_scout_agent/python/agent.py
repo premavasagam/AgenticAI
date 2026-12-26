@@ -314,8 +314,15 @@ def print_event(e: dict):
     elif t == "tool_call":
         print(f"{GREEN}  → Tool call:{RESET} {e['tool']}({_compact(e['args'])})")
     elif t == "tool_result":
-        colour = RED if "error" in e["result"] else GREEN
-        print(f"{colour}  ← Result:{RESET} {_short(e['result'])}")
+        r = e["result"]
+        papers = [p for p in r.get("papers", []) if isinstance(p, dict) and p.get("arxiv_id") and p.get("title")]
+        if "error" in r or not papers:
+            print(f"{RED if 'error' in r else GREEN}  ← Result:{RESET} {_short(r)}")
+        else:  # a list of papers: show each one with its link
+            print(f"{GREEN}  ← Result: {len(papers)} papers{RESET}")
+            for p in papers:
+                extra = f" · {p['citation_count']:,} citations" if isinstance(p.get("citation_count"), int) else ""
+                print(f"     • {p['title']} ({p.get('published', '')}{extra})\n       https://arxiv.org/abs/{p['arxiv_id']}")
     elif t == "answer":
         print(f"\n{BOLD}{GREEN}Final answer:{RESET}\n{e['answer']}")
     elif t == "gave_up":

@@ -93,3 +93,6 @@ label.lbl:first-child { margin-top:0; }
 .digestlist { margin:8px 0 0 18px; padding:0; font-size:12.5px; max-height:260px; overflow:auto; }
 .digestlist li { margin:3px 0; }
 #digestCard.flash { animation:flash 1.6s ease-out; }
+.papers { margin:0; padding:8px 10px 8px 30px; font-size:13px; }
+.papers li { margin:4px 0; }
+.box .jsontoggle { margin:0 10px 8px; }
