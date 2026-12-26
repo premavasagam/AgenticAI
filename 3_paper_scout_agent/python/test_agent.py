@@ -170,6 +170,30 @@ GOOD_CARD = {"title": "Attention Is All You Need", "tldr": "Introduces the Trans
              "limitations": [], "difficulty": "advanced", "read_time_min": 30, "tags": ["transformers"]}
 
 
+class ArxivBusy(unittest.TestCase):
+    def test_http_get_waits_and_retries_on_429(self):
+        import urllib.error
+        calls, sleeps = [], []
+        def fake_once(url):
+            calls.append(url)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+            return "<feed/>"
+        old = tools._http_get_once, tools.time.sleep
+        tools._http_get_once, tools.time.sleep = fake_once, sleeps.append
+        try:
+            self.assertEqual(tools.http_get("https://export.arxiv.org/api/query?x"), "<feed/>")
+            self.assertEqual(len(calls), 3)
+            self.assertGreaterEqual(sleeps[-1], 15)
+            calls.clear()
+            tools._http_get_once = lambda url: (_ for _ in ()).throw(urllib.error.HTTPError(url, 429, "busy", {}, None))
+            with self.assertRaises(tools.ToolError) as c:
+                tools.http_get("https://export.arxiv.org/api/query?x")
+            self.assertIn("HTTP 429", str(c.exception))
+        finally:
+            tools._http_get_once, tools.time.sleep = old
+
+
 class NewTools(Base):
     def test_latest_papers_area_and_topic(self):
         r = tools.latest_papers(area="retail_ecommerce", keywords="forecasting")

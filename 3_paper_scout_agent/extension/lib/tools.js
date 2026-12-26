@@ -16,17 +16,27 @@ const ARXIV_REF = [/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})/gi, /arxiv[:\
 
 // ---------------------------------------------------------------- browser defaults (swappable in tests)
 let lastArxivCall = 0;
+// GET an arXiv URL politely: at most one request every 3 s (arXiv's rule), and if arXiv says 429 "too many
+// requests" or 503 "busy", wait (honouring Retry-After) and try again before giving up.
+const ARXIV_BUSY_WAITS = [5, 15];
 async function browserHttpGet(url) {
-  const wait = 3000 - (Date.now() - lastArxivCall); // arXiv asks for at most one request every 3 s
-  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  lastArxivCall = Date.now();
-  let res;
-  try { res = await fetch(url); }
-  catch (e) {
-    throw new ToolError(`Could not reach arXiv (${e.message}).`, 'This is a network problem, not your arguments. Try the same call once more; if it fails again, tell the user that arXiv is unreachable right now.');
+  for (let attempt = 0; ; attempt++) {
+    let wait = Math.max(3000 - (Date.now() - lastArxivCall), 0);
+    if (attempt) wait = Math.max(wait, ARXIV_BUSY_WAITS[attempt - 1] * 1000);
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    lastArxivCall = Date.now();
+    let res;
+    try { res = await fetch(url); }
+    catch (e) {
+      throw new ToolError(`Could not reach arXiv (${e.message}).`, 'This is a network problem, not your arguments. Try the same call once more; if it fails again, tell the user that arXiv is unreachable right now.');
+    }
+    if (res.ok) return res.text();
+    if (![429, 503].includes(res.status) || attempt >= ARXIV_BUSY_WAITS.length) {
+      throw new ToolError(`arXiv answered with HTTP ${res.status} (it is rate-limiting or busy).`, 'Wait a moment and try once more, or try a different tool; if it fails again, tell the user that arXiv is busy right now.');
+    }
+    const ra = Number(res.headers.get('Retry-After'));
+    if (ra > 0) await new Promise((r) => setTimeout(r, Math.min(ra, 30) * 1000));
   }
-  if (!res.ok) throw new ToolError(`arXiv answered with HTTP ${res.status}.`, 'arXiv may be busy. Try the same call once more; if it fails again, tell the user.');
-  return res.text();
 }
 async function browserWebFetch(url, { method = 'GET', body, headers } = {}) {
   let res;

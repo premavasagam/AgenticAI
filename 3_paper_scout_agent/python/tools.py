@@ -52,18 +52,40 @@ class ToolError(Exception):
 _last_arxiv_call = 0.0
 
 
+ARXIV_BUSY_WAITS = (5, 15)  # arXiv rate limits (429) and overload (503): wait and retry inside the tool first
+
+
 def http_get(url: str) -> str:
-    """GET a URL politely: arXiv asks for at most one request every 3 seconds."""
+    """GET an arXiv URL politely: at most one request every 3 seconds (arXiv's rule), and if arXiv says
+    429 "too many requests" or 503 "busy", wait (honouring Retry-After) and try again before giving up."""
     global _last_arxiv_call
-    wait = 3.0 - (time.time() - _last_arxiv_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_arxiv_call = time.time()
+    for attempt, backoff in enumerate((0,) + ARXIV_BUSY_WAITS):
+        wait = max(3.0 - (time.time() - _last_arxiv_call), 0)
+        if attempt:
+            wait = max(wait, backoff)
+        if wait:
+            time.sleep(wait)
+        _last_arxiv_call = time.time()
+        try:
+            return _http_get_once(url)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == len(ARXIV_BUSY_WAITS):
+                raise ToolError(f"arXiv answered with HTTP {e.code} (it is rate-limiting or busy).",
+                                "Wait a moment and try once more, or try a different tool; if it fails again, "
+                                "tell the user that arXiv is busy right now.") from e
+            retry_after = str((e.headers or {}).get("Retry-After", ""))
+            if retry_after.isdigit():
+                time.sleep(min(int(retry_after), 30))
+
+
+def _http_get_once(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "PaperScout/1.0"})
     try:
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError:
+            raise
         except urllib.error.URLError as e:
             # Some Windows Python installs cannot verify arXiv's certificate chain (CERTIFICATE_VERIFY_FAILED).
             # The arXiv API is public and read-only (no key or personal data is sent), so retry over plain http.
@@ -72,6 +94,8 @@ def http_get(url: str) -> str:
             req = urllib.request.Request("http://" + url[len("https://"):], headers=req.headers)
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError:
+        raise
     except (urllib.error.URLError, OSError) as e:
         raise ToolError(f"Could not reach arXiv ({e}).",
                         "This is a network problem, not your arguments. Try the same call once more; "
