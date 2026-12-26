@@ -22,7 +22,7 @@
       "query": "Make a validated summary card for arXiv paper 2005.11401 (the original RAG paper) and tell me how many times it has been cited."
     },
     {
-      "label": "Blog post -> arXiv papers",
+      "label": "Blog post -> arXiv papers (sample link; paste any link above)",
       "query": "Read this blog post: https://lilianweng.github.io/posts/2023-06-23-agent/ - find the arXiv papers it cites, get citation counts for the first 8, and save the 3 most cited to a reading list called 'Agent blog picks'."
     },
     {

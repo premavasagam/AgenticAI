@@ -74,24 +74,24 @@ So call 1 gets the query; call 2 gets query + reply 1 + tool result 1; and so on
 
 | What | Python CLI | Chrome extension |
 |---|---|---|
-| The agent loop | [`run_agent()`](python/agent.py#L152-L211) | [`runAgent()`](extension/lib/agent.js#L72-L122) |
-| Check each LLM reply (JSON, reasoning, tool call or answer) | [`parse_agent_reply()`](python/agent.py#L86-L108) | [`parseAgentReply()`](extension/lib/agent.js#L31-L46) |
-| Validate arguments, run the tool, turn errors into error + hint | [`run_tool()`](python/agent.py#L118-L136) | [`runTool()`](extension/lib/agent.js#L52-L64) |
-| System prompt built from the tool schemas | [`tools_block()`](python/agent.py#L65-L82) + [`system_prompt.txt`](extension/agent/system_prompt.txt) | [`toolsBlock()`](extension/lib/agent.js#L18-L28) |
-| `search_arxiv` | [tools.py](python/tools.py#L187-L210) | [tools.js](extension/lib/tools.js#L160-L175) |
-| `latest_papers` (areas, topic, date window) | [tools.py](python/tools.py#L213-L265) | [tools.js](extension/lib/tools.js#L177-L197) |
-| `get_arxiv_paper` | [tools.py](python/tools.py#L268-L278) | [tools.js](extension/lib/tools.js#L199-L206) |
-| `get_citation_counts` | [tools.py](python/tools.py#L281-L312) | [tools.js](extension/lib/tools.js#L208-L226) |
-| `read_page` | [tools.py](python/tools.py#L315-L371) | [tools.js](extension/lib/tools.js#L228-L244) + `readTab()` in [`panel.js`](extension/panel.js) |
-| `skim_paper` → Paper Skim validation + retry | [tools.py](python/tools.py#L374-L383) + [`skim.py`](python/skim.py) | [tools.js](extension/lib/tools.js#L246-L253) + [`skim.js`](extension/lib/skim.js) |
-| `days_between` | [tools.py](python/tools.py#L386-L405) | [tools.js](extension/lib/tools.js#L255-L261) |
-| `save_reading_list` | [tools.py](python/tools.py#L408-L440) | [tools.js](extension/lib/tools.js#L263-L284) |
-| Guardrail: repeat-call limit | [`repeat_guard()` + loop](python/agent.py#L139-L144) | [`repeatGuard`](extension/lib/agent.js#L66-L68) |
-| Guardrail: public https pages only | [`check_public_url()`, `_SafeRedirect`](python/tools.py#L88-L118) | [`checkPublicUrl()`](extension/lib/tools.js#L124-L139) |
+| The agent loop | [`run_agent()`](python/agent.py#L155-L214) | [`runAgent()`](extension/lib/agent.js#L72-L122) |
+| Check each LLM reply (JSON, reasoning, tool call or answer) | [`parse_agent_reply()`](python/agent.py#L89-L111) | [`parseAgentReply()`](extension/lib/agent.js#L31-L46) |
+| Validate arguments, run the tool, turn errors into error + hint | [`run_tool()`](python/agent.py#L121-L139) | [`runTool()`](extension/lib/agent.js#L52-L64) |
+| System prompt built from the tool schemas | [`tools_block()`](python/agent.py#L68-L85) + [`system_prompt.txt`](extension/agent/system_prompt.txt) | [`toolsBlock()`](extension/lib/agent.js#L18-L28) |
+| `search_arxiv` | [tools.py](python/tools.py#L211-L234) | [tools.js](extension/lib/tools.js#L170-L185) |
+| `latest_papers` (areas, topic, date window) | [tools.py](python/tools.py#L237-L289) | [tools.js](extension/lib/tools.js#L187-L207) |
+| `get_arxiv_paper` | [tools.py](python/tools.py#L292-L302) | [tools.js](extension/lib/tools.js#L209-L216) |
+| `get_citation_counts` | [tools.py](python/tools.py#L305-L336) | [tools.js](extension/lib/tools.js#L218-L236) |
+| `read_page` | [tools.py](python/tools.py#L339-L395) | [tools.js](extension/lib/tools.js#L238-L254) + `readTab()` in [`panel.js`](extension/panel.js) |
+| `skim_paper` → Paper Skim validation + retry | [tools.py](python/tools.py#L398-L407) + [`skim.py`](python/skim.py) | [tools.js](extension/lib/tools.js#L256-L263) + [`skim.js`](extension/lib/skim.js) |
+| `days_between` | [tools.py](python/tools.py#L410-L429) | [tools.js](extension/lib/tools.js#L265-L271) |
+| `save_reading_list` | [tools.py](python/tools.py#L432-L464) | [tools.js](extension/lib/tools.js#L273-L294) |
+| Guardrail: repeat-call limit | [`repeat_guard()` + loop](python/agent.py#L142-L147) | [`repeatGuard`](extension/lib/agent.js#L66-L68) |
+| Guardrail: public https pages only | [`check_public_url()`, `_SafeRedirect`](python/tools.py#L112-L142) | [`checkPublicUrl()`](extension/lib/tools.js#L134-L149) |
 | Weekly alarm + notification | | [`background.js`](extension/background.js) |
 | Gemini client: `load_dotenv` + `google-genai` streaming (as in the class code), retries on 503/429/timeouts | [`llm.py`](python/llm.py) | [`gemini.js`](extension/lib/gemini.js) (the browser can't use Python packages, so it calls the same Gemini REST endpoint with `fetch`) |
-| Debugging: `pdb.set_trace()` before each tool call (`--debug`) | [`run_agent()`](python/agent.py#L190-L195) | Chrome DevTools |
-| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L219-L290) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
+| Debugging: `pdb.set_trace()` before each tool call (`--debug`) | [`run_agent()`](python/agent.py#L193-L198) | Chrome DevTools |
+| Logs (markdown + JSON) and `logs/INDEX.md` | [`save_log()`, `write_index()`](python/agent.py#L222-L293) | Download / Copy log buttons in [`panel.js`](extension/panel.js) |
 
 Both versions send the model the identical system prompt and build identical arXiv queries (checked by tests).
 
@@ -117,7 +117,7 @@ Examples 3 and 4 and the extension's "page you came from" (Medium) run the same 
 **1. API key (never committed).** Copy `extension/.env.example` to `extension/.env` and put your free Gemini key after `GEMINI_API_KEY=`. `.gitignore` excludes every `.env`.
 
 **2. Chrome extension.** Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and choose the `extension` folder. Click the Paper Scout icon: the agent opens in a tab.
-- Click the icon **while on a Medium post or any blog** to ask about that page.
+- Paste **any blog post or web page link** into *Papers in a blog post or web page* and click **Find papers**, or click the icon **while on a Medium post or any blog** to ask about that page.
 - Click it on an arXiv paper page to get an example about that paper.
 - The *Weekly digest* box shows the topic, the next check and the last results; **Run now** tests it.
 
@@ -133,6 +133,7 @@ pip install google-genai python-dotenv     # on Windows also: pip install trusts
 python python/agent.py --example 1          # run a built-in example (1-7)
 python python/agent.py "What's new in the last 7 days on dynamic pricing? Get citation counts and save the top 3"
 python python/agent.py --index              # rebuild logs/INDEX.md
+python python/agent.py --page https://some-blog.com/post   # papers in any blog post or web page
 python python/agent.py --show-prompt        # print the system prompt the model gets
 python python/agent.py --example 1 --debug  # stop in pdb before each tool call
 ```

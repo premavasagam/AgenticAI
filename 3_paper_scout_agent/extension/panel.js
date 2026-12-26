@@ -299,6 +299,14 @@ $('dlMd').onclick = () => download(`${stem()}.md`, runToMarkdown(lastRun, system
 $('dlJson').onclick = () => download(`${stem()}.json`, JSON.stringify(lastRun, null, 1), 'application/json');
 $('copyLog').onclick = async () => { await navigator.clipboard.writeText(runToMarkdown(lastRun, system)); $('logNote').textContent = 'Log copied to the clipboard.'; };
 
+// Any blog post or web page: paste its link, and the agent reads it (read_page), finds the arXiv papers, ranks and saves them.
+$('readUrl').onclick = () => {
+  const url = $('pageUrl').value.trim();
+  if (!/^https:\/\//i.test(url)) { banner('bad', 'Paste a full link that starts with https://'); return; }
+  $('query').value = `Read this page: ${url} - find the arXiv papers it mentions, get their citation counts, and save the 3 most cited to a reading list called 'From this page'.`;
+  run();
+};
+$('pageUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('readUrl').click(); });
 $('run').onclick = run;
 $('stop').onclick = () => { stopRequested = true; $('stop').textContent = 'Stopping after this step…'; };
 $('query').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });

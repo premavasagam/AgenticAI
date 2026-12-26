@@ -14,6 +14,7 @@ Usage
   python python/agent.py "Find the 3 newest papers on speculative decoding and save them"
   python python/agent.py --example 1          # the README examples (1-4)
   python python/agent.py --index              # rebuild logs/INDEX.md from the saved logs
+  python python/agent.py --page https://some-blog.com/post   # papers in any blog post or web page
   python python/agent.py --example 1 --debug  # stop in pdb before every tool call (class demo 03_pdb_basic.py)
 
 Every run is saved to logs/ as markdown (to read) and JSON (to process), and logs/INDEX.md lists
@@ -46,6 +47,8 @@ LOG_DIR = llm.ROOT / "logs"
 MAX_STEPS = 12
 DEBUG = False  # --debug: pause in pdb before each tool call
 
+PAGE_QUERY = ("Read this page: {url} - find the arXiv papers it mentions, get their citation counts, "
+              "and save the 3 most cited to a reading list called 'From this page'.")
 EXAMPLES = [e["query"] for e in json.loads((AGENT_DIR / "examples.json").read_text(encoding="utf-8"))["examples"]]
 
 
@@ -333,6 +336,7 @@ def main():
     ap = argparse.ArgumentParser(description="Paper Scout: an arXiv research agent with 4 custom tools.")
     ap.add_argument("query", nargs="?", help="what to ask the agent")
     ap.add_argument("--example", type=int, choices=range(1, len(EXAMPLES) + 1), help="run one of the README examples")
+    ap.add_argument("--page", metavar="URL", help="find the arXiv papers in any blog post or web page, rank them by citations and save the top 3")
     ap.add_argument("--model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--index", action="store_true", help="only rebuild logs/INDEX.md")
     ap.add_argument("--show-prompt", action="store_true", help="print the system prompt and exit")
@@ -347,6 +351,8 @@ def main():
         print(f"Wrote {write_index().relative_to(llm.ROOT)}")
         return
     query = EXAMPLES[args.example - 1] if args.example else args.query
+    if args.page:
+        query = PAGE_QUERY.format(url=args.page.strip())
     if not query:
         ap.print_help()
         print("\nExamples:\n" + "\n".join(f"  {i}. {q}" for i, q in enumerate(EXAMPLES, 1)))
